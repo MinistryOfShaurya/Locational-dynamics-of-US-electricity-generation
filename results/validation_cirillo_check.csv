@@ -1,0 +1,5 @@
+series,gw,p50,p75,p90,max
+"Cirillo et al. 1977, fossil (planned)",,21,50,135,225
+"Cirillo et al. 1977, nuclear (planned)",,16,30,47,125
+"This study, fossil (built)",164.0,13,31,63,184
+"This study, nuclear (built)",43.0,5,13,22,42

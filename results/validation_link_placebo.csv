@@ -1,0 +1,4 @@
+rule,placebo_units,placebo_gw,joined_units,share_of_units,share_of_capacity
+"First version: any unit of the 2013-2025 files in the same state, opening year +/-1, nameplate +/-15%",2681,34.6,783,0.2921,0.2092
+"This version, rule 1: another generator ID of the same plant first listed after 1997",2681,34.6,4,0.0015,0.0007
+"This version, rule 2: a plant code that first appears after 1997 (half of the capacity on each side)",2681,34.6,18,0.0067,0.0103

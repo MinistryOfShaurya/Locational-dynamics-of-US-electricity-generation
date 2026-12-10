@@ -1,0 +1,33 @@
+figure,kind,text
+S15_fleet2025_by_vintage,title,Operating fleet 2025 by commissioning decade
+S21_zone_trends_pjm,title,"Change in PJM zone loads, 2015–2023"
+fig01_fleet_maps,note,"Grey fill: 2020 urban areas ≥50,000 people. Source: EIA-860 (2025 final, 2013–2024, 860A/B 1990–2000); Census 2020 urban areas. Albers Equal Area (EPSG:5070)."
+fig02_distance_to_urban_by_fuel,note,"Change 1970–2025 with 95% interval (plants resampled): all capacity +11.6 km (8.8 to 14.2); excluding hydro +16.7 km (14.3 to 19.1). Distance is 0 for plants inside an urban area. Fixed 2020 urban-area geography. Hollow markers: 1950, when the reconstructed fleet is least complete."
+fig02_distance_to_urban_by_fuel,title,a  Whole fleet
+fig02_distance_to_urban_by_fuel,title,b  By fuel (fleets >1 GW)
+fig03_three_distance_views,title,a  Neighbours per MW
+fig03_three_distance_views,title,b  Person to nearest plant
+fig03_three_distance_views,title,c  Person to 1 GW of capacity
+fig04_capacity_share_bands,title,a  All capacity
+fig04_capacity_share_bands,title,b  Excluding hydro
+fig05_vintage_heatmap,title,New capacity by decade online: capacity-weighted distance to nearest urban area (cells with <0.5 GW blank)
+fig07_queue_maps,note,"Symbols at county population-weighted centroids (queue data have no project coordinates). Source: LBNL Queued Up (2026 ed., data to end-2025)."
+fig19_decomposition,title,a  Counterfactual series
+fig19_decomposition,title,b  Kitagawa decomposition
+fig20_historical_geography,title,a  To today's urban areas
+fig20_historical_geography,title,b  To each year's own urban land
+fig20_historical_geography,title,"c  To dense counties, same year"
+fig21_relative_shift,title,a  Capacity vs population
+fig21_relative_shift,title,b  Relative shift
+fig22_cdf_capacity_population,note,The 1970 population lay slightly farther from urban areas than the 2020 population. Population at county population-weighted centroids (CenPop 2020); counties inside an urban area have distance 0; the six counties created after 1970 carry no 1970 population.
+fig22_cdf_capacity_population,title,a  All capacity
+fig22_cdf_capacity_population,title,b  Excluding hydro
+fig27_distance_to_demand,note,"Relative shift: change since 1970 in the capacity-weighted distance to the nearest 2020 urban area (≥50,000) minus the change in the weighted mean distance of population or demand. Demand: state retail sales by class (EIA SEDS) shared to counties by population; industrial sales by manufacturing and mining employment (County Business Patterns). (b) Annual zone loads, 2019–2023 (Feng and You, MIT); dashed line 1:1; the points well above the line are the East Kentucky (EKPC) zone, whose counties are assigned to it whole."
+fig27_distance_to_demand,title,a  Relative shift by weighting variable
+fig27_distance_to_demand,title,b  Validation of the demand estimate
+fig29_supply_demand_separation,title,a  Distance to today's urban areas
+fig29_supply_demand_separation,title,b  Least distance from plant to demand
+fig29_supply_demand_separation,title,c  By interconnection (electricity produced)
+fig30_footprint_sensitivity,title,a  Built-up urban land (HISDAC-US)
+fig30_footprint_sensitivity,title,b  Fixed 2020 references
+fig30_footprint_sensitivity,title,c  Built-up urban land by year

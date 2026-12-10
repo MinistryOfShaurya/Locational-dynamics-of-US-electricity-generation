@@ -1,0 +1,62 @@
+# Review records
+
+These tables hold decisions that a person made after checking something against a source outside the pipeline. They are filled in by hand. No script writes to this folder, so running the pipeline again cannot change or remove a decision.
+
+The pipeline does two things with them. It lists the candidates for review in `results/` (the files named below), and next to each candidate it reports the decision on record here. A candidate with no row here, or with `review_status` set to `unreviewed`, has not been checked, and the result tables say so.
+
+## Tables
+
+| Table here | Key | Candidates listed in | What is checked |
+|---|---|---|---|
+| `spotcheck_review.csv` | `plant_id` | `results/validation_spotcheck_sample.csv` (30 plants, fixed random sample); state in `results/validation_spotcheck_review.csv` | The plant's location, fuel, capacity, opening and retirement year against an outside source |
+| `anomaly_review.csv` | `anomaly_id` | `results/validation_anomalies.csv` | Records flagged by the checks in `06_validation.py`: coordinates in another state or in no state, opening year after retirement, no opening year, coordinates that moved between the 2013 and 2025 plant files |
+| `generator_link_review.csv` | `link_id` | `results/validation_link_review_queue.csv`; totals in `results/validation_link_review_summary.csv` | Whether two generator records joined by `01_build_plants.py` are the same physical unit |
+| `figure_caption_review.csv` | `file` | `results/validation_figure_captions.csv` | Whether the caption in the paper says what the figure shows, including the notes and titles removed from the figure (`figures/figure_text_removed.csv`) |
+
+## Columns
+
+Every table has its key and these five columns.
+
+| Column | Content |
+|---|---|
+| `review_status` | `unreviewed` or `reviewed` |
+| `decision` | `accepted`: the source agrees with the record or the automated decision. `rejected`: the source contradicts it. `unresolved`: the source does not settle it. |
+| `source_url` | The page, file or imagery that was consulted. A full citation is accepted where there is no URL. For a caption check, the manuscript or supplement file that was read. |
+| `reviewer` | Who checked |
+| `reason` | A short note. Required when the decision is `rejected` or `unresolved`. |
+
+A row marked `reviewed` must have a decision, a source and a reviewer. A row marked `unreviewed` must leave the other four columns empty. A script that reads a table which breaks these rules stops and names the rows.
+
+The tables carry no date. What was checked is fixed by the row itself: its key, and for the spot check and the captions the values or the file hash that were looked at.
+
+Two tables carry extra columns:
+
+- `spotcheck_review.csv` also holds the values that were checked (`plant_name`, `state`, `county`, `fuel`, `cap_mw`, `open_year`, `retire_year`, `lat`, `lon`, `coord_source`). After each run, `06_validation.py` compares them with the fleet table it has just read. If a reviewed record has changed, `results/validation_spotcheck_review.csv` flags it and names the fields, and the plant needs to be checked again. It also holds what the reviewer found in each part of the check:
+
+  | Column | Content |
+  |---|---|
+  | `matching_generator_ids` | The generator entries of the plant in the EIA inventories that have the capacity and years of the record |
+  | `record_finding` | `match`; `match, more than one unit` (several units of the plant have the same capacity and years, and the sample does not say which was drawn); `no match` |
+  | `location_finding` | What the imagery shows at the coordinates. `supported`: the plant. `partial`: the site, without the unit being identifiable. `offset`: the plant is visible near the point and not at it. `unresolved`: no plant can be made out. `unsuitable`: the coordinates are not a plant location |
+  | `county_at_point` | The county in which the coordinates fall |
+
+  The decision of a spot-check row follows from these. `accepted`: the record is matched, the location is supported and the county of the point is the county of the record. `rejected`: the location is unsuitable. `unresolved`: every other case, with the open point given in `reason`.
+- `figure_caption_review.csv` also holds `figure_sha256`, the SHA-256 of the PNG that was looked at (copy it from `results/validation_figure_captions.csv`). A figure that has been redrawn since is flagged.
+
+## What a decision changes
+
+- A `rejected` row in `generator_link_review.csv` is an input to the build: the join is not made on the next run, and the queue shows it with `made` set to `False`. This table is the only way a join is overridden.
+- Decisions in the other tables change no number. They record what was checked.
+
+## How to record a check
+
+1. Open the candidates file in `results/` and pick a row. The queues are sorted with the largest capacity, or the largest distance, first.
+2. Check it against a source.
+3. Add or edit the row in the table here: copy the key exactly, set `review_status` to `reviewed`, and fill in the decision, the source and your name. For a spot check, make sure the values in the row are the ones you checked.
+4. Run the script that reads the table (`06_validation.py`, `01_build_plants.py` or `14b_figure_check.py`) and commit the table.
+
+Do not mark a row reviewed for a check that was not made, and do not fill in rows from memory of an earlier check without its source.
+
+## Where the state of each check is reported
+
+Not in this file. The result tables named above are rewritten on every run and give the current count of reviewed and unreviewed candidates; each script also prints that count.

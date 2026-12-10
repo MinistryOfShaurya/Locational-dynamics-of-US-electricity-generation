@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Built by Pipeline 1 (bash run_all.sh); too large to store
+data_processed/*
+!data_processed/README.md
+# The unit-level fleet table (one row per generating unit, 9 MB) is stored for reuse
+!data_processed/generators.csv
+# Census files fetched automatically on the first run (over GitHub's 100 MB limit)
+data_raw/socio/popest/cc-est2020int-alldata.csv
+data_raw/socio/acs2023/acsdt5y2023-b17001.dat
+# HISDAC-US: the eight built-up layers that 03d reads are stored (48 MB); the full archive is not
+data_raw/hisdac/BUA.tar.gz
+# Written when you run the figure scripts (vector copies); only the PNGs are stored
+/figures/*.pdf
+# Written by 06b_rerun_compare.py when you compare your own run
+results/validation_rerun.csv
+results/rerun_check.json

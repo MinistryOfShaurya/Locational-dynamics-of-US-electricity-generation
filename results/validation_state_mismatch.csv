@@ -1,0 +1,43 @@
+plant_id,plant_name,state,STUSPS,lat,lon,coord_source
+729,Yonah,GA,SC,34.6821,-83.3418,EIA plant file
+1109,Keokuk,IA,IL,40.3965,-91.3719,EIA plant file
+1159,Manilla,IA,MN,44.885556,-95.20861,EIA-860M inventory
+1756,Saxon Falls,WI,MI,46.5392,-90.3742,EIA plant file
+2353,Wilder,VT,NH,43.667927,-72.303642,EIA plant file
+2830,Walter C Beckjord,OH,KY,38.9917,-84.2981,EIA plant file
+3082,John Day,OR,WA,45.71644,-120.69408,EIA plant file
+3084,McNary,OR,WA,45.9402,-119.2988,EIA plant file
+3394,Apalachia,TN,NC,35.167712,-84.295601,EIA plant file
+3745,Bellows Falls,VT,NH,43.1375,-72.4464,EIA plant file
+3895,The Dalles,OR,WA,45.614,-121.1346,EIA plant file
+4258,Greenup Hydro,OH,KY,38.6472,-82.8594,EIA plant file
+6483,Mcindoes,VT,NH,44.2603,-72.0592,EIA plant file
+6544,Dam No. 5 Hydro Station,WV,MD,39.605,-77.923055,EIA plant file
+6636,Lake Lynn Hydro Station,PA,WV,39.720278,-79.856111,EIA plant file
+50702,Salmon Falls,ME,NH,43.226977,-70.810888,EIA plant file
+7431,Dalles Dam North Fishway Project,OR,WA,45.614375,-121.136885,EIA plant file
+8902,Hoover Dam (AZ),AZ,NV,36.01551,-114.738006,EIA plant file
+10059,General Electric Great Falls Upper Hydro,NH,ME,43.2597,-70.8597,EIA plant file
+10159,Romulus Operations Powertrain,MI,PA,40.512778,-79.800833,EIA plant file
+10596,Borden Chemicals Plastics,LA,MS,31.214444,-91.01694,EIA-860M inventory
+50238,Starwood Hotels Resorts,AZ,NY,41.055278,-73.74306,EIA-860M inventory
+51029,Brown University Central Heating,RI,CT,41.8214,-72.5917,EIA-860M inventory
+52182,G P Gypsum Corp,GA,SC,32.133056,-81.09222,EIA-860M inventory
+54090,International Paper Louisiana Mill,LA,MS,32.871944,-90.08389,EIA-860M inventory
+54571,North East Cogeneration Plant,PA,NY,42.226944,-78.1425,EIA-860M inventory
+54881,Nexpak,GA,OH,38.977778,-84.09444,EIA-860M inventory
+55219,BTEC Southaven LLC,MS,AL,33.044722,-88.07167,EIA-860M inventory
+55989,FPL Energy Vansycle LLC (OR),OR,WA,46.01279,-118.816246,EIA plant file
+56045,Millennium Hawkins Point,MD,DE,39.208333,-75.45833,EIA-860M inventory
+56218,Zachary Ridge LLC,MN,IA,43.4058,-95.6575,EIA plant file
+57399,Cannelton Hydroelectric Plant,KY,IN,37.899722,-86.705833,EIA plant file
+61505,Huneke I CSG,MN,WI,44.726789,-92.669448,EIA plant file
+64097,Electric City Solar,MI,IN,41.75,-85.45,EIA plant file
+64670,Big Creek Solar LLC,AR,CA,34.870404,-117.965609,EIA plant file
+68028,Delta Solar Plant,LA,MS,33.794007,-90.713917,EIA plant file
+68288,Flag Run Solar,IN,KY,38.556,-85.201,EIA plant file
+68296,Mullin Creek #1 Generating Station,MO,KS,38.00595,-97.921656,EIA plant file
+68876,Okolona Solar,MS,KY,37.693,-87.549,EIA plant file
+69701,New Cumberland Hydroelectric Project,WV,OH,40.52821,-80.62574,EIA plant file
+69702,Pike Island Hydroelectric Project,OH,WV,40.151,-80.70569,EIA plant file
+70409,Hera Solar,VA,NC,36.167141,-81.503361,EIA plant file

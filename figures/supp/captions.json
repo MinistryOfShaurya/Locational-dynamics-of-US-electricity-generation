@@ -1,0 +1,66 @@
+[
+ {
+  "file": "S01_decades_coal.png",
+  "cap": "Coal: operating capacity in each benchmark year, 1950\u20132025. Circles sized by plant capacity of that fuel (same scale in every panel and in every supplementary national map). Grey: 2020 urban areas \u226550k. Panel labels give operating GW and capacity-weighted mean distance to the nearest urban area (shown when \u22650.5 GW)."
+ },
+ {
+  "file": "S02_decades_gas.png",
+  "cap": "Gas (CC/steam): operating capacity in each benchmark year, 1950\u20132025. Circles sized by plant capacity of that fuel (same scale in every panel and in every supplementary national map). Grey: 2020 urban areas \u226550k. Panel labels give operating GW and capacity-weighted mean distance to the nearest urban area (shown when \u22650.5 GW)."
+ },
+ {
+  "file": "S03_decades_nuclear.png",
+  "cap": "Nuclear: operating capacity in each benchmark year, 1950\u20132025. Circles sized by plant capacity of that fuel (same scale in every panel and in every supplementary national map). Grey: 2020 urban areas \u226550k. Panel labels give operating GW and capacity-weighted mean distance to the nearest urban area (shown when \u22650.5 GW)."
+ },
+ {
+  "file": "S04_decades_hydro.png",
+  "cap": "Hydro: operating capacity in each benchmark year, 1950\u20132025. Circles sized by plant capacity of that fuel (same scale in every panel and in every supplementary national map). Grey: 2020 urban areas \u226550k. Panel labels give operating GW and capacity-weighted mean distance to the nearest urban area (shown when \u22650.5 GW)."
+ },
+ {
+  "file": "S05_decades_wind.png",
+  "cap": "Wind: operating capacity in each benchmark year, 1950\u20132025. Circles sized by plant capacity of that fuel (same scale in every panel and in every supplementary national map). Grey: 2020 urban areas \u226550k. Panel labels give operating GW and capacity-weighted mean distance to the nearest urban area (shown when \u22650.5 GW)."
+ },
+ {
+  "file": "S06_decades_solar.png",
+  "cap": "Solar: operating capacity in each benchmark year, 1950\u20132025. Circles sized by plant capacity of that fuel (same scale in every panel and in every supplementary national map). Grey: 2020 urban areas \u226550k. Panel labels give operating GW and capacity-weighted mean distance to the nearest urban area (shown when \u22650.5 GW)."
+ },
+ {
+  "file": "S07_closeup_NE_corridor.png",
+  "cap": "Northeast corridor (Boston\u2013Washington): operating capacity by fuel in 1970 and 2025. Older urban coal/oil/gas plants inside the corridor retire; new gas and offshore-wind projects sit at its edges. Symbol scale is larger than in national maps (1,000 MW = 67 pt\u00b2) and identical in both panels. Grey: 2020 urban areas \u226550k; labels: urban areas >400k."
+ },
+ {
+  "file": "S08_closeup_Chicago_OhioValley.png",
+  "cap": "Chicago and the Ohio Valley coal belt: operating capacity by fuel in 1970 and 2025. The 1970 coal fleet clusters on rivers and near Chicago, Cincinnati, Pittsburgh; by 2025 much of the urban coal has closed while gas and wind fill in. Symbol scale is larger than in national maps (1,000 MW = 67 pt\u00b2) and identical in both panels. Grey: 2020 urban areas \u226550k; labels: urban areas >400k."
+ },
+ {
+  "file": "S09_closeup_Texas.png",
+  "cap": "Texas: operating capacity by fuel in 1970 and 2025. Gas plants near Houston and Dallas; West Texas and Panhandle wind, and solar in the Permian and around San Antonio, add capacity far from cities. Symbol scale is larger than in national maps (1,000 MW = 67 pt\u00b2) and identical in both panels. Grey: 2020 urban areas \u226550k; labels: urban areas >400k."
+ },
+ {
+  "file": "S10_closeup_California.png",
+  "cap": "California: operating capacity by fuel in 1970 and 2025. Coastal gas and oil plants near Los Angeles and the Bay Area retire; utility solar fills the Central Valley and Mojave. Symbol scale is larger than in national maps (1,000 MW = 67 pt\u00b2) and identical in both panels. Grey: 2020 urban areas \u226550k; labels: urban areas >400k."
+ },
+ {
+  "file": "S11_closeup_Plains_wind.png",
+  "cap": "Great Plains wind belt (Kansas\u2013Dakotas): operating capacity by fuel in 1970 and 2025. Wind capacity sits tens to hundreds of kilometres from urban areas. Symbol scale is larger than in national maps (1,000 MW = 67 pt\u00b2) and identical in both panels. Grey: 2020 urban areas \u226550k; labels: urban areas >400k."
+ },
+ {
+  "file": "S12_closeup_Southeast_solar.png",
+  "cap": "Southeast (Georgia\u2013Carolinas\u2013Florida): operating capacity by fuel in 1970 and 2025. Nuclear and coal on rivers and coasts; solar since 2015 mostly in rural counties. Symbol scale is larger than in national maps (1,000 MW = 67 pt\u00b2) and identical in both panels. Grey: 2020 urban areas \u226550k; labels: urban areas >400k."
+ },
+ {
+  "file": "S14_distance_bands.png",
+  "cap": "Plants excluding hydro coloured by distance band to the nearest 2020 urban area (\u226550k). Shares of capacity by band are given under each map. The share inside or within 10 km of an urban area falls between 1970 and 2025, and the share beyond 50 km rises."
+ },
+ {
+  "file": "S15_fleet2025_by_vintage.png",
+  "cap": "Plants operating in 2025 coloured by capacity-weighted commissioning decade. Older capacity (purple) sits in and near the older industrial cities; post-2010 capacity (yellow) is spread across the Plains, Texas, the Southwest and the rural Southeast."
+ },
+ {
+  "file": "S20_county_pop_change.png",
+  "cap": "County population change 1970\u20132020 (harmonised 1950\u20132020 county panel) with 2025 plants \u2265100 MW excluding hydro (open circles). Population grew in the Sun Belt metros and suburbs and fell across the rural Plains and Appalachia, where much new wind and the remaining coal capacity sit. This is the population-redistribution term in Figure 23."
+ },
+ {
+  "file": "S21_zone_trends_pjm.png",
+  "cap": "Reported (Feng and You, MIT) against estimated change in annual load for the PJM transmission zones, 2015\u20132023; dashed line 1:1. The estimated changes correlate closely with the reported ones, with Dominion (DOM) growing fastest in both, but lie below the reported change in all 19 zones because state sales are shared by population and employment."
+ }
+]

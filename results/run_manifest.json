@@ -1,0 +1,188 @@
+{
+ "status": "complete",
+ "command": "bash run_all.sh (P5_SKIP_03D=0)",
+ "started": "2026-12-10T02:37:49Z",
+ "started_epoch": 1796870269.568296,
+ "finished": "2026-12-10T03:06:19Z",
+ "code": {
+  "commit": "0314b785ce2369840e1319adecb362b33671e32d",
+  "uncommitted_changes": true
+ },
+ "software": {
+  "python": "3.13.2",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "packages": {
+   "numpy": "2.5.3",
+   "pandas": "3.0.5",
+   "geopandas": "1.2.0",
+   "shapely": "2.2.0",
+   "pyproj": "3.8.0",
+   "pyogrio": "0.13.0",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "rasterio": "1.5.2",
+   "POT": "0.9.7.post1",
+   "matplotlib": "3.11.2",
+   "openpyxl": "3.1.5",
+   "xlrd": "2.0.2",
+   "pyarrow": "26.0.1",
+   "requests": "2.34.2"
+  }
+ },
+ "inputs": {
+  "folder": "data_raw",
+  "files": 102,
+  "bytes": 1356694983,
+  "sha256": "9cceff02ae12089d289a170bcd6afcebcdd718f35645612b26103eb9e3df5b9b",
+  "listing": "results/run_inputs.csv"
+ },
+ "compared_with_earlier_run": false,
+ "stages": [
+  {
+   "script": "02a_socio_county_pop",
+   "status": "ran",
+   "seconds": 2.0
+  },
+  {
+   "script": "02a_socio_acs2023",
+   "status": "ran",
+   "seconds": 18.0
+  },
+  {
+   "script": "02a_socio_urban_areas",
+   "status": "ran",
+   "seconds": 6.0
+  },
+  {
+   "script": "02a_socio_boundaries",
+   "status": "ran",
+   "seconds": 1.0
+  },
+  {
+   "script": "01_build_plants",
+   "status": "ran",
+   "seconds": 67.0
+  },
+  {
+   "script": "01b_plant_generation",
+   "status": "ran",
+   "seconds": 15.0
+  },
+  {
+   "script": "02b_grid_dc_process_eia860m_lbnl",
+   "status": "ran",
+   "seconds": 5.0
+  },
+  {
+   "script": "02b_grid_dc_process_uswtdb_uspvdb",
+   "status": "ran",
+   "seconds": 2.0
+  },
+  {
+   "script": "03_component1_distance",
+   "status": "ran",
+   "seconds": 54.0
+  },
+  {
+   "script": "03g_centroid_plants",
+   "status": "ran",
+   "seconds": 2.0
+  },
+  {
+   "script": "03c_decomposition_historical",
+   "status": "ran",
+   "seconds": 2.0
+  },
+  {
+   "script": "03d_same_year_footprints",
+   "status": "ran",
+   "seconds": 110.0
+  },
+  {
+   "script": "03e_generation_weighted",
+   "status": "ran",
+   "seconds": 4.0
+  },
+  {
+   "script": "03f_change_intervals",
+   "status": "ran",
+   "seconds": 8.0
+  },
+  {
+   "script": "03h_urbanized_area_split",
+   "status": "ran",
+   "seconds": 85.0
+  },
+  {
+   "script": "04_queue_vs_fleet",
+   "status": "ran",
+   "seconds": 18.0
+  },
+  {
+   "script": "04b_queue_decomposition",
+   "status": "ran",
+   "seconds": 15.0
+  },
+  {
+   "script": "13_extensions",
+   "status": "ran",
+   "seconds": 15.0
+  },
+  {
+   "script": "03b_survivorship",
+   "status": "ran",
+   "seconds": 4.0
+  },
+  {
+   "script": "06_validation",
+   "status": "ran",
+   "seconds": 85.0
+  },
+  {
+   "script": "16_further_checks",
+   "status": "ran",
+   "seconds": 187.0
+  },
+  {
+   "script": "05a_demand_by_county",
+   "status": "ran",
+   "seconds": 23.0
+  },
+  {
+   "script": "05b_demand_weighted_metrics",
+   "status": "ran",
+   "seconds": 15.0
+  },
+  {
+   "script": "05e_supply_demand_distance",
+   "status": "ran",
+   "seconds": 252.0
+  },
+  {
+   "script": "05i_haul_checks",
+   "status": "ran",
+   "seconds": 644.0
+  },
+  {
+   "script": "07_figures",
+   "status": "ran",
+   "seconds": 22.0
+  },
+  {
+   "script": "14_supplement_figures",
+   "status": "ran",
+   "seconds": 44.0
+  },
+  {
+   "script": "05d_figures_demand",
+   "status": "ran",
+   "seconds": 1.0
+  },
+  {
+   "script": "14b_figure_check",
+   "status": "ran",
+   "seconds": 0.0
+  }
+ ],
+ "result_tables_not_written_by_this_run": []
+}

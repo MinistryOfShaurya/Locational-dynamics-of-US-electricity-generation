@@ -1,0 +1,13 @@
+,0
+n_plants,19148.0
+state_mismatch,42.0
+outside_any_state,41.0
+open_after_retire,1.0
+open_before_1880,0.0
+open_missing_oper_or_retired,5.0
+county_centroid_coords_units,2279.0
+county_centroid_coords_gw,32.677219
+coord_drift_pairs,7169.0
+coord_drift_median_km,0.0
+coord_drift_gt5km,173.0
+coord_drift_gt50km,33.0

@@ -1,0 +1,5 @@
+rule,rule_part,joins,capacity_gw,joins_reviewed,capacity_reviewed_gw,accepted,rejected,unresolved,share_of_capacity_reviewed
+another generator ID of the same plant,same opening year (within 1) and capacity (within 15%),1465,68.01,0,0.0,0,0,0,0.0
+another generator ID of the same plant,"same unit number, nameplates within 2%, any opening year",40,0.96,0,0.0,0,0,0,0.0
+another generator ID of the same plant,"same unit number, opening years within 3 or one missing, capacity within 25%",47,2.55,0,0.0,0,0,0,0.0
+new plant code,at least half of the capacity of each plant matches unit by unit,277,10.14,0,0.0,0,0,0,0.0

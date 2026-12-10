@@ -1,0 +1,31 @@
+plant_id,plant_name,state,county,fuel,cap_mw,open_year,retire_year,lat,lon,coord_source,source
+58487,Granville Solar PV Power Project,NC,Granville,solar,2.5,2012.0,,36.411667,-78.593889,EIA plant file,EIA-860 2025
+10108,Hampton Facility,NH,Rockingham,oil,0.5,1978.0,2017.0,42.9383,-70.8406,EIA plant file,EIA-860M retired inventory
+61406,Essex Solar Center,VA,Essex,solar,20.0,2017.0,,37.834094,-76.799967,EIA plant file,EIA-860 2025
+60010,Orchard Ranch Solar,ID,Ada,solar,20.0,2017.0,,43.468228,-116.289566,EIA plant file,EIA-860 2025
+6113,Gibson,IN,Gibson,coal,667.9,1976.0,,38.372222,-87.765833,EIA plant file,EIA-860 2025
+68544,IL Bedford Park 6901 W 65th St,IL,Cook,solar,2.0,2025.0,,41.772696,-87.794305,EIA plant file,EIA-860 2025
+54344,ISG Weirton,WV,Hancock,gas,7.5,1919.0,2007.0,40.416667,-80.59167,EIA-860M inventory,EIA-860M retired inventory
+58257,Upper Pacolet Hydro,SC,Spartanburg,hydro,1.1,2013.0,,34.921389,-81.745556,EIA plant file,EIA-860 2025
+56981,Pyron Wind Farm LLC Hybrid,TX,Fisher,wind,249.0,2009.0,,32.5886,-100.6728,EIA plant file,EIA-860 2025
+56489,Elkins Generating Center,AR,Washington,gas_peaker,22.0,2010.0,,35.9714,-94.0014,EIA plant file,EIA-860 2025
+1560,Westport,MD,Baltimore City,oil,25.0,1940.0,1984.0,39.26604,-76.629537,EIA plant file,EIA-860A 1994
+2844,Poston,OH,Athens,coal,44.0,1950.0,1987.0,39.342729,-82.09958,county pop-weighted centroid (2020),EIA-860A 1994
+61600,Old Bridge Solar Farm,NJ,Monmouth,solar,8.8,2018.0,,40.444372,-74.243376,EIA plant file,EIA-860 2025
+67498,McFarland C,AZ,Yuma,storage,185.0,2025.0,,32.946009,-113.491553,EIA plant file,EIA-860 2025
+65495,"Ball Hill Wind Energy, LLC",NY,Chautauqua,wind,107.5,2023.0,,42.265261,-79.072522,EIA plant file,EIA-860 2025
+10748,Marina Landfill Gas,CA,Monterey,other,0.9,1997.0,2008.0,36.7131,-121.7686,EIA plant file,EIA-860M retired inventory
+60241,Union Renewable Energy Facility,SC,Union,other,1.6,2015.0,,34.61577,-81.818661,EIA plant file,EIA-860 2025
+61803,"Sierra Energy Storage, LLC",CA,Tuolumne,storage,10.0,2025.0,,37.8744,-120.477381,EIA plant file,EIA-860 2025
+69567,NL VA - Dry Fork,VA,Pittsylvania,solar,3.0,2025.0,,36.767191,-79.390087,EIA plant file,EIA-860 2025
+54842,Outagamie County Co-Generation Facility,WI,Outagamie,other,1.6,2007.0,2020.0,44.2869,-88.3339,EIA plant file,EIA-860M retired inventory
+10286,Cornell Hydro,NY,Tompkins,hydro,0.8,1981.0,,42.451922,-76.485092,EIA plant file,EIA-860 2025
+66393,Towanda Facility,PA,Bradford,gas_peaker,1.6,2021.0,,41.814444,-76.2875,EIA plant file,EIA-860 2025
+6544,Dam No. 5 Hydro Station,WV,Berkeley,hydro,0.5,1919.0,,39.605,-77.923055,EIA plant file,EIA-860 2025
+64020,West Riverside Energy Center,WI,Rock,gas,232.9,2020.0,,42.582051,-89.041214,EIA plant file,EIA-860 2025
+2627,Grahamsville,NY,Sullivan,hydro,18.0,1956.0,,41.8592,-74.5106,EIA plant file,EIA-860 2025
+67842,ME Fort Fairfield Solar Plant,ME,Aroostook,solar,2.8,2024.0,,46.694517,-67.969496,EIA plant file,EIA-860 2025
+57199,Glacier Hills,WI,Columbia,wind,162.0,2011.0,,43.563889,-89.148056,EIA plant file,EIA-860 2025
+59675,Innovative Solar 44,NC,Robeson,solar,4.9,2015.0,,34.85735,-79.10391,EIA plant file,EIA-860 2025
+67470,"GSPP 4643 Twelve Corners Road, LLC",NY,Cayuga,solar,4.7,2023.0,,42.841631,-76.445347,EIA plant file,EIA-860 2025
+63502,Oso Grande Wind Farm,NM,Lea,wind,33.8,2021.0,,32.9323,-103.6664,EIA plant file,EIA-860 2025
