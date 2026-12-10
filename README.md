@@ -10,7 +10,7 @@
   <img src="assets/poster.png" alt="Line drawing of a city on the left and power plants on the right, linked by a transmission line that carries power back to the city. A closed plant stands next to the city, while nuclear, coal, solar and wind plants stand farther away, over a faint outline of the contiguous US. An arrow labelled Outward Shift runs from the city out to the distant plants." width="900">
 </p>
 
-<p align="center"><em>Replication code and data for measuring how far US generating capacity sits from cities, their residents and their electricity demand.</em></p>
+<p align="center"><em>Replication code and data for measuring locational dynamics of US power generating capacity.</em></p>
 
 ---
 
@@ -389,10 +389,6 @@ Two files are over 100 MB and are downloaded on the first run if they are missin
 
 The code is released under the [MIT License](LICENSE).
 
-The data come from public sources, and their own terms apply. EIA, Census and USGS data are US government works, and so are SEDS and County Business Patterns. The zone-load files come from Feng and You's Data-Center-Equality repository under the MIT License (notice in `data_raw/zone_loads/LICENSE_Data-Center-Equality.txt`). The figure font, Source Sans 3, is under the SIL Open Font License (`assets/fonts/OFL.txt`).
+The data come from public sources, and their own terms apply. Users are solely responsible for complying with the terms and conditions that apply to the data they use.
 
----
-
-## Contact
-
-Questions about the data or code: please contact Shaurya Prakash, Virginia Tech.
+Here, EIA, Census and USGS data are US government works, and so are SEDS and County Business Patterns. The zone-load files come from Feng and You's Data-Center-Equality repository under the MIT License (notice in `data_raw/zone_loads/LICENSE_Data-Center-Equality.txt`). The figure font, Source Sans 3, is under the SIL Open Font License (`assets/fonts/OFL.txt`).
