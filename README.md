@@ -135,7 +135,7 @@ Cleans the raw files into `data_processed/`.
 | `02a_socio_acs2023.py` | Tract and county profiles from the 2019–23 American Community Survey |
 | `02a_socio_urban_areas.py` | 2020 and 2010 Census urban areas |
 | `02a_socio_boundaries.py` | County and state boundaries |
-| `01_build_plants.py` | **Builds the US generating fleet as a unit panel, 1950–2025.** Every EIA-860 file from 1990 to 2025 is one observation of each unit, retired units included. Each unit carries the fuel and capacity listed nearest to each year. Every join of two records into one unit is listed for review (`validation_link_review_queue.csv`, `validation_link_review_summary.csv`) |
+| `01_build_plants.py` | **Builds the US generating fleet unit by unit, 1950–2025.** Every EIA-860 file from 1990 to 2025 is one observation of each unit, retired units included. Each unit carries the fuel and capacity listed nearest to each year. Every join of two records into one unit is listed for review (`validation_link_review_queue.csv`, `validation_link_review_summary.csv`) |
 | `01b_plant_generation.py` | Plant net generation, 2005–2025, for generation weighting |
 | `02b_grid_dc_process_eia860m_lbnl.py` | Planned units (EIA-860M) and the interconnection queue (LBNL) |
 | `02b_grid_dc_process_uswtdb_uspvdb.py` | Wind turbine and solar databases |
@@ -175,7 +175,7 @@ Cleans the raw files into `data_processed/`.
 
 #### Pipeline 6: Electricity demand and the distance from plant to demand
 
-People are not the same as electricity demand. This pipeline builds county electricity demand for 1960–2024, repeats the population-based measures with demand as the weight, and measures the least distance from plant output to demand.
+Electricity is not only used where people live, factories, mines and offices use lot of it too. Here we build county electricity demand for 1960–2024, redo the population measures with demand as weight, and measure the least distance plant output has to travel to reach demand.
 
 | Script | What it does | Outputs |
 |---|---|---|
@@ -209,28 +209,30 @@ bash run_all.sh
 python 06b_rerun_compare.py results_shipped
 ```
 
-`run_all.sh` does not make this comparison itself, because that would need data/tables of an earlier run. The script compares the list of files, the columns, the number of rows and every cell as it is written in the file, with no type guessing (for example, `001` and `1` are different cells, and an empty cell differs from the text `NA`). Columns of text and whole numbers (identifiers, years, counts) must match exactly for this to be accurate. A tolerance (relative 1e-9 by default; set it with `--rtol` and `--atol`) applies only to columns of decimal numbers. The script prints a table and exits with status 1 if any table differs or is missing. It also writes `results/validation_rerun.csv` and `results/rerun_check.json`.
+`run_all.sh` does not do this comparison itself, it needs the tables of an earlier run. The script compares the file list, columns, row counts and every cell as written in the file (`001` and `1` count as different). Text and whole-number columns must match exactly, decimal columns within a tolerance (relative 1e-9 by default, change it with `--rtol` and `--atol`). It prints a table, exits with status 1 if any table differs or is missing, and writes `results/validation_rerun.csv` and `results/rerun_check.json`.
 
-A re-run that matches shows that the code gives the same tables again. It does not show that the tables are factually right: for this, please refer to Pipeline 5 and the review records.
+Matching tables only tell that the code gives the same result again. For checks of the data itself see Pipeline 5 and Review records.
 
-Expectations after running the code. On another machine most tables agree within the tolerance without being identical (differences near 1e-12, from the order of floating-point sums), and one table can differ beyond it: `c1_supply_demand_by_fuel.csv`. The least total distance is the same, but more than one assignment of output to demand attains it, and a fuel's mean distance differed by up to 0.04 km between a macOS and a Linux run.
+What to expect: on another machine most tables agree within the tolerance but are not identical (differences near 1e-12, from the order of floating-point sums). One table can differ more, `c1_supply_demand_by_fuel.csv`. The least total distance is the same, but more than one assignment of output to demand gives it, and a fuel's mean distance differed by up to 0.04 km between our macOS and Linux runs.
 
 ### Review records
 
-The pipeline only prepares the lists for review, it does not review anything. Candidates are written to `results/`. What a person decided after checking them is kept in `review/`, and no script writes there. A candidate is `unreviewed` until someone checked it against a source and wrote down the source, their name and the decision.
+Scripts only list records for checking (in `results/`). What a person found is written by hand in `review/`, no script writes there.
 
-| Candidates (`results/`) | Decisions (`review/`) | Used by |
-|---|---|---|
-| `validation_spotcheck_sample.csv`, a fixed random sample of 30 plants; state in `validation_spotcheck_review.csv` | `spotcheck_review.csv` | `06_validation.py` |
-| `validation_anomalies.csv`, the records flagged by the checks | `anomaly_review.csv` | `06_validation.py` |
-| `validation_link_review_queue.csv`, every join of generator records | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
-| `validation_figure_captions.csv`, every figure with the hash of its file | `figure_caption_review.csv` | `14b_figure_check.py` |
+Up to now only the spot check is done by hand. We checked all 30 plants of the sample against satellite imagery at the coordinates, the Census county at that point and the EIA generator inventories. 16 are accepted. 1 is rejected (Poston, its coordinates are only the county centre). 13 are unresolved: for 11 the imagery at the pin does not clearly show the plant, and for 2 the pin falls in the next county. The other lists are not checked by anyone yet and stay `unreviewed`.
 
-`review/README.md` gives the columns and how to record a check.
+| List (`results/`) | Checked by a person | Decisions (`review/`) | Used by |
+|---|---|---|---|
+| `validation_spotcheck_sample.csv`, 30 plants drawn at random (state in `validation_spotcheck_review.csv`) | 30 of 30 | `spotcheck_review.csv` | `06_validation.py` |
+| `validation_anomalies.csv`, records flagged by the checks | 0 of 262 | `anomaly_review.csv` | `06_validation.py` |
+| `validation_link_review_queue.csv`, every join of two generator records | 0 of 1,829 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
+| `validation_figure_captions.csv`, every figure with the hash of its file | 0 of 36 | `figure_caption_review.csv` | `14b_figure_check.py` |
+
+Columns and how to add a check: `review/README.md`.
 
 ### Where each figure and table in the paper comes from
 
-`figure_manifest.csv` is the record of the figures: for each file, the number it carries in the paper, the script that draws it and the result tables it reads. File names do not change when the paper is renumbered, only the manifest does.
+`figure_manifest.csv` is the record of the figures: for each file, the number it carries in the paper, the script that draws it and the result tables it reads. If the paper is renumbered only the manifest changes, the file names stay.
 
 | Paper | File |
 |---|---|
