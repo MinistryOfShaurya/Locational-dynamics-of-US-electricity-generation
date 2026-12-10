@@ -68,8 +68,9 @@ Pinned versions are in [`requirements.txt`](requirements.txt).
 | OS | Version |
 |----|---------|
 | macOS | 27 (arm64) |
+| Linux | Ubuntu 24.04 (x86_64) |
 
-With Python 3.13, full run from raw data.
+With Python 3.13, full run from raw data on each.
 
 ### Hardware
 

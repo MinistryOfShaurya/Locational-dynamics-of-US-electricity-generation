@@ -18,7 +18,7 @@ fig26_new_capacity_by_distance.png,Figure 2,07_figures.py,main text,6099cf875f60
 fig27_distance_to_demand.png,Figure 11,05d_figures_demand.py,main text,b612ddc01f3cab9ef5cdfe2428778c4cf82411a66c7f2f8cc28eb6bb190f4265,1,2,unreviewed,,,,,
 fig29_supply_demand_separation.png,Figure 12,07_figures.py,main text,3a48154118bf70a2c2984377b57af04539d07368117953ec06565d99f2613864,0,3,unreviewed,,,,,
 fig30_footprint_sensitivity.png,Figure S22,07_figures.py,supplement,2a24a1bdc8cc260fb60b775fa5c41872617d07fd9dae794230c63891adc9cc5a,0,3,unreviewed,,,,,
-fig33_change_by_reference.png,Figure 10,07_figures.py,main text,91f36e968a86f5f89672e05ea6bb116098956c5eaaad563b69dc47ff2230047a,0,0,unreviewed,,,,,
+fig33_change_by_reference.png,Figure 10,07_figures.py,main text,2813f947503d28077a516987d8b1acd20801852219c35ba8cd8f00cf578467db,0,0,unreviewed,,,,,
 supp/S01_decades_coal.png,Figure S6,14_supplement_figures.py,supplement; figures/supp/captions.json,42477731d1819fd551a39a5b41e0c90c376c40be76665b7f0e5fefdc653366f8,0,0,unreviewed,,,,,
 supp/S02_decades_gas.png,Figure S7,14_supplement_figures.py,supplement; figures/supp/captions.json,8e625fd9cfbe6eda1404009a1cfa573762eab04caec5fbe096ef133e531eb13b,0,0,unreviewed,,,,,
 supp/S03_decades_nuclear.png,Figure S8,14_supplement_figures.py,supplement; figures/supp/captions.json,110e7ea43ca39ae2768a8d4bf8c9d2b549f9e60afcdbccde61259226f6119112,0,0,unreviewed,,,,,

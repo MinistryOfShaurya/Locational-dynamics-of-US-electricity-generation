@@ -80,7 +80,7 @@ step "Pipeline 6: electricity demand and the distance from plant to demand"
 run 05a_demand_by_county
 run 05b_demand_weighted_metrics
 run 05e_supply_demand_distance
-run 05i_haul_checks          # about half an hour: 200 redraws of the plants
+run 05i_haul_checks          # about 11 minutes: states left out, 200 half-samples of the plants
 
 step "Pipeline 7: figures"
 run 07_figures

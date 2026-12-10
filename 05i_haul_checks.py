@@ -5,8 +5,8 @@ Checks on the least distance of 05e
 (2) Shapley split of a change into siting, utilisation and demand, and the split with the fleet as one factor
     (siting and utilisation together), which equals the plants term of 05e
 (3) ranges of the changes: whole states left out in turn, and half of the plants drawn without replacement
-    (200 half-samples, the same plants in every year; the range for the full fleet scales their spread by the square
-    root of 1/2)
+    (200 half-samples, the same plants in every year; with half of the plants drawn, their spread is already the
+    spread of the full fleet, as in a delete-d jackknife with d = n/2, and the range is not rescaled)
 (4) other demand surfaces (industry by population, no industrial demand) and other capacity factors
     (averaged over five years, national factor of the year)
 (5) a fleet for 2030: the 2025 fleet less scheduled retirements, plus EIA-860M planned units or active requests
@@ -172,8 +172,8 @@ if not PARTS or '3' in PARTS:
                              least_with_one_state_out=dj.min(), most_with_one_state_out=dj.max(), states_out_with_sign_of_estimate=float(np.mean(np.sign(dj.dropna()) == np.sign(e))),
                              half_samples=NS, half_sample_median=dh.median(), half_sample_lo=dh.quantile(0.025), half_sample_hi=dh.quantile(0.975),
                              half_samples_with_sign_of_estimate=float(np.mean(np.sign(dh) == np.sign(e))),
-                             # m-out-of-n range for the full fleet: the spread of the half-samples about their median, scaled by the square root of 1/2
-                             range_lo=e + np.sqrt(0.5) * (dh.quantile(0.025) - dh.median()), range_hi=e + np.sqrt(0.5) * (dh.quantile(0.975) - dh.median())))
+                             # range for the full fleet: the spread of the half-samples about their median, placed around the estimate
+                             range_lo=e + (dh.quantile(0.025) - dh.median()), range_hi=e + (dh.quantile(0.975) - dh.median())))
     K = pd.DataFrame(rows); K.to_csv(os.path.join(OUT, 'c1_haul_states_and_half_samples.csv'), index=False); print(K.round(2).to_string())
 
 # ---- 4. other demand surfaces and other capacity factors ----
