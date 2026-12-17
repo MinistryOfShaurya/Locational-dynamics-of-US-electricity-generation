@@ -175,14 +175,18 @@ if run(5):
     print(O[(O.kind == 'opened in') & O.group.isin(['all', 'coal', 'gas', 'wind_solar_storage'])].pivot_table(index=['rule', 'group'], columns='year', values='d_at_opening').round(1).to_string())
 
 # ---- 6. retirements: distance, age and size ----
-def logit(X, y, w=None, iters=50):
-    """Unpenalised logistic regression by Newton steps. Returns coefficients and their standard errors."""
+def logit(X, y, w=None, iters=50, cluster=None):
+    """Unpenalised logistic regression by Newton steps. Returns coefficients and their standard errors
+    (with cluster: also the standard errors that let units of one cluster move together)."""
     b = np.zeros(X.shape[1]); w = np.ones(len(y)) if w is None else w
     for _ in range(iters):
         p = 1 / (1 + np.exp(-X @ b)); W = w * p * (1 - p); H = X.T @ (X * W[:, None]) + 1e-8 * np.eye(X.shape[1])
         step = np.linalg.solve(H, X.T @ (w * (y - p))); b += step
         if np.abs(step).max() < 1e-9: break
-    return b, np.sqrt(np.diag(np.linalg.inv(H)))
+    Hi = np.linalg.inv(H)
+    if cluster is None: return b, np.sqrt(np.diag(Hi))
+    S = pd.DataFrame(X * (w * (y - p))[:, None]).groupby(np.asarray(cluster)).sum().values; n = len(S)      # scores summed by cluster
+    return b, np.sqrt(np.diag(Hi)), np.sqrt(np.diag(Hi @ (S.T @ S) @ Hi * n / (n - 1)))
 if run(6):
     rows = []
     for (y0, y1), grp in [((2010, 2025), 'coal'), ((2010, 2025), 'fossil'), ((2000, 2010), 'coal'), ((2000, 2010), 'fossil')]:
@@ -192,16 +196,17 @@ if run(6):
         dums = pd.get_dummies(s[['fuel', 'state']].astype(str), drop_first=True, dtype=float)
         dums = dums.loc[:, dums.sum() >= 5]                      # drop very rare categories
         base = np.c_[np.ones(len(s)), s.age / 10, s.lcap, dums.values]
-        b1, se1 = logit(np.c_[base, s.ldist], s.ret.values)
+        b1, se1, sc1 = logit(np.c_[base, s.ldist], s.ret.values, cluster=s.plant_id.values)      # units of one plant mostly retire together -> intervals by plant
         b0, _ = logit(base, s.ret.values); p0 = 1 / (1 + np.exp(-base @ b0))
         w = s.cap_mw.values; d = s.d_ua_km.values; r = s.ret.values
         obs_ret, obs_stay = wavg(d, w * r), wavg(d, w * (1 - r)); pred_ret, pred_stay = wavg(d, w * p0), wavg(d, w * (1 - p0))
-        rows.append(dict(period=f'{y0}-{y1}', group=grp, units=len(s), gw=w.sum() / 1e3, retired_gw=(w * r).sum() / 1e3,
+        rows.append(dict(period=f'{y0}-{y1}', group=grp, units=len(s), plants=s.plant_id.nunique(), gw=w.sum() / 1e3, retired_gw=(w * r).sum() / 1e3,
                          retired_d_km=obs_ret, still_operating_d_km=obs_stay,
                          predicted_retired_d_km=pred_ret, predicted_still_operating_d_km=pred_stay,
                          gap_explained_by_age_size_fuel_state=(pred_stay - pred_ret) / (obs_stay - obs_ret),
                          odds_ratio_per_doubling_of_distance=float(np.exp(b1[-1] * np.log(2))),
-                         odds_ratio_lo=float(np.exp((b1[-1] - 1.96 * se1[-1]) * np.log(2))), odds_ratio_hi=float(np.exp((b1[-1] + 1.96 * se1[-1]) * np.log(2))),
+                         odds_ratio_lo=float(np.exp((b1[-1] - 1.96 * sc1[-1]) * np.log(2))), odds_ratio_hi=float(np.exp((b1[-1] + 1.96 * sc1[-1]) * np.log(2))),
+                         odds_ratio_lo_units_independent=float(np.exp((b1[-1] - 1.96 * se1[-1]) * np.log(2))), odds_ratio_hi_units_independent=float(np.exp((b1[-1] + 1.96 * se1[-1]) * np.log(2))),
                          odds_ratio_per_decade_of_age=float(np.exp(b1[1])), odds_ratio_per_doubling_of_size=float(np.exp(b1[2] * np.log(2)))))
     RT = pd.DataFrame(rows); RT.to_csv(os.path.join(OUT, 'c1_retirement_model.csv'), index=False); print(RT.round(3).T.to_string())
 

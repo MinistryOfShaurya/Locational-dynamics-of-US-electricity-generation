@@ -6,7 +6,7 @@ Solved inside each interconnection with supply scaled to demand. Plants without 
 the majority of their five nearest plants. Checks: one national market, NERC regions, balancing authorities.
 Supply: estimated output (03e), nameplate, and published output for 2005-2025. The 2025 fleet is set against 2024 demand.
 Last part: output reported by utility plants on Form EIA-759 for 1970, 1980 and 1990 set against the estimated output,
-and the fuels they reported set against the fuel classes of the fleet.
+the fuels they reported set against the fuel classes of the fleet, and the capacity the form lists set against the fleet.
 """
 import os, sys, glob
 import numpy as np, pandas as pd, ot
@@ -117,7 +117,7 @@ Fh = pd.DataFrame(fuel); Fh.to_csv(os.path.join(OUT, 'c1_supply_demand_by_fuel.c
 
 # ---- did the plants move or did the demand? (Shapley split, same as for the proximity share) ----
 sp = []
-for y0, y1 in [(1960, 2025), (1970, 2025), (1970, 1990), (1990, 2010), (2010, 2025)]:
+for y0, y1 in [(1960, 2025), (1970, 2025), (1970, 1990), (1990, 2025), (1990, 2010), (2010, 2025)]:
     W = {(a, b): summarise(transport(supply(a, GEN), demand(b), 'ic')[0])['mean_km'] for a in (y0, y1) for b in (y0, y1)}
     plants = 0.5 * ((W[y1, y0] - W[y0, y0]) + (W[y1, y1] - W[y0, y1])); dem = 0.5 * ((W[y0, y1] - W[y0, y0]) + (W[y1, y1] - W[y1, y0]))
     sp.append(dict(y0=y0, y1=y1, km0=W[y0, y0], km1=W[y1, y1], change=W[y1, y1] - W[y0, y0], plants=plants, demand=dem,
@@ -129,7 +129,7 @@ SP = pd.DataFrame(sp); SP.to_csv(os.path.join(OUT, 'c1_supply_demand_plants_vs_d
 dua = pd.read_parquet(os.path.join(PROC, 'plant_geometry_metrics.parquet')).set_index('plant_id').d_ua_km
 REP_FUEL = {'BIT': 'coal', 'LIG': 'coal', 'ANT': 'coal', 'SUB': 'coal', 'NG': 'gas', 'SNG': 'gas', 'OIL': 'oil', 'FO2': 'oil', 'FO4': 'oil', 'FO5': 'oil', 'FO6': 'oil',
             'PC': 'oil', 'CRU': 'oil', 'KER': 'oil', 'JF': 'oil', 'UR': 'nuclear', 'WAT': 'hydro'}   # fuel codes of the form -> fuel family
-chk, miss, fu = [], [], []
+chk, miss, fu, cp = [], [], [], []
 for y in (1970, 1980, 1990):
     f = os.path.join(RAW, 'eia759', f'f759{y}u.xls')
     if not os.path.exists(f): print(f'{f} not found -> no check against reported output for {y}'); continue
@@ -156,6 +156,17 @@ for y in (1970, 1980, 1990):
         row.update({f'least_km_{n}': summarise(o)['mean_km'], **{f'least_km_{n}_{r.region}': r.mean_km for r in o.itertuples()}})
     row['least_km_all_plants_estimated'] = float(S[(S.year == y) & (S.weight == GEN) & (S.partition == 'interconnection')].mean_km.iloc[0])
     chk.append(row)
+    # capacity as the form lists it, plant by plant, at the same coordinates -> distance without any unit matching (the 1990 file lists none)
+    c = e[e.plant_id > 0].groupby('plant_id').mw.sum(); c = c[(c > 0) & c.index.isin(dua.index)]
+    if len(c):
+        fl = operating(g, y).groupby('plant_id').cap_mw.sum(); fs = fl.reindex(c.index).fillna(0); d = dua.reindex(c.index); df = dua.reindex(fl.index)
+        more = (c - fs).clip(lower=0); less = (fs - c).clip(lower=0)
+        cp.append(dict(year=y, listed_gw=e.mw.sum() / 1e3, listed_gw_at_fleet_coordinates=c.sum() / 1e3, plants=len(c),
+                       km_listed_capacity=np.average(d, weights=c), pct_inside_listed_capacity=100 * c[d == 0].sum() / c.sum(),
+                       fleet_gw=fl.sum() / 1e3, km_fleet=np.average(df, weights=fl), pct_inside_fleet=100 * fl[df == 0].sum() / fl.sum(),
+                       fleet_gw_at_those_plants=fs.sum() / 1e3, km_fleet_at_those_plants=np.average(d, weights=fs),
+                       listed_above_fleet_gw=more.sum() / 1e3, km_listed_above_fleet=np.average(d, weights=more),
+                       fleet_above_listed_gw=less.sum() / 1e3, km_fleet_above_listed=np.average(d, weights=less)))
     # fuel classes of the fleet at these plants against the fuels the plants reported (gas = steam, combined cycle and peakers; hydro with pumped storage)
     r = e[e.held == 'operating in the fleet that year'].assign(fam=lambda d: d.FUELDESC.astype(str).str.strip().map(REP_FUEL).fillna('other'))
     r = r.groupby(['plant_id', 'fam']).mwh.sum().clip(lower=0).unstack(fill_value=0); r = r[r.sum(axis=1) > 0]
@@ -175,6 +186,7 @@ if chk:
     CK = pd.DataFrame(chk); CK.to_csv(os.path.join(OUT, 'c1_reported_output_1970_1990.csv'), index=False)
     pd.concat(miss)[['year', 'plant_id', 'PLTNAME', 'UTILNAME', 'FIPST', 'held', 'mwh', 'mw']].sort_values(['year', 'mwh'], ascending=[True, False]).to_csv(os.path.join(OUT, 'c1_reported_output_plants_not_matched.csv'), index=False)
     FU = pd.DataFrame(fu); FU.to_csv(os.path.join(OUT, 'c1_reported_fuels_1970_1990.csv'), index=False)
+    CP = pd.DataFrame(cp); CP.to_csv(os.path.join(OUT, 'c1_reported_capacity_1970_1980.csv'), index=False)
 
 pd.set_option('display.width', 250)
 for k in ['mean_km', 'share_within_50km', 'share_within_100km']:
@@ -184,4 +196,4 @@ print(q.pivot(index='year', columns='region', values='mean_km').round(1).to_stri
 print(Fh.pivot(index='year', columns='fuel', values='haul_km').round(0).to_string())
 print(SP.round(1).to_string(index=False))
 print(S[S.partition == 'interconnection'].pivot(index='year', columns='weight', values='share_beyond_500km').round(3).to_string())
-if chk: print(CK.set_index('year').T.round(3).to_string()); print(FU.round(1).to_string(index=False))
+if chk: print(CK.set_index('year').T.round(3).to_string()); print(FU.round(1).to_string(index=False)); print(CP.set_index('year').T.round(2).to_string())

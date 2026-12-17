@@ -6,12 +6,14 @@ Checks on the least distance of 05e
     (siting and utilisation together), which equals the plants term of 05e. Where the factors of one year meet the
     fleet of another, a state factor above one is not a utilisation rate (the state burned more of the fuel than its
     listed units could) -> the national factor of that fuel and year is used; repeated with the factor capped at one
-    and with the factors as estimated
+    and with the factors as estimated. A state and fuel with no factor in the other year keeps the factor of its own
+    year; repeated with the national factor of the other year
 (3) ranges of the changes: whole states left out in turn, and half of the plants drawn without replacement
     (200 half-samples, the same plants in every year; with half of the plants drawn, their spread is already the
     spread of the full fleet, as in a delete-d jackknife with d = n/2, and the range is not rescaled)
 (4) other demand surfaces (industry by population, no industrial demand) and other capacity factors
-    (averaged over five years, national factor of the year)
+    (averaged over five years, national factor of the year); the change since 1990 under each, split between
+    the fleet and demand
 (5) a fleet for 2030: the 2025 fleet less scheduled retirements, plus EIA-860M planned units or active requests
     multiplied by the share of requests that reached operation (16, part 3)
 
@@ -132,18 +134,20 @@ if not PARTS or '1' in PARTS:
 
 # ---- 2. siting, utilisation and demand ----
 if not PARTS or '2' in PARTS:
-    RULES = [('national', 'factor above one replaced by the national factor (main)'), ('one', 'factor above one capped at one'), (None, 'factors as estimated')]
+    RULES = [('national', True, 'factor above one replaced by the national factor (main)'), ('one', True, 'factor above one capped at one'), (None, True, 'factors as estimated'),
+             ('national', False, 'state and fuel with no factor in the other year given the national factor of that year')]
     PERIODS = [(1970, 1990), (1990, 2025), (1990, 2010), (2010, 2025), (1970, 2025)]
     _H = {}
-    def corner(a, c, b, av, rule):
-        """Least distance with the fleet of year a, the factors of year c and the demand of year b."""
-        k = (a, c, b, av, rule if a != c else None)           # a fleet with the factors of its own year is the series itself
-        if k not in _H: _H[k] = haul(plant_supply(fleet(a), factor_table(c, av), factor_table(a, av), above_one=k[4]), demand(b))
+    def corner(a, c, b, av, rule, own=True):
+        """Least distance with the fleet of year a, the factors of year c and the demand of year b.
+        own: a state and fuel with no factor in year c keeps the factor of its own year (False -> the national factor of year c)."""
+        k = (a, c, b, av, rule if a != c else None, own or a == c)           # a fleet with the factors of its own year is the series itself
+        if k not in _H: _H[k] = haul(plant_supply(fleet(a), factor_table(c, av), factor_table(a, av) if k[5] else None, above_one=k[4]), demand(b))
         return _H[k]
-    def shapley(y0, y1, av, rule, lab):
+    def shapley(y0, y1, av, rule, lab, own=True):
         out = []
         for r in REG:
-            v = lambda a, c, b: corner(y1 if a else y0, y1 if c else y0, y1 if b else y0, av, rule)[r]; sh = [0.0, 0.0, 0.0]
+            v = lambda a, c, b: corner(y1 if a else y0, y1 if c else y0, y1 if b else y0, av, rule, own)[r]; sh = [0.0, 0.0, 0.0]
             for perm in itertools.permutations(range(3)):
                 state = [0, 0, 0]
                 for k in perm:
@@ -158,9 +162,9 @@ if not PARTS or '2' in PARTS:
             rows += shapley(y0, y1, av, 'national', lab); print(lab, y0, y1, 'done', flush=True)
     T = pd.DataFrame(rows); T.to_csv(os.path.join(OUT, 'c1_haul_three_way.csv'), index=False); print(T.round(1).to_string())
     rows = []
-    for rule, rl in RULES:
+    for rule, own, rl in RULES:
         for y0, y1 in PERIODS:
-            rows += [dict(rule=rl, **{k: v for k, v in r.items() if k not in ('factors', 'fleet_as_one_factor', 'demand_with_fleet_as_one_factor')}) for r in shapley(y0, y1, False, rule, '')]
+            rows += [dict(rule=rl, **{k: v for k, v in r.items() if k not in ('factors', 'fleet_as_one_factor', 'demand_with_fleet_as_one_factor')}) for r in shapley(y0, y1, False, rule, '', own)]
         print(rl, 'done', flush=True)
     TR = pd.DataFrame(rows); TR.to_csv(os.path.join(OUT, 'c1_haul_three_way_factor_rules.csv'), index=False)
     print(TR[TR.region.isin(['United States', 'Western'])].round(1).to_string())
@@ -174,6 +178,16 @@ if not PARTS or '2' in PARTS:
                     rows.append(dict(factors_of=c, fleet_of=a, state=s_, fuel=f, state_factor=v, national_factor=nat.get(f, 0.0), fleet_capacity_mw=cap[(s_, f)],
                                      output_as_estimated_twh=cap[(s_, f)] * 8760 * v / 1e6, output_with_national_factor_twh=cap[(s_, f)] * 8760 * nat.get(f, 0.0) / 1e6))
     pd.DataFrame(rows).to_csv(os.path.join(OUT, 'c1_haul_factors_above_one.csv'), index=False)
+    # the capacity that the second pair of rules touches: fleet of one year in a state and fuel with no factor in the other year, by fuel
+    rows = []
+    for y0, y1 in PERIODS:
+        for c, a in [(y0, y1), (y1, y0)]:
+            tab = factor_table(c, False)[0]; own, nat = factor_table(a, False); fl = fleet(a)
+            fl = fl.assign(twh=[m * 8760 * own.get((s_, f), nat.get(f, 0.0)) / 1e6 for s_, f, m in zip(fl.state.values, fl.fuel.values, fl.cap_mw.values)],
+                           missing=[(s_, f) not in tab for s_, f in zip(fl.state.values, fl.fuel.values)])
+            for f, q in fl[fl.missing].groupby('fuel'):
+                rows.append(dict(factors_of=c, fleet_of=a, fuel=f, fleet_capacity_gw=q.cap_mw.sum() / 1e3, output_with_own_factors_twh=q.twh.sum(), pct_of_fleet_output=100 * q.twh.sum() / fl.twh.sum()))
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, 'c1_haul_factors_missing.csv'), index=False)
 
 # ---- 3. whole states left out in turn, and half of the plants drawn without replacement ----
 # a state left out takes its plants and its counties with it; a half-sample keeps every county and the same plants in every year
@@ -218,14 +232,16 @@ if not PARTS or '4' in PARTS:
         d0 = D[D.year == min(y, 2024)].set_index('fips')
         v = (d0.res + d0.com + d0.trn) if col is None else d0[col]
         return C.assign(w=v.reindex(C.fips).fillna(0).values)
-    rows = []
+    def facs(y):
+        tab = factor_table(y, False)
+        return {'state factors of the year (main)': tab, 'state factors averaged over five years': factor_table(y, True), 'national factor of the year': ({}, tab[1])}
+    rows = []; H = {}
     for y in [1970, 1990, 2010, 2025]:
-        st = fleet(y); tab = factor_table(y, False)
-        FAC = {'state factors of the year (main)': tab, 'state factors averaged over five years': factor_table(y, True), 'national factor of the year': ({}, tab[1])}
+        st = fleet(y)
         for dl, col in DEM.items():
             d = demand_v(y, col)
-            for fl, ft in FAC.items():
-                h = haul(plant_supply(st, ft), d); rows += [dict(year=y, demand=dl, factors=fl, region=r, km=h[r]) for r in REG]
+            for fl, ft in facs(y).items():
+                h = H[y, y, dl, fl] = haul(plant_supply(st, ft), d); rows += [dict(year=y, demand=dl, factors=fl, region=r, km=h[r]) for r in REG]
         print(y, 'done', flush=True)
     V = pd.DataFrame(rows); out = []
     for (dl, fl, r), q in V.groupby(['demand', 'factors', 'region']):
@@ -234,6 +250,18 @@ if not PARTS or '4' in PARTS:
             out.append(dict(demand=dl, factors=fl, region=r, period=f'{a}-{b}', km0=k[a], km1=k[b], change=k[b] - k[a]))
     V2 = pd.DataFrame(out); V2.to_csv(os.path.join(OUT, 'c1_haul_variants.csv'), index=False)
     print(V2[V2.region == 'United States'].pivot_table(index=['demand', 'factors'], columns='period', values='change').round(1).to_string())
+    # the change since 1990 under each variant, split between the fleet (each year's plants with their own factors) and demand: average of the two orderings
+    y0, y1 = 1990, 2025; out = []
+    for dl, col in DEM.items():
+        for fl in facs(y0):
+            for a, b in [(y0, y1), (y1, y0)]: H[a, b, dl, fl] = haul(plant_supply(fleet(a), facs(a)[fl]), demand_v(b, col))
+            for r in REG:
+                W = {k: H[k[0], k[1], dl, fl][r] for k in [(y0, y0), (y0, y1), (y1, y0), (y1, y1)]}
+                out.append(dict(demand=dl, factors=fl, region=r, period=f'{y0}-{y1}', change=W[y1, y1] - W[y0, y0],
+                                fleet=0.5 * ((W[y1, y0] - W[y0, y0]) + (W[y1, y1] - W[y0, y1])), demand_part=0.5 * ((W[y0, y1] - W[y0, y0]) + (W[y1, y1] - W[y1, y0]))))
+        print(dl, 'split done', flush=True)
+    V3 = pd.DataFrame(out); V3.to_csv(os.path.join(OUT, 'c1_haul_variants_fleet_demand.csv'), index=False)
+    print(V3[V3.region == 'United States'].round(1).to_string(index=False))
 
 # ---- 5. a fleet for 2030: the 2025 fleet less scheduled retirements, plus planned units or completed requests ----
 if not PARTS or '5' in PARTS:
