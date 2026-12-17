@@ -19,14 +19,14 @@
 | | 1970 | 2025 | File |
 |---|---|---|---|
 | Mean distance from capacity to the nearest urban area (≥50,000 people) | 20.6 km | 32.2 km | `results/c1_capacity_weighted_metrics.csv` |
-| Same, capacity-weighted median | 2.0 km | 17.2 km | `results/c1_median_and_storage.csv` |
-| Same, without hydro | 13.9 km | 30.7 km | `results/c1_capacity_weighted_metrics.csv` |
-| Same, weighted by the electricity each unit produces | 21.0 km | 31.2 km | `results/c1_generation_weighted_series.csv` |
+| Same, capacity-weighted median | 2.1 km | 17.2 km | `results/c1_median_and_storage.csv` |
+| Same, without hydro | 14.0 km | 30.7 km | `results/c1_capacity_weighted_metrics.csv` |
+| Same, weighted by the electricity each unit produces | 21.0 km | 31.3 km | `results/c1_generation_weighted_series.csv` |
 | Distance to the Census urbanized areas of each census (about three-fifths of the fall is from newly designated areas) | 33.2 km (1990) | 26.0 km (2010) | `results/c1_same_year_footprints.csv`, `results/c1_urbanized_area_split.csv` |
-| Distance to the built-up urban land of the same year, two rules for urban land | 38.6–52.2 km | 23.1–29.4 km (2010) | `results/c1_same_year_footprints.csv` |
+| Distance to the built-up urban land of the same year, two rules for urban land | 38.7–52.2 km | 23.1–29.5 km (2010) | `results/c1_same_year_footprints.csv` |
 | Distance when it opened, to the urbanized areas of its census: capacity added in the 1990s, and in 2020–2025 | 24.0 km (1990s) | 42.3 km (2020–2025) | `results/c1_distance_at_opening.csv` |
-| Least distance the year's output must travel to reach the year's demand, within interconnections | 97 km | 103 km (124 km in 1990) | `results/c1_supply_demand_distance.csv`, `results/c1_haul_states_and_half_samples.csv` |
-| Plants' shift minus residents' shift since 1970 (`relative_shift` in the files) | | 14.4 km (19.5 km without hydro) | `results/c1_relative_shift.csv` |
+| Least distance from the year's output to the year's demand, within interconnections (a lower bound) | 97 km | 106 km (124 km in 1990) | `results/c1_supply_demand_distance.csv`, `results/c1_haul_states_and_half_samples.csv` |
+| Plants' shift minus residents' shift since 1970 (`relative_shift` in the files) | | 14.3 km (19.5 km without hydro) | `results/c1_relative_shift.csv` |
 | Share of the fall in proximity that comes from fleet change (plants opening and closing) | | about 80% | `results/c1_plants_vs_people.csv` |
 | Plants' shift minus the shift of modelled electricity demand since 1970 | | 11.9 km | `results/c1_demand_weighted_metrics.csv` |
 | Mean distance counting plants, not megawatts: all plants (plants of 20 MW or more) | 43.2 km (27.2 km) | 29.7 km (39.1 km) | `results/validation_sensitivity.csv` |
@@ -136,7 +136,7 @@ Cleans the raw files into `data_processed/`.
 | `02a_socio_acs2023.py` | Tract and county profiles from the 2019–23 American Community Survey |
 | `02a_socio_urban_areas.py` | 2020 and 2010 Census urban areas |
 | `02a_socio_boundaries.py` | County and state boundaries |
-| `01_build_plants.py` | **Builds the US generating fleet unit by unit, 1950–2025.** Every EIA-860 file from 1990 to 2025 is one observation of each unit, retired units included. Each unit carries the fuel and capacity listed nearest to each year. Every join of two records into one unit is listed for review (`validation_link_review_queue.csv`, `validation_link_review_summary.csv`) |
+| `01_build_plants.py` | **Builds the US generating fleet unit by unit, 1950–2025.** Every EIA-860 file from 1990 to 2025 is one observation of each unit, retired units included. Each unit carries the fuel and capacity listed nearest to each year. Every join of two records into one unit is listed for review (`validation_link_review_queue.csv`, `validation_link_review_summary.csv`), and 160 of them are marked to check first (`check_first`) |
 | `01b_plant_generation.py` | Plant net generation, 2005–2025, for generation weighting |
 | `02b_grid_dc_process_eia860m_lbnl.py` | Planned units (EIA-860M) and the interconnection queue (LBNL) |
 | `02b_grid_dc_process_uswtdb_uspvdb.py` | Wind turbine and solar databases |
@@ -147,9 +147,9 @@ Cleans the raw files into `data_processed/`.
 |---|---|---|
 | `03_component1_distance.py` | Capacity-weighted distance to the nearest urban area, people within 50 km of each megawatt, residents' distance to the nearest plant. 95% bootstrap intervals | `c1_capacity_weighted_metrics.csv`, `c1_generation_weighted_metrics.csv`, `c1_people_to_plants.csv` |
 | `03g_centroid_plants.py` | Plants with no coordinates in any file (placed at the population centre of their county): share of capacity and of plants, and the resident distance with and without them | `c1_centroid_plants.csv`, `c1_resident_distance_bounds.csv` |
-| `03c_decomposition_historical.py` | Kitagawa split into fuel mix and siting within fuels, counterfactuals, test against each census year's own cities | `c1_decomposition.csv`, `c1_counterfactual_series.csv`, `c1_historical_geography.csv`, `c1_fuel_shares_and_means.csv`, `c1_decomposition_groupings.csv` |
+| `03c_decomposition_historical.py` | Kitagawa split into fuel mix and siting within fuels (a fuel under 0.1% of capacity in either year counts in the mix term only), counterfactuals, test against each census year's own cities | `c1_decomposition.csv`, `c1_counterfactual_series.csv`, `c1_historical_geography.csv`, `c1_fuel_shares_and_means.csv`, `c1_decomposition_groupings.csv` |
 | `03d_same_year_footprints.py` | Same distance against each year's own urban land: built-up land from HISDAC-US, Census urbanized areas of each census from 1990, fixed city centres and the edges of the largest cities | `c1_same_year_footprints.csv`, `c1_same_year_decomposition.csv`, `c1_footprint_calibration.csv` |
-| `03e_generation_weighted.py` | The series weighted by electricity produced (nameplate × capacity factor of the fuel in its state and year), checked against plant output for 2005–2025 | `c1_generation_weighted_series.csv`, `c1_generation_decomposition.csv`, `c1_capacity_factors.csv`, `c1_capacity_factors_state.csv` |
+| `03e_generation_weighted.py` | The series weighted by electricity produced (nameplate × capacity factor of the fuel in its state and year), checked against plant output for 2005–2025. State factors above one are listed | `c1_generation_weighted_series.csv`, `c1_generation_decomposition.csv`, `c1_capacity_factors.csv`, `c1_capacity_factors_state.csv`, `c1_capacity_factors_above_one.csv` |
 | `03f_change_intervals.py` | 95% intervals for changes between years (paired bootstrap over plants) | `c1_change_intervals.csv` |
 | `03h_urbanized_area_split.py` | The fall in distance against the Census urbanized areas of 1990, 2000 and 2010, split between growth of existing areas and newly designated ones. Also the main results against two other fixed references, the capacity-weighted median and the mean without storage | `c1_urbanized_area_split.csv`, `c1_reference_checks.csv`, `c1_median_and_storage.csv` |
 
@@ -172,7 +172,7 @@ Cleans the raw files into `data_processed/`.
 |---|---|---|
 | `03b_survivorship.py` | Fleet capacity against EIA's published totals, like with like (utility units against the utility-only series before 1989), and what the shortfall would do to the headline | `validation_capacity_vs_eia.csv`, `validation_coverage_like_for_like.csv` |
 | `06_validation.py` | Second method (tracts, geodesic distance to the nearest urban area), record checks with the list of flagged records, the spot-check sample and the state of its review, sensitivity tests, comparison with Cirillo et al. (1977) | `validation_*.csv` |
-| `16_further_checks.py` | Fourteen checks: the within-fuel term split into units that opened, retired, changed fuel class or operated in both years; capacity outside the urban land of its own year but inside a 2020 urban area; requests of 2000–2019 that reached operation, by distance band; ranges with whole states resampled; distance of each unit when it opened and now; a retirement model with age, size, fuel, state and distance; coordinate error (plants moved by the differences between the 2013 and 2025 plant files, 100 draws); population moved within counties with the built-up land of each year; residents near capacity from census tracts; plants of 50 MW or more by fuel; the queue against recent additions; relabels the joining rules may have missed; one range from five sources of uncertainty together; capacity whose imputed retirement year could move | `c1_within_fuel_split.csv`, `c1_urban_growth_around_plants.csv`, `c1_queue_completion_by_distance.csv`, `c1_change_intervals_by_state.csv`, `c1_distance_at_opening.csv`, `c1_retirement_model.csv`, `c1_coordinate_error.csv`, `c1_population_placement.csv`, `c1_residents_near_capacity.csv`, `c1_large_plants_by_fuel.csv`, `c1_queue_vs_recent_additions.csv`, `c1_missed_relabels.csv`, `c1_change_combined_range.csv`, `c1_imputed_retirement_gaps.csv` |
+| `16_further_checks.py` | Fifteen checks: the within-fuel term split into units that opened, retired, changed fuel class or operated in both years; capacity outside the urban land of its own year but inside a 2020 urban area; requests of 2000–2019 that reached operation, by distance band; ranges with whole states resampled; distance of each unit when it opened and now; a retirement model with age, size, fuel, state and distance; coordinate error (plants moved by the differences between the 2013 and 2025 plant files, 100 draws); population moved within counties with the built-up land of each year; residents near capacity from census tracts; plants of 50 MW or more by fuel; the queue against recent additions; relabels the joining rules may have missed; one range from five sources of uncertainty together; capacity whose imputed retirement year could move; the main result without joined units and without plants with a flagged coordinate | `c1_within_fuel_split.csv`, `c1_urban_growth_around_plants.csv`, `c1_queue_completion_by_distance.csv`, `c1_change_intervals_by_state.csv`, `c1_distance_at_opening.csv`, `c1_retirement_model.csv`, `c1_coordinate_error.csv`, `c1_population_placement.csv`, `c1_residents_near_capacity.csv`, `c1_large_plants_by_fuel.csv`, `c1_queue_vs_recent_additions.csv`, `c1_missed_relabels.csv`, `c1_change_combined_range.csv`, `c1_imputed_retirement_gaps.csv`, `c1_change_without_joined_or_flagged.csv` |
 
 #### Pipeline 6: Electricity demand and the distance from plant to demand
 
@@ -182,8 +182,8 @@ Electricity is not only used where people live, factories, mines and offices use
 |---|---|---|
 | `05a_demand_by_county.py` | County electricity demand by customer class, 1960–2024: state sales by class (EIA SEDS) shared to counties by population, industrial sales by manufacturing and mining employment (County Business Patterns). Checked against reported zone loads (PJM, MISO, CAISO, 2019–2023), the change in PJM zone loads (2015–2023, also with each zone left out in turn), and each state's net interstate electricity flow | `data_processed/county_demand_1960_2024.parquet`, `validation_demand_zone_loads.csv`, `validation_demand_zone_trends.csv`, `validation_demand_zone_trends_loo.csv`, `validation_state_flows.csv` (and `_detail` files) |
 | `05b_demand_weighted_metrics.py` | The population-based measures with total, residential, commercial or industrial demand as the weight, and the plants-versus-demand split | `c1_demand_weighted_metrics.csv`, `c1_demand_plants_vs_demand.csv` |
-| `05e_supply_demand_distance.py` | Least distance from plant output to county demand (optimal transport within interconnections, with national, NERC and balancing-authority checks), by interconnection and by fuel | `c1_supply_demand_distance.csv`, `c1_supply_demand_by_region.csv`, `c1_supply_demand_plants_vs_demand.csv`, `c1_supply_demand_by_fuel.csv`, `figures/fig29_supply_demand_separation` |
-| `05i_haul_checks.py` | Checks on the least distance: capacity factors averaged over five years; each change split into siting, utilisation and demand; ranges of each change with whole states left out in turn and with 200 half-samples of the plants (the longest step); other demand surfaces and capacity factors; a fleet for 2030 from scheduled retirements, planned units and the queue | `c1_haul_averaged_factors.csv`, `c1_haul_three_way.csv`, `c1_haul_states_and_half_samples.csv`, `c1_haul_variants.csv`, `c1_haul_2030.csv` |
+| `05e_supply_demand_distance.py` | Least distance from plant output to county demand (optimal transport within interconnections, with national, NERC and balancing-authority checks), by interconnection and by fuel. For 1970, 1980 and 1990 the estimated output is compared with the output utilities reported plant by plant (Form EIA-759), and the fuel classes of the fleet with the fuels they reported | `c1_supply_demand_distance.csv`, `c1_supply_demand_by_region.csv`, `c1_supply_demand_plants_vs_demand.csv`, `c1_supply_demand_by_fuel.csv`, `c1_reported_output_1970_1990.csv`, `c1_reported_output_plants_not_matched.csv`, `c1_reported_fuels_1970_1990.csv`, `figures/fig29_supply_demand_separation` |
+| `05i_haul_checks.py` | Checks on the least distance: capacity factors averaged over five years; each change split into siting, utilisation and demand, under three rules for a state capacity factor above one; ranges of each change with whole states left out in turn and with 200 half-samples of the plants (the longest step); other demand surfaces and capacity factors; a fleet for 2030 from scheduled retirements, planned units and the queue | `c1_haul_averaged_factors.csv`, `c1_haul_three_way.csv`, `c1_haul_three_way_factor_rules.csv`, `c1_haul_factors_above_one.csv`, `c1_haul_states_and_half_samples.csv`, `c1_haul_variants.csv`, `c1_haul_2030.csv` |
 | `05d_figures_demand.py` | Figures for this pipeline | `figures/fig27_distance_to_demand`, `figures/supp/S21_zone_trends_pjm.png` |
 
 #### Pipeline 7: Figures
@@ -226,7 +226,7 @@ Up to now only the spot check is done by hand. We checked all 30 plants of the s
 |---|---|---|---|
 | `validation_spotcheck_sample.csv`, 30 plants drawn at random (state in `validation_spotcheck_review.csv`) | 30 of 30 | `spotcheck_review.csv` | `06_validation.py` |
 | `validation_anomalies.csv`, records flagged by the checks | 0 of 262 | `anomaly_review.csv` | `06_validation.py` |
-| `validation_link_review_queue.csv`, every join of two generator records | 0 of 1,829 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
+| `validation_link_review_queue.csv`, every join of two generator records (`check_first` marks the 160 to check first) | 0 of 1,830 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
 | `validation_figure_captions.csv`, every figure with the hash of its file | 0 of 36 | `figure_caption_review.csv` | `14b_figure_check.py` |
 
 Columns and how to add a check: `review/README.md`.
@@ -302,6 +302,11 @@ Columns and how to add a check: `review/README.md`.
 | Table S43 | `c1_haul_2030.csv` |
 | Table S44 | `c1_missed_relabels.csv` |
 | Table S45 | `c1_imputed_retirement_gaps.csv` |
+| Table S46 | `c1_capacity_factors_above_one.csv` |
+| Table S47 | `c1_haul_three_way_factor_rules.csv`, `c1_haul_factors_above_one.csv` |
+| Table S48 | `c1_reported_output_1970_1990.csv`, `c1_reported_output_plants_not_matched.csv` |
+| Table S49 | `c1_reported_fuels_1970_1990.csv` |
+| Section S9.21 (text) | `c1_change_without_joined_or_flagged.csv` |
 | Table S5 (rows without storage and for the median), Table 2a (median) | `c1_median_and_storage.csv`, `c1_capacity_weighted_metrics.csv` |
 
 All result files are in `results/`. `figures/supp/` also holds regional close-up maps (S07–S12) that are not in the paper.
@@ -343,7 +348,7 @@ All result files are in `results/`. `figures/supp/` also holds regional close-up
 
 All sources are public.
 
-### Power plants: `data_raw/eia860_2025/`, `eia860_hist/`, `eia860a/`, `eia860b/`, `eia923/`, `eia860m/`, `mer_t0707a.csv`, `mer_t0702a.csv`
+### Power plants: `data_raw/eia860_2025/`, `eia860_hist/`, `eia860a/`, `eia860b/`, `eia923/`, `eia759/`, `eia860m/`, `mer_t0707a.csv`, `mer_t0702a.csv`
 
 | Item | Description | Source |
 |---|---|---|
@@ -351,6 +356,7 @@ All sources are public.
 | `eia860_hist/e2001 … e2024/` | EIA-860 releases of 2001, 2005, 2008, 2010, 2013, 2016, 2019, 2022 and 2024: each is one observation of every unit (fuel, nameplate, status), with retired-unit records and the coordinates of plants since dropped | same page, archive |
 | `eia860a/`, `eia860b/` | EIA-860A (utilities, 1990–1997) and EIA-860B (non-utilities, 1998): one observation of every unit per file, and units retired before 2001 | same page, archive |
 | `eia923/` | Plant net generation (EIA-906/920 for 2005, EIA-923 for 2010–2025) | https://www.eia.gov/electricity/data/eia923/ |
+| `eia759/f7591970u.xls`, `f7591980u.xls`, `f7591990u.xls` | Form EIA-759, monthly utility plant files for 1970, 1980 and 1990: net generation reported by each utility plant, for the check of estimated output | https://www.eia.gov/electricity/data/eia923/eia906u.php |
 | `eia860m/october_generator2026.xlsx` | Monthly generator inventory: planned units and retirement records | https://www.eia.gov/electricity/data/eia860m/ |
 | `mer_t0707a.csv` | EIA Monthly Energy Review Table 7.7a: published capacity totals, for the coverage check | https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T07.07A |
 | `mer_t0702a.csv` | EIA Monthly Energy Review Table 7.2a: net generation by source since 1949, for the capacity factors | https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T07.02A |

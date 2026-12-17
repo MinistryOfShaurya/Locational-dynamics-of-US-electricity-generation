@@ -95,15 +95,18 @@ B98 = os.path.join(RAW, 'eia860b', 'b1998')
 b = pd.read_excel(glob.glob(os.path.join(B98, '[Gg]enerator.xls'))[0])
 fac = pd.read_excel(os.path.join(B98, 'nuppfac.xls')).drop_duplicates('FACLCD').set_index('FACLCD')
 ge = pd.read_excel(os.path.join(B98, 'genenergy.xls')); ge = ge[ge.PRIFUEL.astype(str).str.upper() == 'Y']
-ge['fac_fuel'] = ge.FACLCD.map(fac.PRIFUEL); ge['is_fac'] = (ge.ENGYSRC == ge.fac_fuel)
-ge = ge.sort_values('is_fac', ascending=False, kind='stable').drop_duplicates(['FACLCD', 'GENCD'])  # main fuel of the facility if listed, else the first one
-B_ES = {'GAS': 'NG', 'COL': 'BIT', 'WT': 'WAT', 'WN': 'WND', 'SU': 'SUN', 'DI': 'DFO', 'KE': 'KER', 'GE': 'GEO', 'PL': 'LPG'}
+ge['fac_fuel'] = ge.FACLCD.map(fac.PRIFUEL); ge['is_fac'] = (ge.ENGYSRC == ge.fac_fuel); ge['is_sun'] = ge.ENGYSRC.astype(str).str.strip().str.upper().eq('SL')
+ge = ge.sort_values(['is_sun', 'is_fac'], ascending=False, kind='stable').drop_duplicates(['FACLCD', 'GENCD'])  # solar if listed (SEGS: facility fuel is gas), else main fuel of the facility, else the first one
+# codes of this file: SL = solar, SU = sulphur (acid plants), AC / BG = anthracite culm / bituminous gob (waste coal)
+B_ES = {'GAS': 'NG', 'COL': 'BIT', 'WT': 'WAT', 'WN': 'WND', 'SL': 'SUN', 'SU': 'OTH', 'AC': 'WC', 'BG': 'WC', 'DI': 'DFO', 'KE': 'KER', 'GE': 'GEO', 'PL': 'LPG'}
 b['es'] = pd.Series(list(zip(b.FACLCD, b.GENCD))).map(dict(zip(zip(ge.FACLCD, ge.GENCD), ge.ENGYSRC))).values
 b['es'] = b.es.fillna(b.FACLCD.map(fac.PRIFUEL)).replace(B_ES)
 b['oy'] = pd.to_datetime(b.GENSTDATE, errors='coerce', format='%d-%b-%y').dt.year
 b.loc[b.oy > 1998, 'oy'] -= 100  # 2-digit years, '49' -> 1949
 b['state'] = b.FACLCD.map(fac.FACLSTATE); b['name'] = b.FACLCD.map(fac.FACLNAME)
-add(1998, 'EIA-860B 1998', 'live', b[pd.Series(code(b.GENSTATUS), index=b.index).isin(LIVE)], 'FACLCD', 'GENCD', 'PRIMOVER', 'es',
+cc = pd.Series(code(b.PMCOMBCYL), index=b.index).eq('Y'); pm98 = pd.Series(code(b.PRIMOVER), index=b.index)
+b['pm'] = pm98.mask(cc & pm98.eq('GT'), 'CT').mask(cc & pm98.eq('ST'), 'CA')  # combined-cycle flag -> codes of the later files (CT turbine part, CA steam part)
+add(1998, 'EIA-860B 1998', 'live', b[pd.Series(code(b.GENSTATUS), index=b.index).isin(LIVE)], 'FACLCD', 'GENCD', 'pm', 'es',
     'NMPLATERTG', 'GENSTATUS', 'oy', name='name', state='state', cap_div=1000.0)
 print('read 1998 non-utility', len(OBS[-1]))
 
@@ -165,6 +168,11 @@ O['open_year'] = O.open_year.where((O.open_year > 1800) & (O.open_year <= O.year
 O['cap_mw'] = O.cap_mw.where(O.cap_mw > 0)
 O['fuel'] = [fuel_class(e, p, t) for e, p, t in zip(O.es, O.pm, O.tech.fillna(''))]
 O['fam'] = O.fuel.map(FAMILY).fillna(O.fuel)
+# a generator ID that comes back with another fuel family and an opening year after its earlier listings -> another unit
+Lk = O[O.kind == 'live'].sort_values('year', kind='stable'); pv = Lk.groupby(['plant_id', 'gen_id'])[['fam', 'year']].shift()
+for r in Lk[pv.fam.notna() & (Lk.fam != pv.fam) & (Lk.open_year > pv.year)].itertuples():
+    O.loc[(O.plant_id == r.plant_id) & (O.gen_id == r.gen_id) & (O.year < r.year), 'gen_id'] += ' (earlier unit)'   # the earlier records get an ID of their own
+    print(f'generator ID reused for another unit: plant {r.plant_id}, ID {r.gen_id}, from the {r.year} file on')
 L = O[O.kind == 'live']; Rr = O[O.kind == 'ret']
 print('unit-year records:', len(L), '| retirement records:', len(Rr))
 print('existing capacity by file, GW:', L.groupby('year').cap_mw.sum().div(1000).round(0).to_dict())
@@ -290,6 +298,12 @@ queue = pd.DataFrame([queue_row(1, a, b_, v, c, br, True) for (a, b_, v, c), br 
                      [queue_row(rule, a, b_, v, c, br, False) for rule, a, b_, v, c, br in not_made])
 queue = review_records.attach(queue, 'generator_link_review', 'link_id').sort_values(['capacity_mw', 'link_id'], ascending=[False, True], kind='stable')
 queue.insert(0, 'rank', range(1, len(queue) + 1))
+# joins to check first: the 100 largest + up to 15 of each rule part drawn from the rest, larger joins more likely
+rng, pick = np.random.default_rng(1), []
+for _, d in queue[queue['rank'] > 100].groupby('rule_part', sort=True):
+    w = d.capacity_mw.fillna(0).to_numpy(); k = min(15, int((w > 0).sum()))
+    if k: pick += list(rng.choice(d.link_id.to_numpy(), size=k, replace=False, p=w / w.sum()))
+queue['check_first'] = (queue['rank'] <= 100) | queue.link_id.isin(pick)
 queue.to_csv(os.path.join(RES, 'validation_link_review_queue.csv'), index=False)
 rev = queue.review_status == 'reviewed'
 lsum = queue.assign(mw_reviewed=queue.capacity_mw.where(rev, 0), reviewed=rev, accepted=rev & (queue.decision == 'accepted'),

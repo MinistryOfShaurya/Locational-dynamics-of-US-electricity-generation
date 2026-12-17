@@ -39,9 +39,9 @@ def kitagawa(y0, y1, m):
     a = F[F.year == y0].set_index('fuel'); b = F[F.year == y1].set_index('fuel')
     fu = sorted(set(a.index) | set(b.index))
     s0 = a.share.reindex(fu).fillna(0); s1 = b.share.reindex(fu).fillna(0)
-    d0 = a[m].reindex(fu).where(s0 >= 0.001); d1 = b[m].reindex(fu).where(s1 >= 0.001)  # fuel under 0.1% of capacity counts as absent that year
-    d0 = d0.fillna(d1); d1 = d1.fillna(d0)   # entering/exiting fuels: their distance enters only through the mix term
-    mix = ((s1 - s0) * (d0 + d1) / 2); within = ((d1 - d0) * (s0 + s1) / 2)
+    d0 = a[m].reindex(fu).fillna(0); d1 = b[m].reindex(fu).fillna(0)
+    low = (s0 < 0.001) | (s1 < 0.001)   # fuel under 0.1% of capacity in either year -> its whole change goes to the mix term
+    mix = ((s1 - s0) * (d0 + d1) / 2).where(~low, s1 * d1 - s0 * d0); within = ((d1 - d0) * (s0 + s1) / 2).where(~low, 0.0)
     tot0 = (s0 * d0).sum(); tot1 = (s1 * d1).sum()
     out = pd.DataFrame({'mix': mix, 'within': within}); out['fuel'] = out.index
     return tot0, tot1, out
@@ -61,7 +61,7 @@ for y in YEARS:
     a = F[F.year == y].set_index('fuel')
     for m in ['d_ua', 'pop50']:
         first = F[F.share >= 0.005].sort_values('year').groupby('fuel')[m].first()   # first year the fuel had >=0.5% of capacity
-        d70 = b70[m].reindex(a.index).fillna(first.reindex(a.index))
+        d70 = b70[m].where(b70.share >= 0.001).reindex(a.index).fillna(first.reindex(a.index))   # under 0.1% of capacity in 1970 = absent, as in the split
         s70 = b70.share.reindex(a.index).fillna(0); s70 = s70 / s70.sum()
         C.append(dict(year=y, metric=m, actual=(a.share * a[m]).sum(), shares_fixed_1970=(s70 * a[m]).sum(),
                       distances_fixed_1970=(a.share * d70).sum()))
@@ -99,8 +99,8 @@ def split(y0, y1, mapping, thr):
         return q
     a, b = agg(y0), agg(y1); cl = sorted(set(a.index) | set(b.index))
     s0 = a.share.reindex(cl).fillna(0); s1 = b.share.reindex(cl).fillna(0)
-    d0 = a.d.reindex(cl).where(s0 >= thr); d1 = b.d.reindex(cl).where(s1 >= thr); d0 = d0.fillna(d1); d1 = d1.fillna(d0)
-    mix = ((s1 - s0) * (d0 + d1) / 2).sum(); within = ((d1 - d0) * (s0 + s1) / 2).sum()
+    d0 = a.d.reindex(cl).fillna(0); d1 = b.d.reindex(cl).fillna(0); low = (s0 < thr) | (s1 < thr) | (s0 == 0) | (s1 == 0)
+    mix = ((s1 - s0) * (d0 + d1) / 2).where(~low, s1 * d1 - s0 * d0).sum(); within = ((d1 - d0) * (s0 + s1) / 2).where(~low, 0.0).sum()
     return mix, within
 GS = []
 for name, mp in GROUPINGS.items():

@@ -4,7 +4,8 @@ The headline series with generation as the weight in place of capacity, 1950-202
 Unit output = nameplate x capacity factor of its fuel that year (EIA Monthly Energy Review Table 7.2a over rebuilt
 capacity), national and, from 1960, by state (SEDS).
 Gas peakers and steam / combined cycle share the gas total by their 2005 capacity factors, storage gets zero.
-Before 1990 the factor is a scaling weight (it can go above one). Compared with published plant output from 2005.
+The state factor is a scaling weight: above one where a state burned a fuel in units listed under another class,
+or where the early fleet is incomplete (cells listed in c1_capacity_factors_above_one.csv). Compared with published plant output from 2005.
 """
 import os, sys
 import numpy as np, pandas as pd
@@ -43,9 +44,10 @@ cfm = CF.set_index(['year', 'fuel']).capacity_factor
 
 # ---- same by state, 1960-2025 (EIA State Energy Data System) ----
 # fossil: state share of fuel burned by the power sector. nuclear, hydro, wind, solar: share of net generation.
+# solar: power-sector generation (SOEGP), the total SOTGP adds rooftop units that the fleet does not hold
 # other fuels keep the national factor, 2025 uses the 2024 shares
 sb = pd.read_csv(os.path.join(RAW, 'eia_seds', 'use_all_btu.csv')); sp = pd.read_csv(os.path.join(RAW, 'eia_seds', 'use_all_phy.csv'))
-SEDS = {'coal': (sb, 'CLEIB'), 'gas_all': (sb, 'NGEIB'), 'oil': (sb, 'PAEIB'), 'nuclear': (sp, 'NUETP'), 'hydro': (sp, 'HYTCP'), 'wind': (sp, 'WYTCP'), 'solar': (sp, 'SOTGP')}
+SEDS = {'coal': (sb, 'CLEIB'), 'gas_all': (sb, 'NGEIB'), 'oil': (sb, 'PAEIB'), 'nuclear': (sp, 'NUETP'), 'hydro': (sp, 'HYTCP'), 'wind': (sp, 'WYTCP'), 'solar': (sp, 'SOEGP')}
 def state_share(f, y):
     t, msn = SEDS[f]; v = pd.to_numeric(t[t.MSN == msn].set_index('State')[str(min(y, 2024))], errors='coerce').fillna(0).clip(lower=0)
     return v[(v.index.str.len() == 2) & ~v.index.isin(['US', 'X3', 'X5'])]
@@ -74,6 +76,12 @@ def output(st, y):
 
 U = pd.concat([output(operating(g0, y), y).assign(year=y)[['unit_id', 'plant_id', 'year', 'state', 'fuel', 'cap_mw', 'gen', 'gen_state']] for y in BY])
 U.to_parquet(os.path.join(PROC, 'unit_output_estimates.parquet'), index=False)
+# state, fuel and year with a factor above one, and the output they carry
+hi = U[(U.year >= 1960) & ~U.state.isin(['AK', 'HI'])]; tot = hi.groupby('year').gen_state.sum() / 1e3
+hi = hi.groupby(['year', 'state', 'fuel']).agg(units=('cap_mw', 'size'), capacity_mw=('cap_mw', 'sum'), output_gwh=('gen_state', lambda x: x.sum() / 1e3)).reset_index()
+hi['capacity_factor'] = hi.output_gwh * 1e3 / (hi.capacity_mw * 8760); hi['share_of_us_output_pct'] = 100 * hi.output_gwh / hi.year.map(tot)
+hi = hi[hi.capacity_factor > 1]; hi.to_csv(os.path.join(OUT, 'c1_capacity_factors_above_one.csv'), index=False)
+print('output in state-fuel cells with a factor above one, % of US output:'); print(hi.groupby('year').share_of_us_output_pct.sum().round(2).to_string())
 print(U.groupby('year')[['gen', 'gen_state']].sum().div(1e6).round(0).T.to_string())
 
 def popy(y): return min(max(1950, (y // 10) * 10), 2020)
@@ -112,8 +120,8 @@ Fy = pd.DataFrame(Fy)
 def kitagawa(F, y0, y1, m):
     a = F[F.year == y0].set_index('fuel'); b = F[F.year == y1].set_index('fuel'); fu = sorted(set(a.index) | set(b.index))
     s0 = a.share.reindex(fu).fillna(0); s1 = b.share.reindex(fu).fillna(0)
-    d0 = a[m].reindex(fu).where(s0 >= 0.001); d1 = b[m].reindex(fu).where(s1 >= 0.001); d0 = d0.fillna(d1); d1 = d1.fillna(d0)
-    return (s0 * d0).sum(), (s1 * d1).sum(), ((s1 - s0) * (d0 + d1) / 2).sum(), ((d1 - d0) * (s0 + s1) / 2).sum()
+    d0 = a[m].reindex(fu).fillna(0); d1 = b[m].reindex(fu).fillna(0); low = (s0 < 0.001) | (s1 < 0.001)   # under 0.1% in either year -> mix term only
+    return (s0 * d0).sum(), (s1 * d1).sum(), ((s1 - s0) * (d0 + d1) / 2).where(~low, s1 * d1 - s0 * d0).sum(), ((d1 - d0) * (s0 + s1) / 2).where(~low, 0.0).sum()
 D = []
 for wname, F in Fy.groupby('weight'):
     for y0, y1 in [(1950, 2025), (1970, 2025), (1970, 1990), (1990, 2010), (2010, 2025), (2005, 2025)]:

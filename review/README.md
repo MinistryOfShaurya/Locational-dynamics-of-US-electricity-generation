@@ -50,7 +50,7 @@ Two tables carry extra columns:
 
 ## How to record a check
 
-1. Open the candidates file in `results/` and pick a row. The queues are sorted with the largest capacity, or the largest distance, first.
+1. Open the candidates file in `results/` and pick a row. The queues are sorted with the largest capacity, or the largest distance, first. In the join queue, `check_first` marks the 160 joins to start with: the 100 largest, and 60 more drawn by capacity from the rest.
 2. Check it against a source.
 3. Add or edit the row in the table here: copy the key exactly, set `review_status` to `reviewed`, and fill in the decision, the source and your name. For a spot check, make sure the values in the row are the ones you checked.
 4. Run the script that reads the table (`06_validation.py`, `01_build_plants.py` or `14b_figure_check.py`) and commit the table.

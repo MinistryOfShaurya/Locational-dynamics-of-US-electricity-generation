@@ -5,6 +5,8 @@ Exact optimal transport between plant output and county demand (05a). A lower bo
 Solved inside each interconnection with supply scaled to demand. Plants without a NERC region, and counties, take
 the majority of their five nearest plants. Checks: one national market, NERC regions, balancing authorities.
 Supply: estimated output (03e), nameplate, and published output for 2005-2025. The 2025 fleet is set against 2024 demand.
+Last part: output reported by utility plants on Form EIA-759 for 1970, 1980 and 1990 set against the estimated output,
+and the fuels they reported set against the fuel classes of the fleet.
 """
 import os, sys, glob
 import numpy as np, pandas as pd, ot
@@ -122,6 +124,58 @@ for y0, y1 in [(1960, 2025), (1970, 2025), (1970, 1990), (1990, 2010), (2010, 20
                    fleet_of_y1_demand_of_y0=W[y1, y0], fleet_of_y0_demand_of_y1=W[y0, y1]))
 SP = pd.DataFrame(sp); SP.to_csv(os.path.join(OUT, 'c1_supply_demand_plants_vs_demand.csv'), index=False)
 
+# ============ reported plant output, 1970, 1980 and 1990 (Form EIA-759, utilities) ============
+# which reporting plants the fleet holds, and the same measures with reported output in place of the estimate
+dua = pd.read_parquet(os.path.join(PROC, 'plant_geometry_metrics.parquet')).set_index('plant_id').d_ua_km
+REP_FUEL = {'BIT': 'coal', 'LIG': 'coal', 'ANT': 'coal', 'SUB': 'coal', 'NG': 'gas', 'SNG': 'gas', 'OIL': 'oil', 'FO2': 'oil', 'FO4': 'oil', 'FO5': 'oil', 'FO6': 'oil',
+            'PC': 'oil', 'CRU': 'oil', 'KER': 'oil', 'JF': 'oil', 'UR': 'nuclear', 'WAT': 'hydro'}   # fuel codes of the form -> fuel family
+chk, miss, fu = [], [], []
+for y in (1970, 1980, 1990):
+    f = os.path.join(RAW, 'eia759', f'f759{y}u.xls')
+    if not os.path.exists(f): print(f'{f} not found -> no check against reported output for {y}'); continue
+    e = pd.read_excel(f); e['mwh'] = e[[f'GEN{m:02d}' for m in range(1, 13)]].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
+    if e.mwh.sum() > 1e10: e['mwh'] /= 1000.0                                 # the 1970 and 1980 files are in kWh, 1990 in MWh
+    e['mw'] = pd.to_numeric(e.CAPACITY, errors='coerce').fillna(0) / 1000.0     # listed once per prime mover; empty in the 1990 file
+    e = e[~e.MULTIST.astype(str).str.strip().eq('I') & ~pd.to_numeric(e.FIPST, errors='coerce').isin([2, 15])].copy()   # I = industrial plant; contiguous states
+    e['plant_id'] = e.PCODE.where(e.PCODE.between(1, 9998), -1).astype(int)     # 0 and 9999 = no plant code
+    u = U[U.year == y].groupby('plant_id').agg(cap_mw=('cap_mw', 'sum'), est=('gen', 'sum'), est_state=('gen_state', 'sum'))
+    e['held'] = np.where(e.plant_id.isin(u.index), 'operating in the fleet that year', np.where(e.plant_id.isin(set(g.plant_id)), 'in the fleet in other years', 'not in the fleet'))
+    q = e[e.held != 'operating in the fleet that year'].groupby(['plant_id', 'PLTNAME', 'UTILNAME', 'FIPST', 'held'], dropna=False)[['mwh', 'mw']].sum().reset_index()
+    miss.append(q[(q.mwh > 0) | (q.mw > 0)].assign(year=y))
+    twh = e.groupby('held').mwh.sum() / 1e6; k = e[e.held == 'operating in the fleet that year'].groupby('plant_id')[['mwh', 'mw']].sum().join(u)
+    k = k[k.mwh > 0].reset_index(); k['d'] = k.plant_id.map(dua)
+    row = dict(year=y, utility_twh=e.mwh.sum() / 1e6, **{'twh_' + h.replace(' ', '_'): twh.get(h, 0.0) for h in ['operating in the fleet that year', 'in the fleet in other years', 'not in the fleet']},
+               plants_with_output_operating_in_the_fleet=len(k), other_plants_with_output=int((miss[-1].mwh > 0).sum()),
+               file_capacity_gw=e.mw.sum() / 1e3, file_capacity_gw_at_plants_operating_in_the_fleet=e[e.held == 'operating in the fleet that year'].mw.sum() / 1e3,
+               fleet_capacity_gw_at_those_plants=u.cap_mw.reindex(e.plant_id.unique()).sum() / 1e3, fleet_capacity_gw=u.cap_mw.sum() / 1e3,
+               r_state_factors=np.corrcoef(k.mwh, k.est_state)[0, 1], r_national_factors=np.corrcoef(k.mwh, k.est)[0, 1],
+               share_of_output_within_factor_two=k.mwh[(k.est_state / k.mwh).between(0.5, 2)].sum() / k.mwh.sum(),
+               **{'d_ua_' + n: np.average(k.d, weights=k[c]) for n, c in [('reported', 'mwh'), ('estimated_state_factors', 'est_state'), ('estimated_national_factors', 'est')]})
+    for n, c in [('reported', 'mwh'), ('estimated_state_factors', 'est_state'), ('estimated_national_factors', 'est')]:
+        o = transport(k[['plant_id', c]].rename(columns={c: 'w'}).merge(P, on='plant_id'), demand(y), 'ic')[0]
+        row.update({f'least_km_{n}': summarise(o)['mean_km'], **{f'least_km_{n}_{r.region}': r.mean_km for r in o.itertuples()}})
+    row['least_km_all_plants_estimated'] = float(S[(S.year == y) & (S.weight == GEN) & (S.partition == 'interconnection')].mean_km.iloc[0])
+    chk.append(row)
+    # fuel classes of the fleet at these plants against the fuels the plants reported (gas = steam, combined cycle and peakers; hydro with pumped storage)
+    r = e[e.held == 'operating in the fleet that year'].assign(fam=lambda d: d.FUELDESC.astype(str).str.strip().map(REP_FUEL).fillna('other'))
+    r = r.groupby(['plant_id', 'fam']).mwh.sum().clip(lower=0).unstack(fill_value=0); r = r[r.sum(axis=1) > 0]
+    uu = U[(U.year == y) & U.plant_id.isin(r.index)].assign(fam=lambda d: d.fuel.replace({'gas_peaker': 'gas', 'storage': 'hydro'}), d=lambda d: d.plant_id.map(dua))
+    uu['largest'] = uu.plant_id.map(r.idxmax(axis=1)); uu['reported'] = [f in r.columns and r.at[p, f] > 0 for p, f in zip(uu.plant_id, uu.fam)]
+    rf = r.reindex(columns=['coal', 'gas', 'oil'], fill_value=0); top = rf.idxmax(axis=1).where(rf.sum(axis=1) > 0)
+    uu['alt'] = np.where(uu.fam.isin(['coal', 'gas', 'oil']), uu.plant_id.map(top).fillna(uu.fam), uu.fam)   # fossil capacity classed by the plant's largest reported fossil fuel
+    for f in ['coal', 'gas', 'oil', 'nuclear', 'hydro']:
+        a = uu[uu.fam == f]; b = uu[uu.alt == f]; n = a[a.largest != f]
+        fu.append(dict(year=y, fuel=f, fleet_gw_at_reporting_plants=a.cap_mw.sum() / 1e3,
+                       pct_at_plants_where_fuel_is_largest_reported=100 * a.cap_mw[a.largest == f].sum() / a.cap_mw.sum(),
+                       pct_at_plants_that_reported_the_fuel=100 * a.cap_mw[a.reported].sum() / a.cap_mw.sum(),
+                       km_fleet_class=np.average(a.d, weights=a.cap_mw), km_where_fuel_is_largest_reported=np.average(a.d[a.largest == f], weights=a.cap_mw[a.largest == f]),
+                       gw_elsewhere=n.cap_mw.sum() / 1e3, km_elsewhere=np.average(n.d, weights=n.cap_mw) if len(n) else np.nan,
+                       gw_by_largest_reported_fossil_fuel=b.cap_mw.sum() / 1e3, km_by_largest_reported_fossil_fuel=np.average(b.d, weights=b.cap_mw)))
+if chk:
+    CK = pd.DataFrame(chk); CK.to_csv(os.path.join(OUT, 'c1_reported_output_1970_1990.csv'), index=False)
+    pd.concat(miss)[['year', 'plant_id', 'PLTNAME', 'UTILNAME', 'FIPST', 'held', 'mwh', 'mw']].sort_values(['year', 'mwh'], ascending=[True, False]).to_csv(os.path.join(OUT, 'c1_reported_output_plants_not_matched.csv'), index=False)
+    FU = pd.DataFrame(fu); FU.to_csv(os.path.join(OUT, 'c1_reported_fuels_1970_1990.csv'), index=False)
+
 pd.set_option('display.width', 250)
 for k in ['mean_km', 'share_within_50km', 'share_within_100km']:
     print(k); print(S.assign(c=S.partition.str[:8] + '|' + S.weight.str.replace('generation ', 'gen ').str.replace(' capacity factor', '')).pivot(index='year', columns='c', values=k).round(1 if k == 'mean_km' else 3).to_string())
@@ -130,3 +184,4 @@ print(q.pivot(index='year', columns='region', values='mean_km').round(1).to_stri
 print(Fh.pivot(index='year', columns='fuel', values='haul_km').round(0).to_string())
 print(SP.round(1).to_string(index=False))
 print(S[S.partition == 'interconnection'].pivot(index='year', columns='weight', values='share_beyond_500km').round(3).to_string())
+if chk: print(CK.set_index('year').T.round(3).to_string()); print(FU.round(1).to_string(index=False))

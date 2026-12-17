@@ -16,6 +16,7 @@ Further checks on the main results
 (12) Unit relabels the joining rules may have missed
 (13) One range for the change in distance from five sources of uncertainty together
 (14) Capacity whose imputed retirement year could move if the EIA-860 files not read were added
+(15) The main result without the joined units and without the plants whose coordinates are flagged
 
 Run one part with its number as an argument, e.g. `python 16_further_checks.py 7` (default: all, in order;
 part 13 reads the coordinate-error draws of part 7).
@@ -419,3 +420,24 @@ if run(14):
         rows.append(dict(year=y, last_file_before=prev[-1], next_file=nxt[0], gw_imputed_in_gap=u.cap_mw.sum() / 1e3,
                          share_of_operating_capacity_pct=100 * u.cap_mw.sum() / operating(gall, y).cap_mw.sum()))
     T14 = pd.DataFrame(rows).sort_values('year'); T14.to_csv(os.path.join(OUT, 'c1_imputed_retirement_gaps.csv'), index=False); print(T14.round(2).to_string())
+
+
+# ---- 15. main result without the joined units and without the plants whose coordinates are flagged ----
+# a wrong join or a wrong coordinate can move the result at most by what these units carry -> each set left out in turn
+if run(15):
+    Q = pd.read_csv(os.path.join(OUT, 'validation_link_review_queue.csv'), dtype={'gen_id_a': str, 'gen_id_b': str})
+    A = pd.read_csv(os.path.join(OUT, 'validation_anomalies.csv'))
+    joined = (G.n_ids > 1) | (G.n_plant_codes > 1)
+    first = Q[Q.check_first]; keys = set(zip(first.plant_id_a, first.gen_id_a)) | set(zip(first.plant_id_b, first.gen_id_b))
+    ids = lambda col: pd.Series(list(zip(G.plant_id, G[col].astype(str))), index=G.index).isin(keys)
+    top = joined & (ids('gen_id') | ids('gen_id_raw'))
+    flag = G.plant_id.isin(A[A.check.isin(['coordinate_drift', 'state_mismatch', 'outside_any_state'])].plant_id)
+    rows = []
+    for name, out in [('all units', joined & False), ('without joined units', joined), ('without the units of the joins to check first', top),
+                      ('without plants with a flagged coordinate', flag)]:
+        r = dict(fleet=name, units_left_out=int(out.sum()), plants_left_out=int(G[out].plant_id.nunique()), gw_left_out=G[out].cap_mw.sum() / 1e3)
+        for y in (1970, 1990, 2010, 2025):
+            st = operating(G, y); o = st.unit_id.isin(G[out].unit_id)
+            r[f'km_{y}'] = avg(st[~o]); r[f'left_out_pct_of_capacity_{y}'] = 100 * st[o].cap_mw.sum() / st.cap_mw.sum(); r[f'left_out_km_{y}'] = avg(st[o])
+        r['change_1970_2025_km'] = r['km_2025'] - r['km_1970']; rows.append(r)
+    T15 = pd.DataFrame(rows); T15.to_csv(os.path.join(OUT, 'c1_change_without_joined_or_flagged.csv'), index=False); print(T15.round(2).T.to_string())
