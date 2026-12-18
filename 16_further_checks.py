@@ -17,6 +17,7 @@ Further checks on the main results
 (13) One range for the change in distance from five sources of uncertainty together
 (14) Capacity whose imputed retirement year could move if the EIA-860 files not read were added
 (15) The main result without the joined units and without the plants whose coordinates are flagged
+(16) The queue: active requests counted step by step, split by component and without hybrids, and on a site basis
 
 Run one part with its number as an argument, e.g. `python 16_further_checks.py 7` (default: all, in order;
 part 13 reads the coordinate-error draws of part 7).
@@ -446,3 +447,65 @@ if run(15):
             r[f'km_{y}'] = avg(st[~o]); r[f'left_out_pct_of_capacity_{y}'] = 100 * st[o].cap_mw.sum() / st.cap_mw.sum(); r[f'left_out_km_{y}'] = avg(st[o])
         r['change_1970_2025_km'] = r['km_2025'] - r['km_1970']; rows.append(r)
     T15 = pd.DataFrame(rows); T15.to_csv(os.path.join(OUT, 'c1_change_without_joined_or_flagged.csv'), index=False); print(T15.round(2).T.to_string())
+
+# ---- 16. the queue: active requests counted step by step, split by component, and the site-minus-centre difference ----
+# 04b classes a hybrid request by its first resource and sums its components -> here each component keeps its own class
+# (fleet as in 04b), and hybrid requests are also left out. Units opened in 2011-2025 give the difference between the
+# distance at their site and at their county centre, by resource, side of 100 degrees W and county-size tercile;
+# reweighted to the queue's capacity in the same cells it gives the queue's distance on a site basis.
+if run(16):
+    cnt = gpd.read_file(os.path.join(PROC, 'counties_2020.gpkg')); cnt['area_km2'] = cnt.to_crs(5070).area / 1e6; cnt = cnt.to_crs(4326)
+    c = cen.merge(cnt[['fips', 'area_km2']], on='fips', how='left')
+    cx, cy = TO.transform(c.LONGITUDE.values, c.LATITUDE.values); c['d_ua_c'] = d_ua_xy(np.asarray(cx), np.asarray(cy))
+    t1, t2 = c.area_km2.quantile([1 / 3, 2 / 3]).values
+    c['size'] = np.select([c.area_km2 <= t1, c.area_km2 <= t2], ['small', 'middle'], 'large'); c['side'] = np.where(c.LONGITUDE < -100, 'west', 'east')
+    q = pd.read_csv(os.path.join(PROC, 'lbnl_queue_thru2025.csv'), dtype={'q_id': str}, low_memory=False); q = q[q.q_status == 'active'].copy()
+    for k in (1, 2, 3): q[f'mw_{k}'] = pd.to_numeric(q[f'mw_{k}'], errors='coerce').fillna(0)
+    q['mw'] = q.mw_1 + q.mw_2 + q.mw_3
+    q['fips'] = pd.to_numeric(q.fips_code, errors='coerce').dropna().astype(int).astype(str).str.zfill(5).reindex(q.index)
+    steps = [('active requests in the file', q), ('with a county code', q[q.fips.notna()]), ('county in the contiguous states', q[q.fips.isin(set(c.fips))]),
+             ('capacity above zero', q[q.fips.isin(set(c.fips)) & (q.mw > 0)])]
+    hyb = q.type_clean.astype(str).str.contains(r'\+'); sto = q.type_clean.astype(str).str.contains('Battery|Storage')
+    smw = sum(np.where(q[f'type_{k}'].astype('string').str.strip().isin(['Battery', 'Other Storage']).fillna(False), q[f'mw_{k}'], 0) for k in (1, 2, 3))
+    T = pd.DataFrame([dict(step=n, requests=len(d), gw=d.mw.sum() / 1e3) for n, d in steps])
+    T = pd.concat([T, pd.DataFrame([dict(step='hybrid requests with storage', requests=int((hyb & sto).sum()), gw=q.mw[hyb & sto].sum() / 1e3),
+                                    dict(step='of which listing no storage capacity', requests=int((hyb & sto & (smw <= 0)).sum()), gw=q.mw[hyb & sto & (smw <= 0)].sum() / 1e3)])])
+    T.to_csv(os.path.join(OUT, 'c1_queue_count_steps.csv'), index=False); print(T.round(2).to_string(index=False))
+    q = steps[-1][1].merge(c[['fips', 'd_ua_c', 'size', 'side']], on='fips')
+    CM = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'wind', 'Battery': 'storage', 'Other Storage': 'storage', 'Gas': 'gas', 'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro'}
+    QC = pd.concat([q.assign(res=q[f'type_{k}'].astype('string').str.strip().map(CM).fillna('other').values, cmw=q[f'mw_{k}'].values) for k in (1, 2, 3)])
+    QC = QC[QC.cmw > 0]; QC['hybrid'] = QC.type_clean.astype(str).str.contains(r'\+')
+    TM = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'wind', 'Battery': 'storage', 'Solar+Battery': 'solar', 'Gas': 'gas', 'Gas+Oil': 'gas',
+          'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro', 'Wind+Battery': 'wind', 'Other Storage': 'storage'}
+    q['res'] = q.type_clean.map(TM).fillna('other')
+    f25 = operating(G, 2025); pts = gpd.GeoDataFrame(f25[['unit_id', 'cap_mw', 'fuel']], geometry=gpd.points_from_xy(f25.lon, f25.lat), crs=4326)
+    fj = gpd.sjoin(pts, cnt[['fips', 'geometry']], how='left', predicate='within').drop_duplicates('unit_id').merge(c[['fips', 'd_ua_c']], on='fips')
+    fj['res'] = fj.fuel.replace({'gas_peaker': 'gas', 'oil': 'other'})
+    def table(d, w): return pd.DataFrame({'share': d.groupby('res')[w].sum() / d[w].sum(), 'd': d.groupby('res').apply(lambda s: wavg(s.d_ua_c, s[w]), include_groups=False)})
+    def split(a, b):
+        r = sorted(set(a.index) | set(b.index)); s0 = a.share.reindex(r).fillna(0); s1 = b.share.reindex(r).fillna(0)
+        d0 = a.d.reindex(r); d1 = b.d.reindex(r); d0 = d0.fillna(d1); d1 = d1.fillna(d0)
+        return dict(km_fleet=(s0 * d0).sum(), km_queue=(s1 * d1).sum(), mix_km=((s1 - s0) * (d0 + d1) / 2).sum(), within_km=((d1 - d0) * (s0 + s1) / 2).sum())
+    F = table(fj, 'cap_mw')
+    T16 = pd.DataFrame([dict(queue='requests classed by their first resource (04b)', gw=q.mw.sum() / 1e3, **split(F, table(q, 'mw'))),
+                        dict(queue='components, each in its own class', gw=QC.cmw.sum() / 1e3, **split(F, table(QC, 'cmw'))),
+                        dict(queue='components, hybrid requests left out', gw=QC.cmw[~QC.hybrid].sum() / 1e3, **split(F, table(QC[~QC.hybrid], 'cmw')))])
+    T16.to_csv(os.path.join(OUT, 'c1_queue_components.csv'), index=False); print(T16.round(2).to_string(index=False))
+    u = G[G.status_class.isin(['operable', 'retired']) & G.open_year.between(2011, 2025)]
+    uj = gpd.sjoin(gpd.GeoDataFrame(u[['unit_id', 'cap_mw', 'fuel', 'd_ua_km']], geometry=gpd.points_from_xy(u.lon, u.lat), crs=4326), cnt[['fips', 'geometry']], how='left', predicate='within')
+    uj = uj.drop_duplicates('unit_id').merge(c[['fips', 'd_ua_c', 'size', 'side']], on='fips'); uj['diff'] = uj.d_ua_km - uj.d_ua_c
+    R5 = {'solar': 'solar', 'wind': 'wind', 'storage': 'storage', 'gas': 'gas', 'gas_peaker': 'gas'}
+    uj['cell'] = uj.fuel.map(R5).fillna('other'); QC['cell'] = QC.res.map(R5).fillna('other')
+    rows = []
+    for keys in [['cell'], ['cell', 'side'], ['cell', 'side', 'size']]:
+        a = uj.groupby(keys).agg(gw_additions=('cap_mw', lambda x: x.sum() / 1e3), units=('cap_mw', 'size'))
+        a['diff_km'] = uj.groupby(keys).apply(lambda s: wavg(s['diff'], s.cap_mw), include_groups=False)
+        k = a.join(QC.groupby(keys).cmw.sum().div(1e3).rename('gw_queue'), how='outer').fillna({'gw_queue': 0})
+        sparse = k.diff_km.isna() | (k.gw_additions < 1) | (k.units < 10); ok = k.diff_km.notna()
+        est = float((k.gw_queue[ok] * k.diff_km[ok]).sum() / k.gw_queue[ok].sum())
+        rows.append(dict(cells=' x '.join(keys), n_cells=len(k), queue_share_in_sparse_cells=float(k.gw_queue[sparse].sum() / k.gw_queue.sum()),
+                         additions_gw=uj.cap_mw.sum() / 1e3, additions_km_centre=wavg(uj.d_ua_c, uj.cap_mw), additions_km_site=wavg(uj.d_ua_km, uj.cap_mw),
+                         additions_site_minus_centre=wavg(uj['diff'], uj.cap_mw), queue_km_centre=wavg(QC.d_ua_c, QC.cmw), queue_site_minus_centre=est,
+                         queue_km_site_estimate=wavg(QC.d_ua_c, QC.cmw) + est))
+    T16b = pd.DataFrame(rows); T16b['gap_site_basis'] = T16b.queue_km_site_estimate - T16b.additions_km_site
+    T16b.to_csv(os.path.join(OUT, 'c1_queue_site_reweighted.csv'), index=False); print(T16b.round(2).T.to_string())

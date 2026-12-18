@@ -5,6 +5,7 @@ Exact optimal transport between plant output and county demand (05a). A lower bo
 Solved inside each interconnection with supply scaled to demand. Plants without a NERC region, and counties, take
 the majority of their five nearest plants. Checks: one national market, NERC regions, balancing authorities.
 Supply: estimated output (03e), nameplate, and published output for 2005-2025. The 2025 fleet is set against 2024 demand.
+Check: fossil output shared among states by reported generation in place of fuel burned (03e), with both orderings of the split.
 Last part: output reported by utility plants on Form EIA-759 for 1970, 1980 and 1990 set against the estimated output,
 the fuels they reported set against the fuel classes of the fleet, and the capacity the form lists set against the fleet.
 """
@@ -124,6 +125,26 @@ for y0, y1 in [(1960, 2025), (1970, 2025), (1970, 1990), (1990, 2025), (1990, 20
                    fleet_of_y1_demand_of_y0=W[y1, y0], fleet_of_y0_demand_of_y1=W[y0, y1]))
 SP = pd.DataFrame(sp); SP.to_csv(os.path.join(OUT, 'c1_supply_demand_plants_vs_demand.csv'), index=False)
 
+# ---- fossil output shared among states by reported generation (03e) in place of fuel burned ----
+# least distance by year, and the split of each change with both orderings, nationally and by interconnection
+GENR = 'generation (state factors, fossil shared by reported generation)'; WCOL[GENR] = 'gen_state_reported'
+_T = {}
+def least(a, b, w):
+    if (a, b, w) not in _T:
+        o = transport(supply(a, w), demand(b), 'ic')[0]; _T[a, b, w] = dict(national=summarise(o)['mean_km'], **{r.region: r.mean_km for r in o.itertuples()})
+    return _T[a, b, w]
+rfy = [dict(year=y, weight=w, **least(y, y, w)) for y in YRS for w in [GEN, GENR]]
+RF = pd.DataFrame(rfy); RF.to_csv(os.path.join(OUT, 'c1_supply_demand_reported_fossil.csv'), index=False)
+sr = []
+for y0, y1 in [(1960, 2025), (1970, 2025), (1970, 1990), (1990, 2025), (1990, 2010), (2010, 2025)]:
+    for w in [GEN, GENR]:
+        for ic in ['national', 'Eastern', 'Western', 'ERCOT']:
+            k = {(a, b): least(a, b, w)[ic] for a in (y0, y1) for b in (y0, y1)}
+            sr.append(dict(y0=y0, y1=y1, weight=w, region=ic, km0=k[y0, y0], km1=k[y1, y1], change=k[y1, y1] - k[y0, y0],
+                           demand_with_fleet_of_y0=k[y0, y1] - k[y0, y0], demand_with_fleet_of_y1=k[y1, y1] - k[y1, y0],
+                           demand=0.5 * ((k[y0, y1] - k[y0, y0]) + (k[y1, y1] - k[y1, y0])), plants=0.5 * ((k[y1, y0] - k[y0, y0]) + (k[y1, y1] - k[y0, y1]))))
+SR = pd.DataFrame(sr); SR.to_csv(os.path.join(OUT, 'c1_supply_demand_reported_fossil_split.csv'), index=False)
+
 # ============ reported plant output, 1970, 1980 and 1990 (Form EIA-759, utilities) ============
 # which reporting plants the fleet holds, and the same measures with reported output in place of the estimate
 dua = pd.read_parquet(os.path.join(PROC, 'plant_geometry_metrics.parquet')).set_index('plant_id').d_ua_km
@@ -195,5 +216,6 @@ q = pd.concat(reg); q = q[(q.partition == 'interconnection') & (q.weight == GEN)
 print(q.pivot(index='year', columns='region', values='mean_km').round(1).to_string())
 print(Fh.pivot(index='year', columns='fuel', values='haul_km').round(0).to_string())
 print(SP.round(1).to_string(index=False))
+print(RF.round(1).to_string(index=False)); print(SR[SR.region.isin(['national', 'Western'])].round(1).to_string(index=False))
 print(S[S.partition == 'interconnection'].pivot(index='year', columns='weight', values='share_beyond_500km').round(3).to_string())
 if chk: print(CK.set_index('year').T.round(3).to_string()); print(FU.round(1).to_string(index=False)); print(CP.set_index('year').T.round(2).to_string())

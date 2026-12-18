@@ -4,6 +4,7 @@ The headline series with generation as the weight in place of capacity, 1950-202
 Unit output = nameplate x capacity factor of its fuel that year (EIA Monthly Energy Review Table 7.2a over rebuilt
 capacity), national and, from 1960, by state (SEDS).
 Gas peakers and steam / combined cycle share the gas total by their 2005 capacity factors, storage gets zero.
+Fossil output is shared among states by fuel burned (SEDS); the shares of reported generation give a check (end of script).
 The state factor is a scaling weight: above one where a state burned a fuel in units listed under another class,
 or where the early fleet is incomplete (cells listed in c1_capacity_factors_above_one.csv). Compared with published plant output from 2005.
 """
@@ -51,30 +52,59 @@ SEDS = {'coal': (sb, 'CLEIB'), 'gas_all': (sb, 'NGEIB'), 'oil': (sb, 'PAEIB'), '
 def state_share(f, y):
     t, msn = SEDS[f]; v = pd.to_numeric(t[t.MSN == msn].set_index('State')[str(min(y, 2024))], errors='coerce').fillna(0).clip(lower=0)
     return v[(v.index.str.len() == 2) & ~v.index.isin(['US', 'X3', 'X5'])]
-scf, lost = [], []
-for y in [b for b in BY if b >= 1960]:
-    st = operating(g0, y); cap = st.groupby(['state', 'fuel']).cap_mw.sum().unstack(fill_value=0).reindex(columns=FUELS, fill_value=0)
-    n = NAT.loc[y] * 1000.0
-    for f in ['coal', 'gas_all', 'oil', 'nuclear', 'hydro', 'wind', 'solar']:
-        den = (cap['gas'] + R * cap['gas_peaker']) if f == 'gas_all' else cap[f]
-        sh = state_share(f, y).reindex(den.index).fillna(0); ok = den > 0
-        lost.append(dict(year=y, fuel=f, share_of_output_in_states_without_capacity=float(sh[~ok].sum() / sh.sum()) if sh.sum() > 0 else 0.0))
-        sh = sh.where(ok, 0); sh = sh / sh.sum() if sh.sum() > 0 else sh
-        fac = (n[f] * sh / (den * 8760)).where(ok, 0.0)
-        for s_, v in fac.items():
-            if f == 'gas_all': scf += [dict(year=y, state=s_, fuel='gas', capacity_factor=v), dict(year=y, state=s_, fuel='gas_peaker', capacity_factor=R * v)]
-            else: scf.append(dict(year=y, state=s_, fuel=f, capacity_factor=v))
-SCF = pd.DataFrame(scf); SCF.to_csv(os.path.join(OUT, 'c1_capacity_factors_state.csv'), index=False)
+def state_factors(share):
+    scf, lost = [], []
+    for y in [b for b in BY if b >= 1960]:
+        st = operating(g0, y); cap = st.groupby(['state', 'fuel']).cap_mw.sum().unstack(fill_value=0).reindex(columns=FUELS, fill_value=0)
+        n = NAT.loc[y] * 1000.0
+        for f in ['coal', 'gas_all', 'oil', 'nuclear', 'hydro', 'wind', 'solar']:
+            den = (cap['gas'] + R * cap['gas_peaker']) if f == 'gas_all' else cap[f]
+            sh = share(f, y).reindex(den.index).fillna(0); ok = den > 0
+            lost.append(dict(year=y, fuel=f, share_of_output_in_states_without_capacity=float(sh[~ok].sum() / sh.sum()) if sh.sum() > 0 else 0.0))
+            sh = sh.where(ok, 0); sh = sh / sh.sum() if sh.sum() > 0 else sh
+            fac = (n[f] * sh / (den * 8760)).where(ok, 0.0)
+            for s_, v in fac.items():
+                if f == 'gas_all': scf += [dict(year=y, state=s_, fuel='gas', capacity_factor=v), dict(year=y, state=s_, fuel='gas_peaker', capacity_factor=R * v)]
+                else: scf.append(dict(year=y, state=s_, fuel=f, capacity_factor=v))
+    return pd.DataFrame(scf), pd.DataFrame(lost)
+SCF, L = state_factors(state_share)
+SCF.to_csv(os.path.join(OUT, 'c1_capacity_factors_state.csv'), index=False)
 scm = SCF.set_index(['year', 'state', 'fuel']).capacity_factor.to_dict()
-L = pd.DataFrame(lost); print('largest share of a fuel\'s output in states with no reconstructed capacity of that fuel:'); print(L.sort_values(L.columns[-1]).tail(4).round(3).to_string(index=False))
+print('largest share of a fuel\'s output in states with no reconstructed capacity of that fuel:'); print(L.sort_values(L.columns[-1]).tail(4).round(3).to_string(index=False))
+
+# ---- check: fossil output shared among states by reported net generation in place of fuel burned ----
+# plants on EIA-906/920/923 (2005-2025, all producers) and utility plants on Form EIA-759 (1970-1990, industrial plants
+# left out); 1960 and 2000 keep the shares of fuel burned. Unit output under these shares -> gen_state_reported
+import geopandas as gpd
+FAM = {'coal': 'coal', 'gas': 'gas_all', 'gas_peaker': 'gas_all', 'oil': 'oil'}
+ps = g0.drop_duplicates('plant_id').set_index('plant_id').state
+REP = {y: gen[gen.year == y].assign(state=lambda d: d.plant_id.map(ps), f=lambda d: d.fuel.map(FAM)).dropna(subset=['state', 'f']).groupby(['f', 'state']).net_gen_mwh.sum()
+       for y in sorted(set(gen.year))}
+FIPS = gpd.read_file(os.path.join(PROC, 'states_2020.gpkg'), ignore_geometry=True).assign(fp=lambda d: d.STATEFP.astype(int)).set_index('fp').STUSPS
+R759 = {'BIT': 'coal', 'LIG': 'coal', 'ANT': 'coal', 'SUB': 'coal', 'NG': 'gas_all', 'SNG': 'gas_all', 'OIL': 'oil', 'FO2': 'oil', 'FO4': 'oil', 'FO5': 'oil',
+        'FO6': 'oil', 'PC': 'oil', 'CRU': 'oil', 'KER': 'oil', 'JF': 'oil'}
+for y in (1970, 1980, 1990):
+    f = os.path.join(RAW, 'eia759', f'f759{y}u.xls')
+    if not os.path.exists(f): print(f'{f} not found -> {y} keeps the shares of fuel burned'); continue
+    e = pd.read_excel(f); e = e[~e.MULTIST.astype(str).str.strip().eq('I')]
+    e = e.assign(mwh=e[[f'GEN{m:02d}' for m in range(1, 13)]].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1),
+                 f=e.FUELDESC.astype(str).str.strip().map(R759), state=pd.to_numeric(e.FIPST, errors='coerce').map(FIPS))
+    if e.mwh.sum() > 1e10: e['mwh'] /= 1000.0                                 # the 1970 and 1980 files are in kWh
+    REP[y] = e.dropna(subset=['f', 'state']).groupby(['f', 'state']).mwh.sum()
+def reported_share(f, y):
+    if y not in REP or f not in REP[y].index.get_level_values(0): return state_share(f, y)
+    v = REP[y].loc[f].clip(lower=0); return v[v.index.str.len() == 2]
+SCFr, Lr = state_factors(reported_share)
+scmr = SCFr.set_index(['year', 'state', 'fuel']).capacity_factor.to_dict()
 
 def output(st, y):
     """Estimated output of each unit in year y (MWh) = nameplate x 8760 x capacity factor, national and by state"""
     nat = st.fuel.map(lambda f: cfm[(y, f)]).values
     sta = np.array([scm.get((y, s_, f), n_) for s_, f, n_ in zip(st.state.values, st.fuel.values, nat)]) if y >= 1960 else nat
-    return st.assign(gen=st.cap_mw * 8760 * nat, gen_state=st.cap_mw * 8760 * sta)
+    rep = np.array([scmr.get((y, s_, f), n_) for s_, f, n_ in zip(st.state.values, st.fuel.values, nat)]) if y >= 1960 else nat
+    return st.assign(gen=st.cap_mw * 8760 * nat, gen_state=st.cap_mw * 8760 * sta, gen_state_reported=st.cap_mw * 8760 * rep)
 
-U = pd.concat([output(operating(g0, y), y).assign(year=y)[['unit_id', 'plant_id', 'year', 'state', 'fuel', 'cap_mw', 'gen', 'gen_state']] for y in BY])
+U = pd.concat([output(operating(g0, y), y).assign(year=y)[['unit_id', 'plant_id', 'year', 'state', 'fuel', 'cap_mw', 'gen', 'gen_state', 'gen_state_reported']] for y in BY])
 U.to_parquet(os.path.join(PROC, 'unit_output_estimates.parquet'), index=False)
 # state, fuel and year with a factor above one, and the output they carry
 hi = U[(U.year >= 1960) & ~U.state.isin(['AK', 'HI'])]; tot = hi.groupby('year').gen_state.sum() / 1e3
@@ -136,3 +166,17 @@ for m in ['d_ua', 'd_built_same_year', 'pop50']:
     print(m); print(S[S.group == 'all'].pivot(index='year', columns='weight', values=m).round(4 if m == 'pop50' else 1).to_string())
 print(S[S.group == 'all_ex_hydro'].pivot(index='year', columns='weight', values='d_ua').round(1).to_string())
 print(D.round(2).to_string(index=False))
+
+# fossil output shared by reported generation: coverage of the reports and the output-weighted distance
+cov = [dict(year=y, fuel=f, source='EIA-759 utility plants' if y < 2000 else 'EIA-906/920/923 plants', reported_twh=REP[y].get(f, pd.Series(dtype=float)).clip(lower=0).sum() / 1e6,
+            us_twh=NAT.loc[y, f] / 1e3, share_in_states_without_capacity=float(Lr[(Lr.year == y) & (Lr.fuel == f)].iloc[0, -1]))
+       for y in sorted(REP) if y in BY for f in ['coal', 'gas_all', 'oil']]
+pd.DataFrame(cov).to_csv(os.path.join(OUT, 'c1_reported_fossil_coverage.csv'), index=False)
+RW = []
+for y in BY:
+    st = output(operating(G, y), y)
+    for grp, fl in [GROUPS[0], GROUPS[2]]:
+        s = st[st.fuel.isin(fl)]
+        RW.append(dict(year=y, group=grp, d_ua_fuel_burned=np.average(s.d_ua_km, weights=s.gen_state), d_ua_reported_generation=np.average(s.d_ua_km, weights=s.gen_state_reported)))
+RW = pd.DataFrame(RW); RW.to_csv(os.path.join(OUT, 'c1_generation_weighted_reported_fossil.csv'), index=False)
+print(pd.DataFrame(cov).round(3).to_string(index=False)); print(RW.round(2).to_string(index=False))
