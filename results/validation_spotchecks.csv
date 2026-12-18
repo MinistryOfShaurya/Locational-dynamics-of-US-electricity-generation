@@ -5,8 +5,8 @@ outside_any_state,41.0
 open_after_retire,1.0
 open_before_1880,0.0
 open_missing_oper_or_retired,5.0
-county_centroid_coords_units,2279.0
-county_centroid_coords_gw,32.677219
+county_centroid_coords_units,2589.0
+county_centroid_coords_gw,35.222095
 coord_drift_pairs,7169.0
 coord_drift_median_km,0.0
 coord_drift_gt5km,173.0

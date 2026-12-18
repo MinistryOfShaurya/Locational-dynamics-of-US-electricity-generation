@@ -210,7 +210,7 @@ def union(a, b): parent[find(a)] = find(b)
 # (1) same plant, other generator ID: never listed in the same file, same opening year (+/-1), nameplate (+/-15%)
 # and fuel family, no conflicting retirement record. IDs with the same unit number (GEN3 and 3) go first,
 # with +/-3 years and +/-25%, or same nameplate within 2%
-yrs = L.groupby(key).year.agg(frozenset).to_dict()
+yrs = O.groupby(key).src.agg(frozenset).to_dict()  # every file that lists the ID, operating or retired
 K['ret_y'] = K.ret_year.where(K.has_ret & ~(K.last_live > K.ret_year))  # a final retirement (not listed again after)
 c1 = key + ['cap', 'oy', 'fam', 'digits', 'first_live', 'last_live', 'ret_y']
 P = K[c1].merge(K[c1], on='plant_id', suffixes=('', '_b'))

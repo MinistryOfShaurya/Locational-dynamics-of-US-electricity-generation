@@ -1,8 +1,8 @@
 check,year,fuel,county_method,tract_method,metric
-a1 tract vs county centroids,2020,all,0.004107138164006221,0.0039716691191019286,share of US pop within 50 km (cap-weighted)
-a1 tract vs county centroids,2020,all,0.004972087043203058,0.004924941568061668,gravity index (cap-weighted)
-a1 tract vs county centroids,2020,coal,0.002234830941621535,0.0021231094392494564,share of US pop within 50 km (cap-weighted)
-a1 tract vs county centroids,2020,coal,0.0031732441998682877,0.0031598709209214896,gravity index (cap-weighted)
+a1 tract vs county centroids,2020,all,0.004107939071463135,0.00397224867066377,share of US pop within 50 km (cap-weighted)
+a1 tract vs county centroids,2020,all,0.004973440008654855,0.00492632267540365,gravity index (cap-weighted)
+a1 tract vs county centroids,2020,coal,0.0022417205502016013,0.0021288209976663033,share of US pop within 50 km (cap-weighted)
+a1 tract vs county centroids,2020,coal,0.0031828453458483466,0.003169563809909557,gravity index (cap-weighted)
 a1 tract vs county centroids,2020,gas,0.006746150463150562,0.00651177089837671,share of US pop within 50 km (cap-weighted)
 a1 tract vs county centroids,2020,gas,0.007219218636469733,0.007121518376195949,gravity index (cap-weighted)
 a1 tract vs county centroids,2020,nuclear,0.002692596584069167,0.0026837061799850257,share of US pop within 50 km (cap-weighted)

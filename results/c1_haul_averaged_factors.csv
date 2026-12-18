@@ -1,81 +1,81 @@
 year,factors,region,mean_km
-1960,factors of the benchmark year,United States,94.44996354823942
-1960,factors of the benchmark year,Eastern,84.23200699638849
-1960,factors of the benchmark year,Western,145.73416130331955
-1960,factors of the benchmark year,ERCOT,56.8990091024869
-1960,factors averaged over five years,United States,97.9713169588604
-1960,factors averaged over five years,Eastern,88.33348810333369
-1960,factors averaged over five years,Western,147.7194935082977
-1960,factors averaged over five years,ERCOT,56.99718915090917
-1970,factors of the benchmark year,United States,97.4412970417489
-1970,factors of the benchmark year,Eastern,75.12536927372479
-1970,factors of the benchmark year,Western,198.4212951172856
-1970,factors of the benchmark year,ERCOT,66.08371303683904
-1970,factors averaged over five years,United States,99.05871083597289
-1970,factors averaged over five years,Eastern,75.28919873106098
-1970,factors averaged over five years,Western,206.58605892026134
-1970,factors averaged over five years,ERCOT,65.74917699261889
-1980,factors of the benchmark year,United States,113.43715751531339
-1980,factors of the benchmark year,Eastern,90.92409749811745
-1980,factors of the benchmark year,Western,215.7969669619917
-1980,factors of the benchmark year,ERCOT,80.9509420746994
-1980,factors averaged over five years,United States,115.48645232232349
-1980,factors averaged over five years,Eastern,89.90365890079158
-1980,factors averaged over five years,Western,231.2381081427538
-1980,factors averaged over five years,ERCOT,79.93525520008791
-1990,factors of the benchmark year,United States,124.246701580916
-1990,factors of the benchmark year,Eastern,101.51466231442951
-1990,factors of the benchmark year,Western,226.71720992435692
-1990,factors of the benchmark year,ERCOT,88.48412776124046
-1990,factors averaged over five years,United States,123.64693269576773
-1990,factors averaged over five years,Eastern,99.919613607378
-1990,factors averaged over five years,Western,229.371616809144
-1990,factors averaged over five years,ERCOT,89.26347251955643
-2000,factors of the benchmark year,United States,110.83839364402705
-2000,factors of the benchmark year,Eastern,95.39460426015089
-2000,factors of the benchmark year,Western,185.51278626705485
-2000,factors of the benchmark year,ERCOT,83.02522141486581
-2000,factors averaged over five years,United States,112.95142541976878
-2000,factors averaged over five years,Eastern,94.76070696483754
-2000,factors averaged over five years,Western,199.3988097616793
-2000,factors averaged over five years,ERCOT,83.43858589834802
-2005,factors of the benchmark year,United States,110.94987971403212
-2005,factors of the benchmark year,Eastern,92.7200359416756
-2005,factors of the benchmark year,Western,203.99632571764926
-2005,factors of the benchmark year,ERCOT,77.85188461896367
-2005,factors averaged over five years,United States,110.49231889150758
-2005,factors averaged over five years,Eastern,92.9614011884272
-2005,factors averaged over five years,Western,200.28111221255014
-2005,factors averaged over five years,ERCOT,78.01685526206138
-2010,factors of the benchmark year,United States,109.95272104485991
-2010,factors of the benchmark year,Eastern,92.63597812582894
-2010,factors of the benchmark year,Western,196.8972924725542
-2010,factors of the benchmark year,ERCOT,78.19350351619815
-2010,factors averaged over five years,United States,112.86545068525892
-2010,factors averaged over five years,Eastern,96.51766455100851
-2010,factors averaged over five years,Western,197.85667956421932
-2010,factors averaged over five years,ERCOT,76.98431508223176
-2015,factors of the benchmark year,United States,107.07836168944026
-2015,factors of the benchmark year,Eastern,89.32688447373813
-2015,factors of the benchmark year,Western,195.58825051709997
-2015,factors of the benchmark year,ERCOT,72.88264613643754
-2015,factors averaged over five years,United States,109.59451072621671
-2015,factors averaged over five years,Eastern,90.78587066988209
-2015,factors averaged over five years,Western,201.73485347625106
-2015,factors averaged over five years,ERCOT,76.45336015574773
-2020,factors of the benchmark year,United States,107.74435890887722
-2020,factors of the benchmark year,Eastern,91.90824137013726
-2020,factors of the benchmark year,Western,177.71766324930542
-2020,factors of the benchmark year,ERCOT,92.11552179138457
-2020,factors averaged over five years,United States,111.1035832407306
-2020,factors averaged over five years,Eastern,96.11181428659994
-2020,factors averaged over five years,Western,180.30766865898144
-2020,factors averaged over five years,ERCOT,91.18778726275242
-2025,factors of the benchmark year,United States,106.04992857823208
-2025,factors of the benchmark year,Eastern,95.2949304962349
-2025,factors of the benchmark year,Western,153.83415408749923
-2025,factors of the benchmark year,ERCOT,96.79976083461928
-2025,factors averaged over five years,United States,106.97274652325731
-2025,factors averaged over five years,Eastern,95.8556050002198
-2025,factors averaged over five years,Western,155.5250294285731
-2025,factors averaged over five years,ERCOT,98.69920519899684
+1960,factors of the benchmark year,United States,94.51248423151698
+1960,factors of the benchmark year,Eastern,83.6644659441174
+1960,factors of the benchmark year,Western,146.93638375726022
+1960,factors of the benchmark year,ERCOT,62.813653386501784
+1960,factors averaged over five years,United States,97.73839593745656
+1960,factors averaged over five years,Eastern,87.53227785007188
+1960,factors averaged over five years,Western,148.29423910806358
+1960,factors averaged over five years,ERCOT,62.9322344671588
+1970,factors of the benchmark year,United States,97.22467504856957
+1970,factors of the benchmark year,Eastern,74.61872773015092
+1970,factors of the benchmark year,Western,198.61410413506982
+1970,factors of the benchmark year,ERCOT,68.17241166195464
+1970,factors averaged over five years,United States,98.97028527166238
+1970,factors averaged over five years,Eastern,74.92977401937014
+1970,factors averaged over five years,Western,206.87461261404087
+1970,factors averaged over five years,ERCOT,67.83170717570371
+1980,factors of the benchmark year,United States,113.35909958958368
+1980,factors of the benchmark year,Eastern,90.6621061821993
+1980,factors of the benchmark year,Western,216.06667483212573
+1980,factors of the benchmark year,ERCOT,81.78682239293997
+1980,factors averaged over five years,United States,115.36566810128146
+1980,factors averaged over five years,Eastern,89.58796747403949
+1980,factors averaged over five years,Western,231.50734725149658
+1980,factors averaged over five years,ERCOT,80.73101065515569
+1990,factors of the benchmark year,United States,124.25786231091028
+1990,factors of the benchmark year,Eastern,101.52982727198527
+1990,factors of the benchmark year,Western,226.71698871966674
+1990,factors of the benchmark year,ERCOT,88.48565275303896
+1990,factors averaged over five years,United States,123.62861311530469
+1990,factors averaged over five years,Eastern,99.8943541708128
+1990,factors averaged over five years,Western,229.37170807897442
+1990,factors averaged over five years,ERCOT,89.26499679363205
+2000,factors of the benchmark year,United States,110.83839551194626
+2000,factors of the benchmark year,Eastern,95.40049906391437
+2000,factors of the benchmark year,Western,185.489330445107
+2000,factors of the benchmark year,ERCOT,83.02499894054189
+2000,factors averaged over five years,United States,112.9436938752097
+2000,factors averaged over five years,Eastern,94.75156088943461
+2000,factors averaged over five years,Western,199.39332024006907
+2000,factors averaged over five years,ERCOT,83.4382004078553
+2005,factors of the benchmark year,United States,110.95584331607748
+2005,factors of the benchmark year,Eastern,92.72809227375976
+2005,factors of the benchmark year,Western,203.99642107272143
+2005,factors of the benchmark year,ERCOT,77.8516017564985
+2005,factors averaged over five years,United States,110.50363001830058
+2005,factors averaged over five years,Eastern,92.9767945570732
+2005,factors averaged over five years,Western,200.28069159898163
+2005,factors averaged over five years,ERCOT,78.01657573178579
+2010,factors of the benchmark year,United States,109.95558852671655
+2010,factors of the benchmark year,Eastern,92.63990462385668
+2010,factors of the benchmark year,Western,196.89736643900838
+2010,factors of the benchmark year,ERCOT,78.19320034138728
+2010,factors averaged over five years,United States,112.86760191075132
+2010,factors averaged over five years,Eastern,96.5206534125601
+2010,factors averaged over five years,Western,197.8565948395811
+2010,factors averaged over five years,ERCOT,76.98401194208994
+2015,factors of the benchmark year,United States,107.07681857418275
+2015,factors of the benchmark year,Eastern,89.3252626039633
+2015,factors of the benchmark year,Western,195.5893504937812
+2015,factors of the benchmark year,ERCOT,72.8767113743247
+2015,factors averaged over five years,United States,109.59343820524631
+2015,factors averaged over five years,Eastern,90.78577596543715
+2015,factors averaged over five years,Western,201.7356878367289
+2015,factors averaged over five years,ERCOT,76.44139289341283
+2020,factors of the benchmark year,United States,107.7448408363469
+2020,factors of the benchmark year,Eastern,91.90884087962164
+2020,factors of the benchmark year,Western,177.71850297267525
+2020,factors of the benchmark year,ERCOT,92.11460294603354
+2020,factors averaged over five years,United States,111.06202181764068
+2020,factors averaged over five years,Eastern,96.05312090324901
+2020,factors averaged over five years,Western,180.30852813488664
+2020,factors averaged over five years,ERCOT,91.18685197974492
+2025,factors of the benchmark year,United States,106.04958035245112
+2025,factors of the benchmark year,Eastern,95.29442489655747
+2025,factors of the benchmark year,Western,153.83418448102117
+2025,factors of the benchmark year,ERCOT,96.79976831456744
+2025,factors averaged over five years,United States,106.97251220025971
+2025,factors averaged over five years,Eastern,95.85505113753595
+2025,factors averaged over five years,Western,155.52578616606974
+2025,factors averaged over five years,ERCOT,98.69935262275506

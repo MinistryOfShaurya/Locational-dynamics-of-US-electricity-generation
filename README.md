@@ -3,7 +3,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2b6cb0?style=for-the-badge" alt="MIT License"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.13"></a>
-  <img src="https://img.shields.io/badge/units-38%2C477-555555?style=for-the-badge" alt="38,477 generating units">
+  <img src="https://img.shields.io/badge/units-39%2C053-555555?style=for-the-badge" alt="39,053 generating units">
 </p>
 
 <p align="center">
@@ -18,24 +18,24 @@
 
 | | 1970 | 2025 | File |
 |---|---|---|---|
-| Mean distance from capacity to the nearest urban area (≥50,000 people) | 20.6 km | 32.2 km | `results/c1_capacity_weighted_metrics.csv` |
-| Same, capacity-weighted median | 2.1 km | 17.2 km | `results/c1_median_and_storage.csv` |
-| Same, without hydro | 14.0 km | 30.7 km | `results/c1_capacity_weighted_metrics.csv` |
-| Same, weighted by the electricity each unit produces | 21.0 km | 31.3 km | `results/c1_generation_weighted_series.csv` |
+| Mean distance from capacity to the nearest urban area (≥50,000 people) | 20.4 km | 32.2 km | `results/c1_capacity_weighted_metrics.csv` |
+| Same, capacity-weighted median | 1.7 km | 17.2 km | `results/c1_median_and_storage.csv` |
+| Same, without hydro | 13.9 km | 30.7 km | `results/c1_capacity_weighted_metrics.csv` |
+| Same, weighted by the electricity each unit produces | 20.9 km | 31.3 km | `results/c1_generation_weighted_series.csv` |
 | Distance to the Census urbanized areas of each census (about three-fifths of the fall is from newly designated areas) | 33.2 km (1990) | 26.0 km (2010) | `results/c1_same_year_footprints.csv`, `results/c1_urbanized_area_split.csv` |
-| Distance to the built-up urban land of the same year, two rules for urban land | 38.7–52.2 km | 23.1–29.5 km (2010) | `results/c1_same_year_footprints.csv` |
+| Distance to the built-up urban land of the same year, two rules for urban land | 38.3–51.8 km | 23.1–29.4 km (2010) | `results/c1_same_year_footprints.csv` |
 | Distance when it opened, to the urbanized areas of its census: capacity added in the 1990s, and in 2020–2025 | 24.0 km (1990s) | 42.3 km (2020–2025) | `results/c1_distance_at_opening.csv` |
 | Least distance from the year's output to the year's demand, within interconnections (a lower bound) | 97 km | 106 km (124 km in 1990) | `results/c1_supply_demand_distance.csv`, `results/c1_haul_states_and_half_samples.csv` |
-| Plants' shift minus residents' shift since 1970 (`relative_shift` in the files) | | 14.3 km (19.5 km without hydro) | `results/c1_relative_shift.csv` |
+| Plants' shift minus residents' shift since 1970 (`relative_shift` in the files) | | 14.5 km (19.6 km without hydro) | `results/c1_relative_shift.csv` |
 | Share of the fall in proximity that comes from fleet change (plants opening and closing) | | about 80% | `results/c1_plants_vs_people.csv` |
-| Plants' shift minus the shift of modelled electricity demand since 1970 | | 11.9 km | `results/c1_demand_weighted_metrics.csv` |
+| Plants' shift minus the shift of modelled electricity demand since 1970 | | 12.1 km | `results/c1_demand_weighted_metrics.csv` |
 | Mean distance counting plants, not megawatts: all plants (plants of 20 MW or more) | 43.2 km (27.2 km) | 29.7 km (39.1 km) | `results/validation_sensitivity.csv` |
 
 <p align="center">
   <img src="figures/fig02_distance_to_urban_by_fuel.png" alt="Distance to the nearest urban area by fuel" width="46%">
   <img src="figures/fig21_relative_shift.png" alt="Mean distance from capacity and from residents to the nearest urban area" width="46%">
 </p>
-<p align="center"><sub>Left: distance from capacity to the nearest urban area, by fuel (paper Figure 3). Right: capacity against population since 1970 (paper Figure 6).</sub></p>
+<p align="center"><sub>Left: distance from capacity to the nearest urban area, by fuel (paper Figure 3). Right: capacity against population since 1970 (paper Figure 5).</sub></p>
 
 ---
 
@@ -214,19 +214,19 @@ python 06b_rerun_compare.py results_shipped
 
 Matching tables only tell that the code gives the same result again. For checks of the data itself see Pipeline 5 and Review records.
 
-What to expect: on another machine most tables agree within the tolerance but are not identical (differences near 1e-12, from the order of floating-point sums). One table can differ more, `c1_supply_demand_by_fuel.csv`. The least total distance is the same, but more than one assignment of output to demand gives it, and a fuel's mean distance differed by up to 0.04 km between our macOS and Linux runs.
+What to expect: on another machine most tables agree within the tolerance but are not identical (differences near 1e-12, from the order of floating-point sums). One table can differ more, `c1_supply_demand_by_fuel.csv`. The least total distance is the same, but more than one assignment of output to demand gives it, and a fuel's mean distance differed by up to 0.6 km between our macOS and Linux runs.
 
 ### Review records
 
 Scripts only list records for checking (in `results/`). What a person found is written by hand in `review/`, no script writes there.
 
-Up to now only the spot check is done by hand. We checked all 30 plants of the sample against satellite imagery at the coordinates, the Census county at that point and the EIA generator inventories. 16 are accepted. 1 is rejected (Poston, its coordinates are only the county centre). 13 are unresolved: for 11 the imagery at the pin does not clearly show the plant, and for 2 the pin falls in the next county. The other lists are not checked by anyone yet and stay `unreviewed`.
+Up to now only the spot check is done by hand. We checked all 30 plants of the sample against satellite imagery at the coordinates, the Census county at that point and the EIA generator inventories. For 18 the imagery supports the location. 16 of them are accepted, the other 2 stay unresolved because the pin falls in the next county. 1 is rejected (Poston, its coordinates are only the county centre). The remaining 11 are unresolved too, the imagery at the pin does not clearly show the plant. The other lists are not checked by anyone yet and stay `unreviewed`.
 
 | List (`results/`) | Checked by a person | Decisions (`review/`) | Used by |
 |---|---|---|---|
 | `validation_spotcheck_sample.csv`, 30 plants drawn at random (state in `validation_spotcheck_review.csv`) | 30 of 30 | `spotcheck_review.csv` | `06_validation.py` |
 | `validation_anomalies.csv`, records flagged by the checks | 0 of 262 | `anomaly_review.csv` | `06_validation.py` |
-| `validation_link_review_queue.csv`, every join of two generator records (`check_first` marks the 160 to check first) | 0 of 1,830 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
+| `validation_link_review_queue.csv`, every join of two generator records (`check_first` marks the 160 to check first) | 0 of 1,214 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
 | `validation_figure_captions.csv`, every figure with the hash of its file | 0 of 36 | `figure_caption_review.csv` | `14b_figure_check.py` |
 
 Columns and how to add a check: `review/README.md`.
@@ -240,16 +240,13 @@ Columns and how to add a check: `review/README.md`.
 | Figure 1, Figures S1–S4 | Method diagrams (drawn, not computed) |
 | Figure 2 | `figures/fig26_new_capacity_by_distance.png` |
 | Figure 3 | `figures/fig02_distance_to_urban_by_fuel.png` |
-| Figure 4 | `figures/fig22_cdf_capacity_population.png` |
-| Figure 5 | `figures/fig19_decomposition.png` |
-| Figure 6 | `figures/fig21_relative_shift.png` |
-| Figure 7 | `figures/fig23_plants_vs_people.png` |
-| Figure 8 | `figures/fig03_three_distance_views.png` |
-| Figure 9 | `figures/fig20_historical_geography.png` |
-| Figure 10 | `figures/fig33_change_by_reference.png` |
-| Figure 11 | `figures/fig27_distance_to_demand.png` |
-| Figure 12 | `figures/fig29_supply_demand_separation.png` |
-| Figure 13 | `figures/fig06_queue_vs_fleet.png` |
+| Figure 4 | `figures/fig19_decomposition.png` |
+| Figure 5 | `figures/fig21_relative_shift.png` |
+| Figure 6 | `figures/fig03_three_distance_views.png` |
+| Figure 7 | `figures/fig20_historical_geography.png` |
+| Figure 8 | `figures/fig33_change_by_reference.png` |
+| Figure 9 | `figures/fig29_supply_demand_separation.png` |
+| Figure 10 | `figures/fig06_queue_vs_fleet.png` |
 | Figure S5 | `figures/fig01_fleet_maps.png` |
 | Figures S6–S11 | `figures/supp/S01_decades_coal.png` … `S06_decades_solar.png` |
 | Figure S12 | `figures/supp/S14_distance_bands.png` |
@@ -263,8 +260,11 @@ Columns and how to add a check: `review/README.md`.
 | Figure S20 | `figures/fig16_sensitivity.png` |
 | Figure S21 | `figures/supp/S21_zone_trends_pjm.png` |
 | Figure S22 | `figures/fig30_footprint_sensitivity.png` |
-| Table 2a, Table 2b | `c1_capacity_weighted_metrics.csv`, `c1_resident_distance_bounds.csv`, `c1_generation_weighted_series.csv`, `c1_people_to_plants.csv`, `c1_relative_shift.csv` |
-| Table 3, Table S6 | `c1_decomposition.csv` |
+| Figure S23 | `figures/fig22_cdf_capacity_population.png` |
+| Figure S24 | `figures/fig23_plants_vs_people.png` |
+| Figure S25 | `figures/fig27_distance_to_demand.png` |
+| Table 1, Table S55 | `c1_capacity_weighted_metrics.csv`, `c1_resident_distance_bounds.csv`, `c1_generation_weighted_series.csv`, `c1_people_to_plants.csv`, `c1_relative_shift.csv` |
+| Table S54, Table S6 | `c1_decomposition.csv` |
 | Table S2 | `validation_capacity_vs_eia.csv` |
 | Tables S3, S4 | `c1_capacity_weighted_metrics.csv` (`kind` = vintage / stock) |
 | Table S5 | `validation_sensitivity.csv` |
@@ -310,7 +310,7 @@ Columns and how to add a check: `review/README.md`.
 | Table S51 | `c1_haul_three_way_factor_rules.csv`, `c1_haul_factors_missing.csv` |
 | Table S52 | `c1_haul_variants_fleet_demand.csv` |
 | Section S9.21 (text) | `c1_change_without_joined_or_flagged.csv` |
-| Table S5 (rows without storage and for the median), Table 2a (median) | `c1_median_and_storage.csv`, `c1_capacity_weighted_metrics.csv` |
+| Table S5 (rows without storage and for the median), Table 1 (median) | `c1_median_and_storage.csv`, `c1_capacity_weighted_metrics.csv` |
 
 All result files are in `results/`. `figures/supp/` also holds regional close-up maps (S07–S12) that are not in the paper.
 

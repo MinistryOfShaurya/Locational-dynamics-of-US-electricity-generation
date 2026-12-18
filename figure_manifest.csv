@@ -1,24 +1,24 @@
 file,paper_figure,script,result_tables,processed_inputs,caption_in
 fig01_fleet_maps.png,Figure S5,07_figures.py,c1_capacity_weighted_metrics.csv,generators.parquet; state boundaries and urban areas (basemap),supplement
 fig02_distance_to_urban_by_fuel.png,Figure 3,07_figures.py,c1_capacity_weighted_metrics.csv; c1_generation_weighted_series.csv; c1_change_intervals.csv,,main text
-fig03_three_distance_views.png,Figure 8,07_figures.py,c1_capacity_weighted_metrics.csv; c1_people_to_plants.csv,,main text
+fig03_three_distance_views.png,Figure 6,07_figures.py,c1_capacity_weighted_metrics.csv; c1_people_to_plants.csv,,main text
 fig04_capacity_share_bands.png,Figure S16,07_figures.py,c1_capacity_weighted_metrics.csv,,supplement
 fig05_vintage_heatmap.png,Figure S17,07_figures.py,c1_capacity_weighted_metrics.csv,,supplement
-fig06_queue_vs_fleet.png,Figure 13,07_figures.py,c1_queue_decomposition.csv; c1_queue_vs_recent_additions.csv,,main text
+fig06_queue_vs_fleet.png,Figure 10,07_figures.py,c1_queue_decomposition.csv; c1_queue_vs_recent_additions.csv,,main text
 fig07_queue_maps.png,Figure S18,07_figures.py,,lbnl_queue_county.gpkg; state boundaries and urban areas (basemap),supplement
 fig15_survivorship.png,Figure S19,07_figures.py,validation_capacity_vs_eia.csv,,supplement
 fig16_sensitivity.png,Figure S20,07_figures.py,validation_sensitivity.csv,,supplement
 fig17_generation_weighted.png,Figure S15,07_figures.py,c1_generation_weighted_metrics.csv; c1_capacity_weighted_metrics.csv,,supplement
-fig19_decomposition.png,Figure 5,07_figures.py,c1_decomposition.csv; c1_counterfactual_series.csv,,main text
-fig20_historical_geography.png,Figure 9,07_figures.py,c1_historical_geography.csv; c1_same_year_footprints.csv,,main text
-fig21_relative_shift.png,Figure 6,14_supplement_figures.py,c1_relative_shift.csv,,main text
-fig22_cdf_capacity_population.png,Figure 4,14_supplement_figures.py,,generators.parquet; plant_geometry_metrics.parquet; county_pop_1950_2020.csv; urban_areas_2020.gpkg; data_raw/census/CenPop2020_Mean_CO.txt,main text
-fig23_plants_vs_people.png,Figure 7,14_supplement_figures.py,c1_plants_vs_people.csv,,main text
+fig19_decomposition.png,Figure 4,07_figures.py,c1_decomposition.csv; c1_counterfactual_series.csv,,main text
+fig20_historical_geography.png,Figure 7,07_figures.py,c1_historical_geography.csv; c1_same_year_footprints.csv,,main text
+fig21_relative_shift.png,Figure 5,14_supplement_figures.py,c1_relative_shift.csv,,main text
+fig22_cdf_capacity_population.png,Figure S23,14_supplement_figures.py,,generators.parquet; plant_geometry_metrics.parquet; county_pop_1950_2020.csv; urban_areas_2020.gpkg; data_raw/census/CenPop2020_Mean_CO.txt,supplement
+fig23_plants_vs_people.png,Figure S24,14_supplement_figures.py,c1_plants_vs_people.csv,,supplement
 fig26_new_capacity_by_distance.png,Figure 2,07_figures.py,,generators.parquet; plant_geometry_metrics.parquet,main text
-fig27_distance_to_demand.png,Figure 11,05d_figures_demand.py,c1_demand_weighted_metrics.csv; validation_demand_zone_detail.csv; validation_demand_zone_loads.csv,,main text
-fig29_supply_demand_separation.png,Figure 12,07_figures.py,c1_generation_weighted_series.csv; c1_supply_demand_distance.csv; c1_supply_demand_by_region.csv; c1_haul_averaged_factors.csv,,main text
+fig27_distance_to_demand.png,Figure S25,05d_figures_demand.py,c1_demand_weighted_metrics.csv; validation_demand_zone_detail.csv; validation_demand_zone_loads.csv,,supplement
+fig29_supply_demand_separation.png,Figure 9,07_figures.py,c1_generation_weighted_series.csv; c1_supply_demand_distance.csv; c1_supply_demand_by_region.csv; c1_haul_averaged_factors.csv,,main text
 fig30_footprint_sensitivity.png,Figure S22,07_figures.py,c1_same_year_footprints.csv,,supplement
-fig33_change_by_reference.png,Figure 10,07_figures.py,c1_change_intervals.csv; c1_same_year_footprints.csv; c1_historical_geography.csv; c1_reference_checks.csv; validation_sensitivity.csv; c1_relative_shift.csv; c1_demand_weighted_metrics.csv; c1_supply_demand_distance.csv; c1_haul_states_and_half_samples.csv; c1_change_combined_range.csv,,main text
+fig33_change_by_reference.png,Figure 8,07_figures.py,c1_change_intervals.csv; c1_same_year_footprints.csv; c1_historical_geography.csv; c1_reference_checks.csv; validation_sensitivity.csv; c1_relative_shift.csv; c1_demand_weighted_metrics.csv; c1_supply_demand_distance.csv; c1_haul_states_and_half_samples.csv; c1_change_combined_range.csv,,main text
 supp/S01_decades_coal.png,Figure S6,14_supplement_figures.py,c1_capacity_weighted_metrics.csv,generators.parquet; state boundaries and urban areas (basemap),supplement; figures/supp/captions.json
 supp/S02_decades_gas.png,Figure S7,14_supplement_figures.py,c1_capacity_weighted_metrics.csv,generators.parquet; state boundaries and urban areas (basemap),supplement; figures/supp/captions.json
 supp/S03_decades_nuclear.png,Figure S8,14_supplement_figures.py,c1_capacity_weighted_metrics.csv,generators.parquet; state boundaries and urban areas (basemap),supplement; figures/supp/captions.json
