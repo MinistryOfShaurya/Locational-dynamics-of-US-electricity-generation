@@ -2,7 +2,7 @@
 (1) Fuel mix vs within-fuel siting (Kitagawa split) of the distance to urban areas and of neighbours per MW,
     plus counterfactual series (fuel shares, or within-fuel distances, fixed at 1970)
 (2) Same trends against each census year's own population
-Repeated from 1970 because earlier fleets are less complete: fossil about 38% short in 1950, 10% in 1960, 7% in 1970,
+Repeated from 1970 because earlier fleets are less complete: fossil about 31% short in 1950, 6% in 1960, 5% in 1970,
 none from 1980 (see 03b)
 """
 import os, sys

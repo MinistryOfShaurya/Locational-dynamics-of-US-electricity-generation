@@ -1,12 +1,12 @@
 {
  "status": "complete",
  "command": "bash run_all.sh (P5_SKIP_03D=0)",
- "started": "2026-12-18T13:46:01Z",
- "started_epoch": 1797601561.627202,
- "finished": "2026-12-18T14:16:50Z",
+ "started": "2026-12-18T23:51:55Z",
+ "started_epoch": 1797637915.314738,
+ "finished": "2026-12-19T00:27:07Z",
  "code": {
-  "commit": "e7f84f5b6d5293aadee850a86706cb6c048a923d",
-  "uncommitted_changes": true
+  "commit": "b91ded7269cbbfbfd56665de322f4c22bda33456",
+  "uncommitted_changes": false
  },
  "software": {
   "python": "3.13.2",
@@ -46,7 +46,7 @@
   {
    "script": "02a_socio_acs2023",
    "status": "ran",
-   "seconds": 17.0
+   "seconds": 19.0
   },
   {
    "script": "02a_socio_urban_areas",
@@ -61,12 +61,12 @@
   {
    "script": "01_build_plants",
    "status": "ran",
-   "seconds": 64.0
+   "seconds": 69.0
   },
   {
    "script": "01b_plant_generation",
    "status": "ran",
-   "seconds": 13.0
+   "seconds": 14.0
   },
   {
    "script": "02b_grid_dc_process_eia860m_lbnl",
@@ -81,7 +81,7 @@
   {
    "script": "03_component1_distance",
    "status": "ran",
-   "seconds": 52.0
+   "seconds": 57.0
   },
   {
    "script": "03g_centroid_plants",
@@ -96,32 +96,32 @@
   {
    "script": "03d_same_year_footprints",
    "status": "ran",
-   "seconds": 104.0
+   "seconds": 113.0
   },
   {
    "script": "03e_generation_weighted",
    "status": "ran",
-   "seconds": 4.0
+   "seconds": 6.0
   },
   {
    "script": "03f_change_intervals",
    "status": "ran",
-   "seconds": 7.0
+   "seconds": 8.0
   },
   {
    "script": "03h_urbanized_area_split",
    "status": "ran",
-   "seconds": 80.0
+   "seconds": 88.0
   },
   {
    "script": "04_queue_vs_fleet",
    "status": "ran",
-   "seconds": 17.0
+   "seconds": 18.0
   },
   {
    "script": "04b_queue_decomposition",
    "status": "ran",
-   "seconds": 14.0
+   "seconds": 15.0
   },
   {
    "script": "13_extensions",
@@ -131,47 +131,47 @@
   {
    "script": "03b_survivorship",
    "status": "ran",
-   "seconds": 3.0
+   "seconds": 4.0
   },
   {
    "script": "06_validation",
    "status": "ran",
-   "seconds": 82.0
+   "seconds": 88.0
   },
   {
    "script": "16_further_checks",
    "status": "ran",
-   "seconds": 178.0
+   "seconds": 187.0
   },
   {
    "script": "05a_demand_by_county",
    "status": "ran",
-   "seconds": 23.0
+   "seconds": 24.0
   },
   {
    "script": "05b_demand_weighted_metrics",
    "status": "ran",
-   "seconds": 14.0
+   "seconds": 15.0
   },
   {
    "script": "05e_supply_demand_distance",
    "status": "ran",
-   "seconds": 265.0
+   "seconds": 375.0
   },
   {
    "script": "05i_haul_checks",
    "status": "ran",
-   "seconds": 799.0
+   "seconds": 896.0
   },
   {
    "script": "07_figures",
    "status": "ran",
-   "seconds": 23.0
+   "seconds": 22.0
   },
   {
    "script": "14_supplement_figures",
    "status": "ran",
-   "seconds": 49.0
+   "seconds": 47.0
   },
   {
    "script": "05d_figures_demand",
@@ -181,7 +181,7 @@
   {
    "script": "14b_figure_check",
    "status": "ran",
-   "seconds": 0.0
+   "seconds": 1.0
   }
  ],
  "result_tables_not_written_by_this_run": [
