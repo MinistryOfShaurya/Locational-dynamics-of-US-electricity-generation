@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-County population 1950-2020 on 2020 county FIPS, with land area and density
+County population 1950-2020 assigned to 2020 county FIPS, with land area and density. Boundaries are not converted:
+a county created later has no population for the years before it.
 Also builds the FIPS crosswalk used by the other 02a scripts.
 Sources: NBER cencounts (1950-1990), Census intercensal files, CenPop 2010 and 2020, TIGER 2020
 """
 import csv
 import datetime as dt
+import hashlib
 import io
 import os
 import zipfile
@@ -23,10 +25,31 @@ OUT = ROOT / "data_processed"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"}
 
 
+# SHA-256 of three Census files as used for the paper. cc-est2020int-alldata.csv is over 100 MB, is not stored in the
+# repository and is downloaded on the first run.
+# The Census Bureau can replace a file at the same address: a file that differs is used, with a warning.
+KNOWN_SHA256 = {"cc-est2020int-alldata.csv": "5e08b698433316c2643c3986a8046e5dffbbcc99c06b6e14d54c55f1600dc900",
+                "co-est00int-tot.csv": "273e56203b61c2ccfb05a54c9b2b025b0521e3764b175469ca22bcad4b6ae8f6",
+                "tl_2020_us_county.zip": "a490d33145b8cd308b0b53113d4bb31575b84a2b4cf6ec28fa5855be37559d8d"}
+
+
+def check_known(dest):
+    want = KNOWN_SHA256.get(dest.name)
+    if want is None:
+        return
+    h = hashlib.sha256()
+    with open(dest, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    if h.hexdigest() != want:
+        print(f"WARNING: {dest.name} differs from the file used for the paper (SHA-256 {h.hexdigest()[:12]}..., expected {want[:12]}...)")
+
+
 def dl(url, dest):
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size > 0:
+        check_known(dest)
         return dest
     with requests.get(url, headers=UA, stream=True, timeout=600) as r:
         r.raise_for_status()
@@ -35,6 +58,7 @@ def dl(url, dest):
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
         tmp.rename(dest)
+    check_known(dest)
     log = RAW / "download_log.csv"
     new = not log.exists()
     with open(log, "a", newline="") as f:

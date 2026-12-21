@@ -7,6 +7,7 @@ Output: data_processed/tract_acs2023.csv, county_acs2023.csv
 """
 import csv
 import datetime as dt
+import hashlib
 import io
 import zipfile
 from pathlib import Path
@@ -25,12 +26,28 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Fi
 SF = "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF"
 GZ = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer"
 TABLES = ["b01003", "b19013", "b17001", "b03002", "b15003", "b25077"]
+# SHA-256 of the table that is over 100 MB, is not stored in the repository and is downloaded on the first run, as used
+# for the paper. The Census Bureau can replace a file at the same address: a file that differs is used, with a warning.
+KNOWN_SHA256 = {"acsdt5y2023-b17001.dat": "578e998daf0823a16e923e937cdff470392fcdd5fc1b0f963487ba5672c1c0b7"}
+
+
+def check_known(dest):
+    want = KNOWN_SHA256.get(dest.name)
+    if want is None:
+        return
+    h = hashlib.sha256()
+    with open(dest, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    if h.hexdigest() != want:
+        print(f"WARNING: {dest.name} differs from the file used for the paper (SHA-256 {h.hexdigest()[:12]}..., expected {want[:12]}...)")
 
 
 def dl(url, dest):
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size > 0:
+        check_known(dest)
         return dest
     with requests.get(url, headers=UA, stream=True, timeout=600) as r:
         r.raise_for_status()
@@ -39,6 +56,7 @@ def dl(url, dest):
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
         tmp.rename(dest)
+    check_known(dest)
     log = RAW / "download_log.csv"
     new = not log.exists()
     with open(log, "a", newline="") as f:

@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Raw inputs are stored byte for byte, so their SHA-256 sums in results/run_inputs.csv match a fresh clone
+data_raw/** -text

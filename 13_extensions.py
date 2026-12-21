@@ -2,7 +2,8 @@
 Capacity against population
 
 (1) Plants minus residents (called relative_shift in the files): change in capacity-weighted distance to the nearest
-    2020 urban area minus the same for residents (after Sakai et al. 2015)
+    2020 urban area minus the same for residents (after Sakai et al. 2015), with the share of capacity and of residents
+    (at county population centres) inside a 2020 urban area
 (2) Plants vs people: Shapley split of the change in population within 50 km of the average MW, 1970-2020
 (3) Distance to the US population barycentre of each year
 """
@@ -31,7 +32,8 @@ for y in YEARS:
     st = operating(G, y); P = cp[f'pop{py(y)}'].fillna(0)
     for grp, fl in [('all', FUELS), ('all_ex_hydro', [f for f in FUELS if f != 'hydro'])]:
         s = st[st.fuel.isin(fl)]
-        R.append(dict(year=y, group=grp, cap_d_ua=np.average(s.d_ua_km, weights=s.cap_mw), pop_d_ua=np.average(cp.d_ua, weights=P)))
+        R.append(dict(year=y, group=grp, cap_d_ua=np.average(s.d_ua_km, weights=s.cap_mw), pop_d_ua=np.average(cp.d_ua, weights=P),
+                       cap_share_inside=np.average(s.d_ua_km <= 0, weights=s.cap_mw), pop_share_inside=np.average(cp.d_ua <= 0, weights=P)))
 R = pd.DataFrame(R)
 for grp in R.group.unique():
     m = R.group == grp; b = R[m & (R.year == 1970)].iloc[0]

@@ -40,7 +40,9 @@ def at_year(g, year):
     """Fuel class and nameplate of each unit as listed in the EIA file nearest to `year` (a tie goes to the earlier
     file); before 1990 the first listing is used."""
     f = os.path.join(PROC, 'unit_panel.parquet')
-    if 'unit_id' not in g.columns or not os.path.exists(f): return g
+    if 'unit_id' not in g.columns: return g
+    if not os.path.exists(f):
+        raise FileNotFoundError(f'{f} is missing: run 01_build_plants.py first (it writes the fuel class and nameplate of each unit by file year)')
     if 'p' not in _PANEL: _PANEL['p'] = pd.read_parquet(f, columns=['unit_id', 'obs_year', 'fuel', 'cap_mw'])
     if year not in _PANEL:
         p = _PANEL['p']
@@ -49,6 +51,12 @@ def at_year(g, year):
     v = _PANEL[year]; g = g.copy()
     g['fuel'] = g.unit_id.map(v.fuel).fillna(g.fuel); g['cap_mw'] = g.unit_id.map(v.cap_mw).fillna(g.cap_mw)
     return g
+
+def queue_class(types, tmap):
+    """Resource class of each queue request from its listed type; a hybrid type not in `tmap` takes the class of its
+    first resource (Solar+Wind+Battery as solar), and anything else is 'other'."""
+    t = pd.Series(types).astype(str)
+    return t.map(tmap).fillna(t.str.split('+').str[0].str.strip().map(tmap)).fillna('other')
 
 def operating(g, year, as_listed=True):
     """Units operating at end of `year`, with the fuel class and nameplate listed nearest to that year

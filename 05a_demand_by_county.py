@@ -3,8 +3,9 @@ County electricity demand by customer class, 1960-2024
 
 State sales (EIA SEDS) are shared among counties by population (residential, commercial, transportation) and by
 manufacturing + mining jobs (industrial, County Business Patterns).
-Checks: zone loads 2019-2023 and zone trends, with each PJM zone left out in turn (zone data from Feng and You, Data-Center-Equality v1.0.0), and state
-surplus against SEDS net interstate flows.
+Checks: zone loads 2019-2023; the change in zone loads (CAISO 2000-2023, PJM 2019-2023, with each PJM zone left out in
+turn), with the PJM workbook's own growth rates against its totals (zone data from Feng and You, Data-Center-Equality
+v1.0.0); and state surplus against SEDS net interstate flows.
 """
 import os, sys, zipfile
 import numpy as np, pandas as pd
@@ -53,7 +54,9 @@ for y, (f, col, codes) in FILES.items():
         d.loc[(d.emp == 0) & fl.isin(list(MID)), 'emp'] = fl.map(MID)
     d = d[d.fipscty != '999']
     jobs[y] = d.groupby(d.fipstate + d.fipscty).emp.sum()
-J = pd.DataFrame(jobs).fillna(0).reindex(cp.fips).fillna(0)
+# older files use county codes since replaced (Dade County FL, 12025, is 12086 from 1997): map them to the 2020 codes
+LEG = pd.read_csv(os.path.join(PROC, 'county_fips_legacy_direct_map.csv'), dtype=str).set_index('legacy_fips').fips
+J = pd.DataFrame(jobs).fillna(0); J = J.groupby(J.index.map(lambda f: LEG.get(f, f))).sum().reindex(cp.fips).fillna(0)
 ys = sorted(FILES)
 JOBS = pd.DataFrame(np.column_stack([[np.interp(min(max(y, ys[0]), ys[-1]), ys, J.loc[f, ys].values) for f in J.index] for y in years]),
                     index=J.index, columns=years)
@@ -106,7 +109,9 @@ print(R.round(3).to_string(index=False), '\n')
 
 # ---- check 2: zone trends ----
 rows, detail = [], []
-for iso, y0 in [('CAISO', 2000), ('PJM', 2015)]:
+# PJM from 2019: in the PJM workbook the zone totals step up between 2018 and 2019 while the workbook's own growth rates for 2019
+# do not (they agree with the levels in every other year), so the change test starts after that break
+for iso, y0 in [('CAISO', 2000), ('PJM', 2019)]:
     v = Z[(Z.iso == iso) & Z.year.between(y0, 2023)].merge(E, on=['iso', 'sheet', 'year'], suffixes=('_rep', '_est'))
     f0, f1 = v[v.year == y0].set_index('sheet'), v[v.year == 2023].set_index('sheet')
     for cls, rep, est in [('total', 'total_rep', 'total_jobs'), ('residential', 'res_rep', 'res_est'), ('commercial', 'com_rep', 'com_est'),
@@ -127,6 +132,18 @@ loo = {zz: np.corrcoef(z[z.zone != zz].reported_change_pct, z[z.zone != zz].esti
 lo = min(loo, key=loo.get)
 pd.DataFrame([dict(zones=len(z), r_all=r_all, r_lowest_leaving_one_out=loo[lo], zone_left_out=lo, r_without_DOM=loo.get('DOM', np.nan))]).to_csv(
     os.path.join(OUT, 'validation_demand_zone_trends_loo.csv'), index=False)
+# the workbook's own growth rates against the growth implied by its totals, for the zones of the change test:
+# the two agree in every year from 2016 to 2023 except 2019, which is why the PJM change test starts in 2019
+gf = []
+x = pd.ExcelFile(os.path.join(ZL, 'PJM', '02_load_by_zone_and_class.xlsx'))
+for sh in sorted(set(z.zone)):
+    t = x.parse(sh)[['Year', 'Total (GWh)', 'Total YoY%']].dropna(subset=['Year']).set_index('Year').loc[2015:2023]
+    gf.append(pd.DataFrame({'zone': sh, 'year': t.index, 'implied_pct': 100 * t['Total (GWh)'].pct_change().values,
+                            'listed_pct': 100 * t['Total YoY%'].values}).dropna())
+gf = pd.concat(gf); gf['difference_pct'] = gf.implied_pct - gf.listed_pct
+gf.to_csv(os.path.join(OUT, 'validation_pjm_growth_field.csv'), index=False)
+print(gf.groupby('year')[['implied_pct', 'listed_pct', 'difference_pct']].median().round(2).to_string(),
+      '\nlargest difference outside 2019:', gf[gf.year != 2019].difference_pct.abs().max(), '\n')
 
 # ---- check 3: rebuilt fleet vs SEDS net interstate flows ----
 b = pd.read_csv(os.path.join(SEDS, 'use_all_btu.csv'))

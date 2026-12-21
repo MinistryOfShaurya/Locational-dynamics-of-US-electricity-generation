@@ -1,7 +1,8 @@
 """
 Least distance from where electricity is generated to where it is used (MWh-km per MWh)
 
-Exact optimal transport between plant output and county demand (05a). A lower bound on the haul, not actual flows.
+Exact optimal transport between plant output and county demand (05a): the least possible straight-line haul for the estimated
+output and demand, matched on annual energy. It is not a bound on actual flows, which follow the network and the hour.
 Solved inside each interconnection with supply scaled to demand. Plants without a NERC region, and counties, take
 the majority of their five nearest plants. Checks: one national market, NERC regions, balancing authorities.
 Supply: estimated output (03e), nameplate, and published output for 2005-2025. The 2025 fleet is set against 2024 demand.

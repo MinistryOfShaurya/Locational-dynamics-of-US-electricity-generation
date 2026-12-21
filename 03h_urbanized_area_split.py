@@ -18,7 +18,10 @@ def old_ua(zname, shp):
         u = gpd.read_file(os.path.join(td, shp))
     return u.set_crs(4269, allow_override=True)
 def clean(u):
-    u = u.to_crs(5070); u = u[~u.geometry.is_empty & u.geometry.notna()].copy(); u['geometry'] = u.geometry.buffer(0)
+    u = u[~u.geometry.is_empty & u.geometry.notna()].copy()
+    rp = u.to_crs(4326).geometry.representative_point()
+    u = u[(rp.y > 24) & (rp.y < 50) & (rp.x > -130)]                     # contiguous states: no Alaska, Hawaii or Puerto Rico
+    u = u.to_crs(5070); u['geometry'] = u.geometry.buffer(0)
     return u.reset_index(drop=True)
 ua90 = clean(old_ua('ua99_d90_shp.zip', 'ua99_d90.shp'))
 ua00 = old_ua('ua99_d00_shp.zip', 'ua99_d00.shp'); ua00 = clean(ua00[ua00.LSAD.astype(str) == '75'])
@@ -59,6 +62,15 @@ out = pd.DataFrame(rows)
 for y, n, no, nn, ao, an in rows_n:
     out[f'n_areas_{y}'] = n; out[f'n_existing_{y}'] = no; out[f'n_new_{y}'] = nn; out[f'area_existing_{y}_thousand_km2'] = ao; out[f'area_new_{y}_thousand_km2'] = an
 out['n_areas_1990'] = len(ua90); out['area_1990_thousand_km2'] = ua90.geometry.area.sum() / 1e9
+# ranges for the fixed 1990 fleet: plants resampled with replacement (2,000 draws), as in 03f
+st = operating(G, 1990); pid = np.sort(st.plant_id.unique()); ix = pd.Series(np.arange(len(pid)), index=pid)[st.plant_id].values
+rng = np.random.default_rng(2025); Cb = np.stack([np.bincount(rng.integers(0, len(pid), len(pid)), minlength=len(pid)) for _ in range(2000)]).astype(float)
+W = np.bincount(ix, weights=st.cap_mw.values, minlength=len(pid))
+mb = {c: (Cb @ np.bincount(ix, weights=(st.cap_mw * st[c]).values, minlength=len(pid))) / (Cb @ W) for c in ['d_1990_all', 'd_2010_existing', 'd_2010_all']}
+for lab, v in [('change_1990_2010', mb['d_2010_all'] - mb['d_1990_all']), ('growth_of_existing_areas', mb['d_2010_existing'] - mb['d_1990_all']),
+               ('newly_designated_areas', mb['d_2010_all'] - mb['d_2010_existing'])]:
+    out.loc[(out.fleet_year == 1990) & (out.group == 'all'), lab + '_lo'] = np.percentile(v, 2.5)
+    out.loc[(out.fleet_year == 1990) & (out.group == 'all'), lab + '_hi'] = np.percentile(v, 97.5)
 out.to_csv(os.path.join(OUT, 'c1_urbanized_area_split.csv'), index=False)
 print(out[['fleet_year', 'group', 'd_1990_areas', 'd_2010_existing', 'd_2010_all', 'growth_of_existing_areas', 'newly_designated_areas', 'share_newly_designated_pct',
            'existing_1990_2000', 'new_1990_2000', 'existing_2000_2010', 'new_2000_2010']].round(2).to_string(index=False))

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Full reproduction, in order:   bash run_all.sh   (30 to 70 minutes on a laptop)
+# Full reproduction, in order:   bash run_all.sh   (about 30 minutes on a laptop, up to an hour on a slower machine)
 # Needs in data_raw/: the HISDAC-US rasters (03d) and EIA Monthly Energy Review Table 7.2a (03e); see the README.
 # The 02a scripts download their files if missing.
 # Stops at the first script that fails and records the run in results/run_manifest.json.
@@ -74,6 +74,7 @@ run 13_extensions
 step "Pipeline 5: checks"
 run 03b_survivorship
 run 06_validation
+run 06c_location_checks       # plant coordinates against the wind, solar and OpenStreetMap records
 if [ "$SKIP_03D" = 1 ]; then skip 16_further_checks "P5_SKIP_03D=1"; else run 16_further_checks; fi          # part 2 reads the 03d distances
 
 step "Pipeline 6: electricity demand and the distance from plant to demand"

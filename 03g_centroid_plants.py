@@ -2,7 +2,7 @@
 Plants placed at a county centroid (no coordinates in any file) and what they do to the resident's distance
 
 Residents sit at the same point, at zero distance from such a plant. The distance to the nearest plant of 50 MW or
-more is given with these plants (lower bound) and without them (upper bound), and from tract centroids for 2020
+more is given with these plants and without them (an upper bound), and from tract centroids for 2020
 and 2025.
 """
 import os, sys

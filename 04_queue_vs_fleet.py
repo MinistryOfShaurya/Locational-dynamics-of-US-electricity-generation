@@ -45,7 +45,7 @@ q['fips'] = pd.to_numeric(q.fips_code, errors='coerce').dropna().astype(int).ast
 q['mw'] = q[['mw_1', 'mw_2', 'mw_3']].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
 tmap = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'offshore wind', 'Battery': 'storage', 'Solar+Battery': 'solar+storage',
         'Gas': 'gas', 'Gas+Oil': 'gas', 'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro', 'Wind+Battery': 'wind', 'Other Storage': 'storage'}
-q['qfuel'] = q.type_clean.map(tmap).fillna('other')
+q['qfuel'] = queue_class(q.type_clean, tmap)
 q = q.merge(cF, on='fips', how='inner')
 # fleet measured the same way (plant -> its county centroid)
 gpts = gpd.GeoDataFrame(plants, geometry=gpd.points_from_xy(plants.lon, plants.lat), crs=4326)

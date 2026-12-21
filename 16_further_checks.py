@@ -107,7 +107,7 @@ if run(3):
     q['mw'] = q[['mw_1', 'mw_2', 'mw_3']].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
     tmap = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'offshore wind', 'Battery': 'storage', 'Solar+Battery': 'solar+storage',
             'Gas': 'gas', 'Gas+Oil': 'gas', 'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro', 'Wind+Battery': 'wind', 'Other Storage': 'storage'}
-    q['qfuel'] = q.type_clean.map(tmap).fillna('other'); q = q.merge(cen[['fips', 'd_ua']], on='fips', how='inner')
+    q['qfuel'] = queue_class(q.type_clean, tmap); q = q.merge(cen[['fips', 'd_ua']], on='fips', how='inner')
     BANDS = [('inside an urban area', -1, 0), ('up to 25 km', 0, 25), ('25 to 50 km', 25, 50), ('more than 50 km', 50, 1e9), ('all', -1, 1e9)]
     rows = []
     for lab, y0, y1 in [('2000-2019', 2000, 2019), ('2000-2009', 2000, 2009), ('2010-2019', 2010, 2019)]:
@@ -413,18 +413,26 @@ if run(13):
 
 
 # ---- 14. capacity whose imputed retirement year could move if the files not read were added ----
-# a unit missing from a later file is taken to retire the year after it was last listed; reading the files between two
-# files read could only move that year for units last listed in the file before a benchmark year that falls in the gap
+# a unit missing from a later file is taken to retire the year after it was last listed. Utility units (Form EIA-860A) are
+# read to 1997 and non-utility units (Form EIA-860B) in 1998, and both from the 2001 file on: a unit last listed in year L
+# of its own series could have retired in any year up to the next file of that series, so its status is uncertain in the
+# benchmark years from L + 1 to one year before that file
 if run(14):
     gall = pd.read_parquet(os.path.join(PROC, 'generators.parquet')); gall = gall[gall.cap_mw.gt(0)]
-    READ = sorted(set(gall.last_obs.dropna().astype(int)) | set(gall.first_obs.dropna().astype(int)))
+    ser = np.where(gall.last_obs >= 2001, 'combined (EIA-860 from 2001)', np.where(gall.source.str.startswith('EIA-860A'), 'utility (EIA-860A)',
+                   np.where(gall.source.str.startswith('EIA-860B'), 'non-utility (EIA-860B)', 'combined (EIA-860 from 2001)')))
+    gall = gall.assign(series=ser)
+    later = sorted(y for y in set(gall.last_obs.dropna().astype(int)) | set(gall.first_obs.dropna().astype(int)) if y >= 2001)
+    READ = {k: sorted(set(gall[gall.series == k].last_obs.dropna().astype(int)) | set(later)) for k in gall.series.unique()}
+    imp = gall[gall.retire_year_imputed & gall.last_obs.notna()].copy(); imp['L'] = imp.last_obs.astype(int)
+    imp['next_file'] = [next((f for f in READ[k] if f > L), np.nan) for k, L in zip(imp.series, imp.L)]
     rows = []
-    for y in YEARS + [2005, 2015]:
-        prev = [f for f in READ if f < y]; nxt = [f for f in READ if f >= y]
-        if not prev or not nxt: continue
-        u = gall[gall.retire_year_imputed & (gall.last_obs == prev[-1])] if nxt[0] != y else gall.iloc[:0]
-        rows.append(dict(year=y, last_file_before=prev[-1], next_file=nxt[0], gw_imputed_in_gap=u.cap_mw.sum() / 1e3,
-                         share_of_operating_capacity_pct=100 * u.cap_mw.sum() / operating(gall, y).cap_mw.sum()))
+    for y in [y for y in YEARS + [2005, 2015] if y > min(min(v) for v in READ.values())]:
+        u = imp[(imp.L + 1 <= y) & (imp.next_file > y)]
+        r = dict(year=y, gw_imputed_in_gap=u.cap_mw.sum() / 1e3, share_of_operating_capacity_pct=100 * u.cap_mw.sum() / operating(gall, y).cap_mw.sum(),
+                 last_files_listed=', '.join(f'{L} ({k})' for (k, L) in sorted(set(zip(u.series, u.L)), key=lambda t: t[1])) or '-')
+        for k in sorted(gall.series.unique()): r['gw_' + k.split(' ')[0].replace('-', '_')] = u[u.series == k].cap_mw.sum() / 1e3
+        rows.append(r)
     T14 = pd.DataFrame(rows).sort_values('year'); T14.to_csv(os.path.join(OUT, 'c1_imputed_retirement_gaps.csv'), index=False); print(T14.round(2).to_string())
 
 
@@ -477,7 +485,7 @@ if run(16):
     QC = QC[QC.cmw > 0]; QC['hybrid'] = QC.type_clean.astype(str).str.contains(r'\+')
     TM = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'wind', 'Battery': 'storage', 'Solar+Battery': 'solar', 'Gas': 'gas', 'Gas+Oil': 'gas',
           'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro', 'Wind+Battery': 'wind', 'Other Storage': 'storage'}
-    q['res'] = q.type_clean.map(TM).fillna('other')
+    q['res'] = queue_class(q.type_clean, TM)
     f25 = operating(G, 2025); pts = gpd.GeoDataFrame(f25[['unit_id', 'cap_mw', 'fuel']], geometry=gpd.points_from_xy(f25.lon, f25.lat), crs=4326)
     fj = gpd.sjoin(pts, cnt[['fips', 'geometry']], how='left', predicate='within').drop_duplicates('unit_id').merge(c[['fips', 'd_ua_c']], on='fips')
     fj['res'] = fj.fuel.replace({'gas_peaker': 'gas', 'oil': 'other'})

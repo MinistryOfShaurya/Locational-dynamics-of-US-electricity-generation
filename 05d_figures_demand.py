@@ -58,22 +58,26 @@ save(fig, 'fig27_distance_to_demand')
 
 # ============ S21: change in PJM zone loads, reported vs estimated ============
 T = R('validation_demand_zone_trends_detail.csv'); T = T[T.iso == 'PJM']
-s = R('validation_demand_zone_trends.csv'); s = s[(s.iso == 'PJM') & (s.cls == 'total')].iloc[0]
+s = R('validation_demand_zone_trends.csv'); s = s[(s.iso == 'PJM') & (s.cls == 'total')].iloc[0]; YRS = s.years.replace('-', '–')
 fig, ax = plt.subplots(figsize=(W1 * 1.3, 3.9))
 ax.scatter(T.reported_change_pct, T.estimated_change_pct, s=22, color=ACCENT, alpha=0.85, linewidths=0.4, edgecolors='white')
-LABEL = ['DOM', 'EKPC PJM', 'COMED', 'AEP', 'DAY', 'AECO', 'PEPCO']
+# label the zone that grew most and the two at each end of the reported change, offset away from their neighbours
+lab = T.set_index('zone').reported_change_pct.sort_values(); LABEL = list(dict.fromkeys(list(lab.index[:2]) + list(lab.index[-2:])))
 for _, r in T[T.zone.isin(LABEL)].iterrows():
-    ax.annotate(r.zone.replace(' PJM', ''), (r.reported_change_pct, r.estimated_change_pct), xytext=(3, 2), textcoords='offset points', fontsize=7, color='#444')
-lim = (-15, 32); ax.plot(lim, lim, color=GREY, lw=0.8, ls='--'); ax.set_xlim(lim); ax.set_ylim(lim)
-ax.set_xlabel('Reported change in zone load, 2015–2023 (%)'); ax.set_ylabel('Estimated change in zone demand, 2015–2023 (%)')
+    right = r.reported_change_pct < lab.median()
+    ax.annotate(r.zone.replace(' PJM', ''), (r.reported_change_pct, r.estimated_change_pct), xytext=(5 if right else -5, 3), textcoords='offset points',
+                fontsize=7, color='#444', ha='left' if right else 'right')
+v = np.r_[T.reported_change_pct, T.estimated_change_pct]; lim = (np.floor(v.min() / 5) * 5 - 2, np.ceil(v.max() / 5) * 5 + 2)
+ax.plot(lim, lim, color=GREY, lw=0.8, ls='--'); ax.set_xlim(lim); ax.set_ylim(lim)
+ax.set_xlabel(f'Reported change in zone load, {YRS} (%)'); ax.set_ylabel(f'Estimated change in zone demand, {YRS} (%)')
 ax.text(0.97, 0.04, f'{int(s.zones)} zones\nr = {s.change_corr:.2f}, rank r = {s.change_rank_corr:.2f}', transform=ax.transAxes, ha='right', va='bottom', fontsize=7.5)
-ax.set_title('Change in PJM zone loads, 2015–2023', loc='left')
 save(fig, 'S21_zone_trends_pjm', SUPP)
+below = int((T.estimated_change_pct < T.reported_change_pct).sum()); top = T.loc[T.reported_change_pct.idxmax()]
 cap_file = os.path.join(SUPP, 'captions.json')
 caps = json.load(open(cap_file)) if os.path.exists(cap_file) else []
 caps = [c for c in caps if c['file'] != 'S21_zone_trends_pjm.png'] + [{'file': 'S21_zone_trends_pjm.png', 'cap':
-        'Reported (Feng and You, MIT) against estimated change in annual load for the PJM transmission zones, 2015–2023; dashed line 1:1. '
-        'The estimated changes correlate closely with the reported ones, with Dominion (DOM) growing fastest in both, but lie below '
-        'the reported change in all 19 zones because state sales are shared by population and employment.'}]
+        f'Reported (Feng and You, MIT) against estimated change in annual load for the PJM transmission zones, {YRS}; dashed line 1:1. '
+        f'{top.zone.replace(" PJM", "")} had the largest reported change ({top.reported_change_pct:+.1f}%; estimated {top.estimated_change_pct:+.1f}%). '
+        f'The estimate lies below the reported change in {below} of {int(s.zones)} zones.'}]
 json.dump(caps, open(cap_file, 'w'), indent=1)
 print('written: fig27_distance_to_demand, supp/S21_zone_trends_pjm')

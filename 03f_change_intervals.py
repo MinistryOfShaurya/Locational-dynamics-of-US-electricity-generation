@@ -26,9 +26,12 @@ C = np.stack([np.bincount(rng.integers(0, n, n), minlength=n) for _ in range(B)]
 
 def popy(y): return min(max(1950, (y // 10) * 10), 2020)
 def builty(y): return min((y // 10) * 10 if y < 2015 else 2015, 2015)
+def censy(y): return min(max((y // 10) * 10, 1990), 2010)
 METRICS = {'distance to 2020 urban areas, km': lambda y: 'd_ua_km', 'distance to same-year built-up urban land, km': lambda y: f'd_built_{builty(y)}',
+           'distance to the Census urbanized areas of the same census, km': lambda y: f'd_census_{censy(y)}',
            'share of US population within 50 km, %': lambda y: f'pop50_{popy(y)}'}
-if not HAVE_FP: METRICS.pop('distance to same-year built-up urban land, km')
+CENSUS_ONLY = 'distance to the Census urbanized areas of the same census, km'   # 1990 to 2010 only: the 2020 areas follow new criteria
+if not HAVE_FP: METRICS.pop('distance to same-year built-up urban land, km'); METRICS.pop(CENSUS_ONLY)
 GROUPS = {'all': FUELS, 'all_ex_hydro': [f for f in FUELS if f != 'hydro'], 'fossil': ['coal', 'gas', 'gas_peaker', 'oil']}
 WEIGHTS = {'capacity': 'cap_mw', 'output (state-fuel-year capacity factor)': 'gen_state'}
 
@@ -65,6 +68,7 @@ for y0, y1 in [(1950, 2025), (1970, 2025), (1970, 1990), (1990, 2010), (2010, 20
     for wname, wcol in WEIGHTS.items():
         for grp, fl in GROUPS.items():
             for mname, col in METRICS.items():
+                if mname == CENSUS_ONLY and not (1990 <= y0 and y1 <= 2010): continue
                 k = 100.0 if '%' in mname else 1.0
                 e0, b0 = draws(a[a.fuel.isin(fl)], wcol, col(y0)); e1, b1 = draws(b[b.fuel.isin(fl)], wcol, col(y1))
                 lo, hi = ci((b1 - b0) * k); l0, h0 = ci(b0 * k); l1, h1 = ci(b1 * k)

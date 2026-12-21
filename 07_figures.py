@@ -134,13 +134,13 @@ line50(ax, _gw.year, _gw.d_ua, CONTRAST, 'All, weighted by electricity produced'
 _md = st[st.fuel == 'all']; ax.plot(_md.year, _md.d_ua_median, color=INK, ls='--', lw=1.0, marker='s', ms=2.6, mfc='white', label='All capacity, median')          # half of capacity lies nearer than this
 _ci = pd.read_csv(os.path.join(OUT, 'c1_change_intervals.csv')); _ci = _ci[(_ci.y0 == 1970) & (_ci.y1 == 2025) & (_ci.weight == 'capacity') & _ci.metric.str.startswith('distance to 2020')].set_index('group')
 _note = 'Change 1970–2025 with 95% interval (plants resampled): ' + '; '.join(f'{lab} +{_ci.change[k]:.1f} km ({_ci.change_lo[k]:.1f} to {_ci.change_hi[k]:.1f})' for k, lab in [('all', 'all capacity'), ('all_ex_hydro', 'excluding hydro')]) + '.'
-ax.set_ylabel('Capacity-weighted mean distance to\nthe nearest 2020 urban area (km)'); ax.set_ylim(0, None); ax.legend(loc='upper left', fontsize=6.5)
+ax.set_ylabel('Distance to the nearest\n2020 urban area (km)'); ax.set_ylim(0, None); ax.legend(loc='upper left', fontsize=6.5)
 ax.set_title('a  Whole fleet', loc='left')
 ax = axes[1]
 for fu in ['coal', 'gas', 'gas_peaker', 'oil', 'nuclear', 'hydro', 'wind', 'solar', 'storage']:
     s = st[(st.fuel == fu) & (st.gw > 1)]
     line50(ax, s.year, s.d_ua, FUEL_COLOR[fu], FUEL_LABEL[fu], ms=2.5, lw=1.3, marker=FUEL_MARKER.get(fu, 'o'))
-ax.set_ylim(0, None); ax.set_title('b  By fuel (fleets >1 GW)', loc='left'); ax.legend(fontsize=6.5, ncol=1, loc='upper left', bbox_to_anchor=(1.0, 1.0))
+ax.set_ylim(0, None); ax.set_ylabel('Capacity-weighted mean distance (km)'); ax.set_title('b  By fuel (fleets >1 GW)', loc='left'); ax.legend(fontsize=6.5, ncol=1, loc='upper left', bbox_to_anchor=(1.0, 1.0))
 fig.text(0.01, -0.06, _note + '\nDistance is 0 for plants inside an urban area. Fixed 2020 urban-area geography. Hollow markers: 1950, when the reconstructed fleet is least complete.', fontsize=6.5)
 fig.tight_layout(); save(fig, 'fig02_distance_to_urban_by_fuel')
 
@@ -205,7 +205,7 @@ RA = pd.read_csv(os.path.join(OUT, 'c1_queue_vs_recent_additions.csv')).set_inde
 ax.bar(x[-1] + 2 * w, RA.d_ua_county_centre['queue, operational'], w, color=TEAL, label='Requests that reached operation')
 ax.bar(x[-1] + 3 * w, RA.d_ua_county_centre['opened 2011-2025'], w, color=OCHRE, label='Units that opened in 2011–2025')
 for i, f in enumerate(fuels):
-    if f != 'all': ax.text(i, ac.km_queue[f] + 1, (f'{100 * ac.share_queue[f]:.0f}%' if ac.share_queue[f] >= 0.005 else '<1%'), ha='center', fontsize=6, va='bottom')
+    if f != 'all': ax.text(i, max(ac.km_fleet[f], ac.km_queue[f], wd.km_queue[f]) + 1.5, (f'{100 * ac.share_queue[f]:.0f}%' if ac.share_queue[f] >= 0.005 else '<1%'), ha='center', fontsize=6, va='bottom')
 ax.set_xticks(list(x[:-1]) + [x[-1] + w]); ax.set_xticklabels([f.capitalize() for f in fuels]); ax.set_ylabel('Capacity-weighted distance from the county\ncentre to the nearest urban area (km)')
 ax.legend(fontsize=7, loc='upper left'); ax.grid(axis='x', visible=False); ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
 fig.tight_layout(); save(fig, 'fig06_queue_vs_fleet')
@@ -214,7 +214,7 @@ fig.tight_layout(); save(fig, 'fig06_queue_vs_fleet')
 qg = gpd.read_file(os.path.join(PROC, 'lbnl_queue_county.gpkg'))
 qg = qg[qg.q_status == 'active']
 qg['mw'] = qg[['mw_1', 'mw_2', 'mw_3']].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
-qg['grp'] = qg.type_clean.map({'Solar': 'solar', 'Solar+Battery': 'solar', 'Wind': 'wind', 'Offshore Wind': 'wind', 'Wind+Battery': 'wind', 'Battery': 'storage', 'Other Storage': 'storage', 'Gas': 'gas', 'Gas+Oil': 'gas'}).fillna('other')
+qg['grp'] = queue_class(qg.type_clean, {'Solar': 'solar', 'Solar+Battery': 'solar', 'Wind': 'wind', 'Offshore Wind': 'wind', 'Wind+Battery': 'wind', 'Battery': 'storage', 'Other Storage': 'storage', 'Gas': 'gas', 'Gas+Oil': 'gas'})
 a = qg.groupby(['fips_code', 'grp']).agg(mw=('mw', 'sum'), x=('geometry', lambda s: s.iloc[0].x), y=('geometry', lambda s: s.iloc[0].y)).reset_index()
 fig, axes = plt.subplots(2, 2, figsize=(W2, 5.0)); axes = axes.ravel()
 for ax, gr in zip(axes, ['solar', 'wind', 'storage', 'gas']):
@@ -319,7 +319,7 @@ SR = SR0[SR0.weight.str.startswith('generation (state')]; SRr = SR0[SR0.weight.s
 WL = [('capacity', INK, '-', 'o', 'Weighted by capacity'), ('generation (state-fuel-year capacity factor)', CONTRAST, '-', 'o', 'Weighted by electricity produced, estimated'),
       ('generation (EIA-923 plant output)', OCHRE, '--', 's', 'Weighted by electricity produced, plant reports')]
 fig, axes = plt.subplots(1, 3, figsize=(W2, 3.1))
-for ax, D_, col, t, yl in [(axes[0], GS, 'd_ua', "a  Distance to today's urban areas", 'Mean distance to urban areas (km)'), (axes[1], SD, 'mean_km', 'b  Least distance from plant to demand', 'Least distance from output to demand (km)')]:
+for ax, D_, col, t, yl in [(axes[0], GS, 'd_ua', "a  Distance to today's urban areas", 'Mean distance to urban areas (km)'), (axes[1], SD, 'mean_km', 'b  Least distance from plant to demand', 'Least distance to demand (km)')]:
     for wn, c, ls, mk, lb in WL:
         q = D_[D_.weight == wn].sort_values('year')
         if wn.startswith('generation (state') and col == 'd_ua':      # 1950 from the national factors (state data start in 1960)
@@ -366,6 +366,9 @@ def sy(fp, y0=1970, y1=2025):
     q = SY[(SY.footprint == fp) & (SY.group == 'all')].set_index('year').mean_km; return q[y1] - q[y0], np.nan, np.nan
 Hg = Hh[Hh.group == 'all'].set_index('year'); RC = pd.read_csv(os.path.join(OUT, 'c1_reference_checks.csv')).set_index('reference')
 SVs = SV[SV.variant == '2010 urbanized areas instead of 2020 UA>=50k'].set_index('year').d_ua
+SVa = SV[SV.variant == 'all 2020 urban areas (incl. <50k)'].set_index('year').d_ua
+_c = pd.read_csv(os.path.join(OUT, 'c1_change_intervals.csv')); _c = _c[(_c.y0 == 1990) & (_c.y1 == 2010) & (_c.group == 'all') & (_c.weight == 'capacity') & _c.metric.str.startswith('distance to the Census')]
+CEN = (_c.change.iloc[0], _c.change_lo.iloc[0], _c.change_hi.iloc[0]) if len(_c) else sy('Census urbanized areas of the same census', 1990, 2010)
 RS = pd.read_csv(os.path.join(OUT, 'c1_relative_shift.csv')); RS = RS[(RS.group == 'all') & (RS.year == 2025)].relative_shift_since_1970.iloc[0]
 DW = pd.read_csv(os.path.join(OUT, 'c1_demand_weighted_metrics.csv')); DW = DW[(DW.weight == 'demand, industry by jobs') & (DW.year == 2025)].relative_shift_since_1970.iloc[0]
 LD = SD[SD.weight == 'generation (state-fuel-year capacity factor)'].set_index('year').mean_km
@@ -379,12 +382,13 @@ ROWS = [('Urban references held fixed', None),
         ('Edges of 1990 urbanized areas', (RC.capacity_change['edges of the 1990 urbanized areas'], np.nan, np.nan)),
         ('Centres of 2020 urban areas', sy('centres of the fixed 2020 urban areas')),
         ('Built-up land of 2010', sy('built-up footprint fixed at 2010 (HISDAC-US)')),
+        ('Edges of 2020 urban areas of every size', (SVa[2025] - SVa[1970], np.nan, np.nan)),
         ('Edges of 2020 urban areas of at least 1 million', sy('fixed 2020 urban areas of at least 1 million people')),
         ('Urban references of each year', None),
         ('Built-up land of each year', ci('capacity', 'distance to same-year')),
         ('Built-up land of each year, wider rule', sy('built-up footprint of the same year, wider definition (HISDAC-US, T = 0.5)')),
         ('Centres of built-up patches of each year', sy('centres of the built-up patches of the same year (HISDAC-US)')),
-        ('Census urbanized areas of each census, 1990–2025', sy('Census urbanized areas of the same census', 1990)),
+        ('Census urbanized areas of each census, 1990–2010', CEN),
         ('Nearest county with 150 residents per km²', (Hg.d_dense_same_year[2025] - Hg.d_dense_same_year[1970], np.nan, np.nan)),
         ('Nearest county with 250,000 residents', (Hg.d_big_same_year[2025] - Hg.d_big_same_year[1970], np.nan, np.nan)),
         ('Relative to population and demand', None),

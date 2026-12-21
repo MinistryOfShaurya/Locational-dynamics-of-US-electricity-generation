@@ -18,7 +18,7 @@ q['fips'] = pd.to_numeric(q.fips_code, errors='coerce').dropna().astype(int).ast
 q['mw'] = q[['mw_1', 'mw_2', 'mw_3']].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
 tmap = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'wind', 'Battery': 'storage', 'Solar+Battery': 'solar', 'Gas': 'gas', 'Gas+Oil': 'gas',
         'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro', 'Wind+Battery': 'wind', 'Other Storage': 'storage'}
-q['res'] = q.type_clean.map(tmap).fillna('other'); q = q.merge(cen[['fips', 'd_ua']], on='fips', how='inner'); q = q[q.mw > 0]
+q['res'] = queue_class(q.type_clean, tmap); q = q.merge(cen[['fips', 'd_ua']], on='fips', how='inner'); q = q[q.mw > 0]
 
 g = pd.read_parquet(os.path.join(PROC, 'generators.parquet')); g = operating(g[g.lat.notna() & g.cap_mw.gt(0) & ~g.state.isin(['AK', 'HI'])], 2025)
 cnt = gpd.read_file(os.path.join(PROC, 'counties_2020.gpkg')).to_crs(4326); cnt = cnt.rename(columns={'fips': 'GEOID'}) if 'GEOID' not in cnt else cnt

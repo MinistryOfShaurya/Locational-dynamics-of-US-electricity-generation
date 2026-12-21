@@ -12,6 +12,7 @@ The pipeline does two things with them. It lists the candidates for review in `r
 | `anomaly_review.csv` | `anomaly_id` | `results/validation_anomalies.csv` | Records flagged by the checks in `06_validation.py`: coordinates in another state or in no state, opening year after retirement, no opening year, coordinates that moved between the 2013 and 2025 plant files |
 | `generator_link_review.csv` | `link_id` | `results/validation_link_review_queue.csv`; totals in `results/validation_link_review_summary.csv` | Whether two generator records joined by `01_build_plants.py` are the same physical unit |
 | `figure_caption_review.csv` | `file` | `results/validation_figure_captions.csv` | Whether the caption in the paper says what the figure shows, including the notes and titles removed from the figure (`figures/figure_text_removed.csv`) |
+| `location_review.csv` | `plant_id` | `results/validation_location_sample_1970.csv` (120 plants of 1970 that no outside inventory places, written by `06c_location_checks.py`) | The plant's location against imagery and historical sources |
 
 ## Columns
 
@@ -29,7 +30,7 @@ A row marked `reviewed` must have a decision, a source and a reviewer. A row mar
 
 The tables carry no date. What was checked is fixed by the row itself: its key, and for the spot check and the captions the values or the file hash that were looked at.
 
-Two tables carry extra columns:
+Three tables carry extra columns:
 
 - `spotcheck_review.csv` also holds the values that were checked (`plant_name`, `state`, `county`, `fuel`, `cap_mw`, `open_year`, `retire_year`, `lat`, `lon`, `coord_source`). After each run, `06_validation.py` compares them with the fleet table it has just read. If a reviewed record has changed, `results/validation_spotcheck_review.csv` flags it and names the fields, and the plant needs to be checked again. It also holds what the reviewer found in each part of the check:
 
@@ -41,11 +42,13 @@ Two tables carry extra columns:
   | `county_at_point` | The county in which the coordinates fall |
 
   The decision of a spot-check row follows from these. `accepted`: the record is matched, the location is supported and the county of the point is the county of the record. `rejected`: the location is unsuitable. `unresolved`: every other case, with the open point given in `reason`.
+- `location_review.csv` also holds the values that were checked (`plant_name`, `state`, `lat`, `lon`, `cap_1970_mw`), `location_finding` (the same terms as in the spot check), and `corrected_lat` and `corrected_lon`, the location found for a row whose decision is `rejected`. A rejected row without a location found is kept, and it changes no number.
 - `figure_caption_review.csv` also holds `figure_sha256`, the SHA-256 of the PNG that was looked at (copy it from `results/validation_figure_captions.csv`). A figure that has been redrawn since is flagged.
 
 ## What a decision changes
 
 - A `rejected` row in `generator_link_review.csv` is an input to the build: the join is not made on the next run, and the queue shows it with `made` set to `False`. This table is the only way a join is overridden.
+- A row of `location_review.csv` changes one table, `results/validation_location_recalc_1970.csv`: `06c_location_checks.py` recalculates the 1970 mean distance with each corrected location, counts an accepted location as no change, and leaves out unresolved rows. The other result tables keep the EIA coordinates.
 - Decisions in the other tables change no number. They record what was checked.
 
 ## How to record a check
@@ -53,7 +56,7 @@ Two tables carry extra columns:
 1. Open the candidates file in `results/` and pick a row. The queues are sorted with the largest capacity, or the largest distance, first. In the join queue, `check_first` marks the 160 joins to start with: the 100 largest, and 60 more drawn by capacity from the rest.
 2. Check it against a source.
 3. Add or edit the row in the table here: copy the key exactly, set `review_status` to `reviewed`, and fill in the decision, the source and your name. For a spot check, make sure the values in the row are the ones you checked.
-4. Run the script that reads the table (`06_validation.py`, `01_build_plants.py` or `14b_figure_check.py`) and commit the table.
+4. Run the script that reads the table (`06_validation.py`, `06c_location_checks.py`, `01_build_plants.py` or `14b_figure_check.py`) and commit the table.
 
 Do not mark a row reviewed for a check that was not made, and do not fill in rows from memory of an earlier check without its source.
 

@@ -189,16 +189,16 @@ fig.legend(handles=[Line2D([], [], marker='o', ls='', color=c, label=l, markersi
 save(fig, 'S14_distance_bands', SUPP, 220)
 cap('S14_distance_bands', 'Plants excluding hydro coloured by distance band to the nearest 2020 urban area (≥50k). Shares of capacity by band are given under each map. The share inside or within 10 km of an urban area falls between 1970 and 2025, and the share beyond 50 km rises.')
 
-# ---- S15 2025 fleet by commissioning decade ----
+# ---- S15 2025 fleet by opening decade ----
 st = operating(g, 2025).copy(); st['dec'] = (st.open_year // 10 * 10).clip(1940, 2020)
 a = st.groupby('plant_id').apply(lambda d: pd.Series({'cap': d.cap_mw.sum(), 'dec': np.average(d.dec, weights=d.cap_mw)})).reset_index().join(PXY, on='plant_id').dropna(subset=['x'])
 cm = plt.get_cmap('viridis_r', 9)
 fig, ax = plt.subplots(figsize=(W2, 4.4)); basemap(ax)
 sc = ax.scatter(a.x, a.y, s=size(a.cap), c=a.dec, cmap=cm, vmin=1935, vmax=2025, alpha=0.75, linewidths=0.2, edgecolors='white', zorder=3)
-cb = fig.colorbar(sc, ax=ax, shrink=0.55, pad=0.01); cb.set_label('Capacity-weighted commissioning decade', fontsize=7); cb.ax.tick_params(labelsize=6)
-scalebar(ax, 500); ax.set_title('Operating fleet 2025 by commissioning decade', loc='left')
+cb = fig.colorbar(sc, ax=ax, shrink=0.55, pad=0.01); cb.set_label('Capacity-weighted opening decade', fontsize=7); cb.ax.tick_params(labelsize=6)
+scalebar(ax, 500); ax.set_title('Operating fleet 2025 by opening decade', loc='left')
 fig.tight_layout(); save(fig, 'S15_fleet2025_by_vintage', SUPP, 220)
-cap('S15_fleet2025_by_vintage', 'Plants operating in 2025 coloured by capacity-weighted commissioning decade. Older capacity (purple) sits in and near the older industrial cities; post-2010 capacity (yellow) is spread across the Plains, Texas, the Southwest and the rural Southeast.')
+cap('S15_fleet2025_by_vintage', 'Plants operating in 2025 coloured by the capacity-weighted opening decade of their units. Older capacity (yellow) is located in and near the older industrial cities, whereas post-2010 capacity (purple) is spread across the Plains, Texas, the Southwest and the rural Southeast.')
 
 # ---- S20 county density change ----
 cnt = gpd.read_file(os.path.join(PROC, 'counties_2020.gpkg')).to_crs(5070)
@@ -214,7 +214,7 @@ ax.scatter(a.x, a.y, s=size(a.cap), facecolor='none', edgecolor='#222', lw=0.3, 
 ax.set_axis_off(); ax.set_xlim(-2.4e6, 2.27e6); ax.set_ylim(2.6e5, 3.2e6)
 cb = fig.colorbar(plt.cm.ScalarMappable(norm=cn, cmap=cmp), ax=ax, shrink=0.55, pad=0.01, ticks=[-0.4, -0.15, 0, 0.15, 0.4, 0.8]); cb.set_label('Log ratio of population, 2020 to 1970', fontsize=7); cb.ax.tick_params(labelsize=6)
 fig.tight_layout(); save(fig, 'S20_county_pop_change', SUPP, 220)
-cap('S20_county_pop_change', 'County population change 1970–2020 (harmonised 1950–2020 county panel) with 2025 plants ≥100 MW excluding hydro (open circles). Population grew in the Sun Belt metros and suburbs and fell across the rural Plains and Appalachia, where much new wind and the remaining coal capacity sit. This is the population-redistribution term in Figure 23.')
+cap('S20_county_pop_change', 'County population change 1970–2020 (2020 counties, with the counties created after 1970 left blank) with 2025 plants ≥100 MW excluding hydro (open circles). Population grew in the Sun Belt metros and suburbs and fell across the rural Plains and Appalachia, where much new wind capacity and the remaining coal capacity are located. This redistribution is the population term of the plants-versus-people split.')
 
 import json; json.dump(SUPP_CAP, open(os.path.join(SUPP, 'captions.json'), 'w'), indent=1)
 print('supp figs', len(SUPP_CAP))

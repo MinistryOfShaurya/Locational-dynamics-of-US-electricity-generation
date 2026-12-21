@@ -25,7 +25,7 @@
 | Distance to the Census urbanized areas of each census (about three-fifths of the fall is from newly designated areas) | 33.2 km (1990) | 26.0 km (2010) | `results/c1_same_year_footprints.csv`, `results/c1_urbanized_area_split.csv` |
 | Distance to the built-up urban land of the same year, two rules for urban land | 38.3–51.8 km | 23.1–29.4 km (2010) | `results/c1_same_year_footprints.csv` |
 | Distance when it opened, to the urbanized areas of its census: capacity added in the 1990s, and in 2020–2025 | 24.0 km (1990s) | 42.3 km (2020–2025) | `results/c1_distance_at_opening.csv` |
-| Least distance from the year's output to the year's demand, within interconnections (a lower bound) | 97 km | 106 km (124 km in 1990) | `results/c1_supply_demand_distance.csv`, `results/c1_haul_states_and_half_samples.csv` |
+| Least distance from the year's output to the year's demand, within interconnections (a modelled minimum, not observed power flows) | 97 km | 106 km (124 km in 1990) | `results/c1_supply_demand_distance.csv`, `results/c1_haul_states_and_half_samples.csv` |
 | Plants' shift minus residents' shift since 1970 (`relative_shift` in the files) | | 14.5 km (19.6 km without hydro) | `results/c1_relative_shift.csv` |
 | Share of the fall in proximity that comes from fleet change (plants opening and closing) | | about 80% | `results/c1_plants_vs_people.csv` |
 | Plants' shift minus the shift of modelled electricity demand since 1970 | | 12.1 km | `results/c1_demand_weighted_metrics.csv` |
@@ -132,7 +132,7 @@ Cleans the raw files into `data_processed/`.
 
 | Script | What it does |
 |---|---|
-| `02a_socio_county_pop.py` | County population 1950–2020 on today's county boundaries, and county population centres |
+| `02a_socio_county_pop.py` | County population 1950–2020 assigned to 2020 county codes, and county population centres. Boundaries are not converted, so a county created later (six in the contiguous US since 1970) has no population for the years before it |
 | `02a_socio_acs2023.py` | Tract and county profiles from the 2019–23 American Community Survey |
 | `02a_socio_urban_areas.py` | 2020 and 2010 Census urban areas |
 | `02a_socio_boundaries.py` | County and state boundaries |
@@ -151,20 +151,20 @@ Cleans the raw files into `data_processed/`.
 | `03d_same_year_footprints.py` | Same distance against each year's own urban land: built-up land from HISDAC-US, Census urbanized areas of each census from 1990, fixed city centres and the edges of the largest cities | `c1_same_year_footprints.csv`, `c1_same_year_decomposition.csv`, `c1_footprint_calibration.csv` |
 | `03e_generation_weighted.py` | The series weighted by electricity produced (nameplate × capacity factor of the fuel in its state and year), checked against plant output for 2005–2025. State factors above one are listed. As a check, fossil output is also shared among states by the generation plants reported in place of the fuel they burned | `c1_generation_weighted_series.csv`, `c1_generation_decomposition.csv`, `c1_capacity_factors.csv`, `c1_capacity_factors_state.csv`, `c1_capacity_factors_above_one.csv`, `c1_reported_fossil_coverage.csv`, `c1_generation_weighted_reported_fossil.csv` |
 | `03f_change_intervals.py` | 95% intervals for changes between years (paired bootstrap over plants) | `c1_change_intervals.csv` |
-| `03h_urbanized_area_split.py` | The fall in distance against the Census urbanized areas of 1990, 2000 and 2010, split between growth of existing areas and newly designated ones. Also the main results against two other fixed references, the capacity-weighted median and the mean without storage | `c1_urbanized_area_split.csv`, `c1_reference_checks.csv`, `c1_median_and_storage.csv` |
+| `03h_urbanized_area_split.py` | The fall in distance against the Census urbanized areas of 1990, 2000 and 2010 in the contiguous US, split between growth of existing areas and newly designated ones. Also the main results against two other fixed references, the capacity-weighted median and the mean without storage | `c1_urbanized_area_split.csv`, `c1_reference_checks.csv`, `c1_median_and_storage.csv` |
 
 #### Pipeline 3: The interconnection queue
 
 | Script | What it does | Outputs |
 |---|---|---|
 | `04_queue_vs_fleet.py` | Queue requests and planned units against today's fleet: residents within 25 km and distance to the nearest urban area | `c1_queue_vs_fleet.csv`, `c1_queue_large_counties.csv`, `c1_eia860m_planned_metrics.csv` |
-| `04b_queue_decomposition.py` | Queue against fleet, split into resource mix and siting within resources. Gas, solar, wind and storage requests by the year they entered the queue | `c1_queue_decomposition.csv`, `c1_queue_by_request_year.csv` |
+| `04b_queue_decomposition.py` | Queue against fleet, split into resource mix and siting within resources. Gas, solar, wind and storage requests by the year they entered the queue. In both queue scripts a hybrid request takes the class of its first resource (`queue_class` in `common.py`) | `c1_queue_decomposition.csv`, `c1_queue_by_request_year.csv` |
 
 #### Pipeline 4: Capacity against population
 
 | Script | What it does | Outputs |
 |---|---|---|
-| `13_extensions.py` | Plants' shift minus residents' shift, plants-vs-people (Shapley) split, barycentre | `c1_relative_shift.csv`, `c1_plants_vs_people.csv`, `c1_barycentre.csv` |
+| `13_extensions.py` | Plants' shift minus residents' shift, with the shares of capacity and of residents inside a 2020 urban area, plants-vs-people (Shapley) split, barycentre | `c1_relative_shift.csv`, `c1_plants_vs_people.csv`, `c1_barycentre.csv` |
 
 #### Pipeline 5: Checks
 
@@ -172,6 +172,7 @@ Cleans the raw files into `data_processed/`.
 |---|---|---|
 | `03b_survivorship.py` | Fleet capacity against EIA's published totals, like with like (utility units against the utility-only series before 1989), and what the shortfall would do to the headline | `validation_capacity_vs_eia.csv`, `validation_coverage_like_for_like.csv` |
 | `06_validation.py` | Second method (tracts, geodesic distance to the nearest urban area), record checks with the list of flagged records, the spot-check sample and the state of its review, sensitivity tests, comparison with Cirillo et al. (1977) | `validation_*.csv` |
+| `06c_location_checks.py` | Plant coordinates against records that do not come from EIA: wind plants against the US Wind Turbine Database, solar plants against the US Large-Scale Solar Photovoltaic Database, and the plants of 1970 against the power plants mapped in OpenStreetMap (matched by EIA code). Lists 120 unmatched plants of 1970 for a check by hand, and recalculates the 1970 mean with the corrected locations recorded in `review/location_review.csv` | `validation_location_wind_solar.csv`, `validation_location_wind_solar_summary.csv`, `validation_location_osm_1970.csv`, `validation_location_osm_1970_summary.csv`, `validation_location_sample_1970.csv`, `validation_location_recalc_1970.csv` |
 | `16_further_checks.py` | Sixteen checks: the within-fuel term split into units that opened, retired, changed fuel class or operated in both years; capacity outside the urban land of its own year but inside a 2020 urban area; requests of 2000–2019 that reached operation, by distance band; ranges with whole states resampled; distance of each unit when it opened and now; a retirement model with age, size, fuel, state and distance (intervals by plant); coordinate error (plants moved by the differences between the 2013 and 2025 plant files, 100 draws); population moved within counties with the built-up land of each year; residents near capacity from census tracts; plants of 50 MW or more by fuel; the queue against recent additions; relabels the joining rules may have missed; one range from five sources of uncertainty together; capacity whose imputed retirement year could move; the main result without joined units and without plants with a flagged coordinate; the queue counted step by step, split by component and placed at estimated sites | `c1_within_fuel_split.csv`, `c1_urban_growth_around_plants.csv`, `c1_queue_completion_by_distance.csv`, `c1_change_intervals_by_state.csv`, `c1_distance_at_opening.csv`, `c1_retirement_model.csv`, `c1_coordinate_error.csv`, `c1_population_placement.csv`, `c1_residents_near_capacity.csv`, `c1_large_plants_by_fuel.csv`, `c1_queue_vs_recent_additions.csv`, `c1_missed_relabels.csv`, `c1_change_combined_range.csv`, `c1_imputed_retirement_gaps.csv`, `c1_change_without_joined_or_flagged.csv`, `c1_queue_count_steps.csv`, `c1_queue_components.csv`, `c1_queue_site_reweighted.csv` |
 
 #### Pipeline 6: Electricity demand and the distance from plant to demand
@@ -180,7 +181,7 @@ Electricity is not only used where people live, factories, mines and offices use
 
 | Script | What it does | Outputs |
 |---|---|---|
-| `05a_demand_by_county.py` | County electricity demand by customer class, 1960–2024: state sales by class (EIA SEDS) shared to counties by population, industrial sales by manufacturing and mining employment (County Business Patterns). Checked against reported zone loads (PJM, MISO, CAISO, 2019–2023), the change in PJM zone loads (2015–2023, also with each zone left out in turn), and each state's net interstate electricity flow | `data_processed/county_demand_1960_2024.parquet`, `validation_demand_zone_loads.csv`, `validation_demand_zone_trends.csv`, `validation_demand_zone_trends_loo.csv`, `validation_state_flows.csv` (and `_detail` files) |
+| `05a_demand_by_county.py` | County electricity demand by customer class, 1960–2024: state sales by class (EIA SEDS) shared to counties by population, industrial sales by manufacturing and mining employment (County Business Patterns). Checked against reported zone loads (PJM, MISO, CAISO, 2019–2023), the change in zone loads (CAISO 2000–2023, PJM 2019–2023, also with each PJM zone left out in turn), and each state's net interstate electricity flow. The PJM change starts in 2019 because the workbook's own growth rates for 2019 disagree with the change in its zone totals, which they match in every other year (`validation_pjm_growth_field.csv`) | `data_processed/county_demand_1960_2024.parquet`, `validation_demand_zone_loads.csv`, `validation_demand_zone_trends.csv`, `validation_demand_zone_trends_loo.csv`, `validation_pjm_growth_field.csv`, `validation_state_flows.csv` (and `_detail` files) |
 | `05b_demand_weighted_metrics.py` | The population-based measures with total, residential, commercial or industrial demand as the weight, and the plants-versus-demand split | `c1_demand_weighted_metrics.csv`, `c1_demand_plants_vs_demand.csv` |
 | `05e_supply_demand_distance.py` | Least distance from plant output to county demand (optimal transport within interconnections, with national, NERC and balancing-authority checks), by interconnection and by fuel. For 1970, 1980 and 1990 the estimated output is compared with the output utilities reported plant by plant (Form EIA-759), the fuel classes of the fleet with the fuels they reported, and the capacity the form lists for 1970 and 1980 with the capacity of the fleet. The least distance is repeated with fossil output shared by reported generation, with both orderings of the split | `c1_supply_demand_distance.csv`, `c1_supply_demand_by_region.csv`, `c1_supply_demand_plants_vs_demand.csv`, `c1_supply_demand_by_fuel.csv`, `c1_reported_output_1970_1990.csv`, `c1_reported_output_plants_not_matched.csv`, `c1_reported_fuels_1970_1990.csv`, `c1_reported_capacity_1970_1980.csv`, `c1_supply_demand_reported_fossil.csv`, `c1_supply_demand_reported_fossil_split.csv`, `figures/fig29_supply_demand_separation` |
 | `05i_haul_checks.py` | Checks on the least distance: capacity factors averaged over five years; each change split into siting, utilisation and demand, and into the fleet and demand, under three rules for a state capacity factor above one and two rules for a state and fuel with no factor in the other year; ranges of each change with whole states left out in turn and with 200 half-samples of the plants (the longest step); other demand surfaces and capacity factors, with the 1990–2025 change split into the fleet and demand under each; a fleet for 2030 from scheduled retirements, planned units and the queue | `c1_haul_averaged_factors.csv`, `c1_haul_three_way.csv`, `c1_haul_three_way_factor_rules.csv`, `c1_haul_factors_above_one.csv`, `c1_haul_factors_missing.csv`, `c1_haul_states_and_half_samples.csv`, `c1_haul_variants.csv`, `c1_haul_variants_fleet_demand.csv`, `c1_haul_2030.csv` |
@@ -214,6 +215,14 @@ python 06b_rerun_compare.py results_shipped
 
 Matching tables only tell that the code gives the same result again. For checks of the data itself see Pipeline 5 and Review records.
 
+### Tests
+
+```bash
+python tests/test_common.py
+```
+
+`tests/test_common.py` tests the shared helpers (distances, sums within a radius, weighted medians, units operating in a year, fuel and queue classes, generator IDs) and one rule of the generator joins: a joined unit never has two records in the same EIA file. The join test reads `data_processed/unit_panel.parquet` and is skipped until `01_build_plants.py` has run. With pytest installed (it is not in `requirements.txt`), `python -m pytest tests` runs the same tests.
+
 What to expect: on another machine most tables agree within the tolerance but are not identical (differences near 1e-12, from the order of floating-point sums). One table can differ more, `c1_supply_demand_by_fuel.csv`. The least total distance is the same, but more than one assignment of output to demand gives it, and a fuel's mean distance differed by up to 0.6 km between our macOS and Linux runs.
 
 ### Review records
@@ -228,6 +237,7 @@ Up to now only the spot check is done by hand. We checked all 30 plants of the s
 | `validation_anomalies.csv`, records flagged by the checks | 0 of 262 | `anomaly_review.csv` | `06_validation.py` |
 | `validation_link_review_queue.csv`, every join of two generator records (`check_first` marks the 160 to check first) | 0 of 1,214 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
 | `validation_figure_captions.csv`, every figure with the hash of its file | 0 of 36 | `figure_caption_review.csv` | `14b_figure_check.py` |
+| `validation_location_sample_1970.csv`, 120 plants of 1970 that no outside inventory places | 0 of 120 | `location_review.csv` | `06c_location_checks.py`: a corrected location recalculates the 1970 mean (`validation_location_recalc_1970.csv`) |
 
 Columns and how to add a check: `review/README.md`.
 
@@ -270,7 +280,7 @@ Columns and how to add a check: `review/README.md`.
 | Table S5 | `validation_sensitivity.csv` |
 | Table S7 | `validation_cirillo_check.csv` |
 | Table S8 | `c1_barycentre.csv` |
-| Table S9 | `validation_demand_zone_loads.csv`, `validation_demand_zone_trends.csv` |
+| Table S9 | `validation_demand_zone_loads.csv`, `validation_demand_zone_trends.csv`, `validation_demand_zone_trends_loo.csv`, `validation_pjm_growth_field.csv` |
 | Table S10 | `c1_demand_weighted_metrics.csv`, `c1_demand_plants_vs_demand.csv` |
 | Table S11 | `validation_state_flows.csv` |
 | Table S12 | `c1_change_intervals.csv` |
@@ -310,6 +320,7 @@ Columns and how to add a check: `review/README.md`.
 | Table S51 | `c1_haul_three_way_factor_rules.csv`, `c1_haul_factors_missing.csv` |
 | Table S52 | `c1_haul_variants_fleet_demand.csv` |
 | Section S9.21 (text) | `c1_change_without_joined_or_flagged.csv` |
+| Section S9.23 (text) | `validation_location_wind_solar_summary.csv`, `validation_location_osm_1970_summary.csv`, `validation_location_sample_1970.csv`, `validation_location_recalc_1970.csv` |
 | Section S7.3 (text) | `c1_reported_fossil_coverage.csv`, `c1_generation_weighted_reported_fossil.csv`, `c1_supply_demand_reported_fossil.csv`, `c1_supply_demand_reported_fossil_split.csv` |
 | Text under Tables S24 and S42 | `c1_queue_count_steps.csv`, `c1_queue_components.csv`, `c1_queue_site_reweighted.csv` |
 | Table S5 (rows without storage and for the median), Table 1 (median) | `c1_median_and_storage.csv`, `c1_capacity_weighted_metrics.csv` |
@@ -330,7 +341,7 @@ All result files are in `results/`. `figures/supp/` also holds regional close-up
 ├── review_records.py         # Reads the review tables
 ├── 01_*.py, 02*_*.py         # Pipeline 1: build the inputs
 ├── 03*_*.py, 04*_*.py, 13*_*.py  # Pipelines 2–4: the analysis
-├── 03b_*.py, 06_*.py, 16_*.py  # Pipeline 5: checks
+├── 03b_*.py, 06_*.py, 06c_*.py, 16_*.py  # Pipeline 5: checks
 ├── 05*_*.py                  # Pipeline 6: electricity demand and plant-to-demand distance
 ├── 07_figures.py, 14*_*.py   # Pipeline 7: figures and the figure check
 ├── 06b_rerun_compare.py      # Optional: compare your run with an earlier set of tables
@@ -341,6 +352,7 @@ All result files are in `results/`. `figures/supp/` also holds regional close-up
 ├── figures/                  # Paper and supplement figures (PNG)
 │   └── supp/                 # Supplementary map atlas
 ├── review/                   # What a person checked against a source (never written by a script)
+├── tests/                    # Tests of the shared helpers and the generator joins
 ├── figure_manifest.csv       # Each figure file: number in the paper, script, tables read
 ├── assets/                   # Fonts used in the figures
 ├── requirements.txt          # Pinned Python dependencies
@@ -389,6 +401,12 @@ Two files are over 100 MB and are downloaded on the first run if they are missin
 | `uswtdb/csv/` | US Wind Turbine Database V9.1 | https://energy.usgs.gov/uswtdb/ |
 | `uspvdb/gj/` | US Large-Scale Solar Photovoltaic Database v4.0 | https://energy.usgs.gov/uspvdb/ |
 
+### Plant locations from OpenStreetMap: `data_raw/osm/`
+
+| Item | Description | Source |
+|---|---|---|
+| `osm/us_power_plants.geojson` | Every feature tagged `power=plant` in the contiguous US (24–50° N, 125–66° W), exported as GeoJSON from the Overpass API with overpass-turbo (`nwr["power"="plant"](24.0,-125.0,50.0,-66.0); out tags center;`), for the location check of the 1970 plants | © OpenStreetMap contributors, https://www.openstreetmap.org/copyright |
+
 ### Electricity demand: `data_raw/eia_seds/`, `cbp/`, `zone_loads/`
 
 | Item | Description | Source |
@@ -405,4 +423,4 @@ The code is released under the [MIT License](LICENSE).
 
 The data come from public sources, and their own terms apply. Users are solely responsible for complying with the terms and conditions that apply to the data they use.
 
-Here, EIA, Census and USGS data are US government works, and so are SEDS and County Business Patterns. The zone-load files come from Feng and You's Data-Center-Equality repository under the MIT License (notice in `data_raw/zone_loads/LICENSE_Data-Center-Equality.txt`). The figure font, Source Sans 3, is under the SIL Open Font License (`assets/fonts/OFL.txt`).
+Here, EIA, Census and USGS data are US government works, and so are SEDS and County Business Patterns. The zone-load files come from Feng and You's Data-Center-Equality repository under the MIT License (notice in `data_raw/zone_loads/LICENSE_Data-Center-Equality.txt`). The figure font, Source Sans 3, is under the SIL Open Font License (`assets/fonts/OFL.txt`). The OpenStreetMap export in `data_raw/osm/` is © OpenStreetMap contributors and available under the Open Database License (ODbL 1.0, https://opendatacommons.org/licenses/odbl/). The tables built from it, `results/validation_location_osm_1970.csv` and `results/validation_location_osm_1970_summary.csv`, are released under the same licence.
