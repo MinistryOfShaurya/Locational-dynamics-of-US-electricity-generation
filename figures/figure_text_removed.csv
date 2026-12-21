@@ -1,6 +1,5 @@
 figure,kind,text
-S15_fleet2025_by_vintage,title,Operating fleet 2025 by commissioning decade
-S21_zone_trends_pjm,title,"Change in PJM zone loads, 2015–2023"
+S15_fleet2025_by_vintage,title,Operating fleet 2025 by opening decade
 fig01_fleet_maps,note,"Grey fill: 2020 urban areas ≥50,000 people. Source: EIA-860 (2025 final, 2013–2024, 860A/B 1990–2000); Census 2020 urban areas. Albers Equal Area (EPSG:5070)."
 fig02_distance_to_urban_by_fuel,note,"Change 1970–2025 with 95% interval (plants resampled): all capacity +11.8 km (9.0 to 14.3); excluding hydro +16.8 km (14.4 to 19.2). Distance is 0 for plants inside an urban area. Fixed 2020 urban-area geography. Hollow markers: 1950, when the reconstructed fleet is least complete."
 fig02_distance_to_urban_by_fuel,title,a  Whole fleet

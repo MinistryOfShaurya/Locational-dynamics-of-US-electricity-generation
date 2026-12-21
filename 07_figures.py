@@ -220,7 +220,7 @@ fig, axes = plt.subplots(2, 2, figsize=(W2, 5.0)); axes = axes.ravel()
 for ax, gr in zip(axes, ['solar', 'wind', 'storage', 'gas']):
     basemap(ax); s = a[a.grp == gr]
     ax.scatter(s.x, s.y, s=size(s.mw) / 2, color=FUEL_COLOR[gr], alpha=0.55, edgecolors='white', linewidths=0.2, zorder=3)
-    ax.set_title(f'{FUEL_LABEL[gr]}: {s.mw.sum()/1000:,.0f} GW active', loc='left', fontsize=8.5)
+    ax.set_title(f"{'Gas' if gr == 'gas' else FUEL_LABEL[gr]}: {s.mw.sum()/1000:,.0f} GW active", loc='left', fontsize=8.5)          # all gas requests
 hs = [plt.scatter([], [], s=size(m) / 2, color='#888', alpha=0.6, label=f'{m:,} MW') for m in (500, 2000, 6000)]
 fig.tight_layout(rect=(0, 0.09, 1, 1))
 fig.legend(handles=hs, loc='lower center', ncol=3, fontsize=8, title='Active requests per county', title_fontsize=8, bbox_to_anchor=(0.5, 0.025), columnspacing=2.5)

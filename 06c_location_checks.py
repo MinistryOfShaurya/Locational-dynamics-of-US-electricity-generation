@@ -85,7 +85,7 @@ print(S.round(3).T)
 # ============ the plants of 1970 ============
 s70 = operating(g, 1970)
 tot70 = s70.cap_mw.sum()
-P = (s70.sort_values('cap_mw', ascending=False)
+P = (s70.sort_values(['cap_mw', 'unit_id'], ascending=[False, True], kind='stable')          # ties broken by unit ID
         .groupby('plant_id').agg(plant_name=('plant_name', 'first'), state=('state', 'first'), county=('county', 'first'),
                                  fuel_main=('fuel', 'first'), cap_1970_mw=('cap_mw', 'sum'), n_units=('unit_id', 'size'),
                                  coord_source=('coord_source', 'first'), any_joined=('n_ids', lambda s: bool((s > 1).any())))
@@ -131,7 +131,7 @@ if os.path.exists(OSM_GEOJSON) or os.path.exists(OSM):
     near = ot.query_radius(np.radians(np.c_[A.lat, A.lon]), r=20.0 / R_EARTH)
     res = []
     for r, idx in zip(A.itertuples(), near):
-        cand = o.iloc[idx].assign(d=gc_km(r.lat, r.lon, o.lat.values[idx], o.lon.values[idx])).sort_values('d')
+        cand = o.iloc[idx].assign(d=gc_km(r.lat, r.lon, o.lat.values[idx], o.lon.values[idx])).sort_values('d', kind='stable')
         by_code = cand[[r.plant_id in c for c in cand.eia_codes]]
         wa = words(r.plant_name)
         by_name = cand[[len(wa & ww) > 0 for ww in cand.words]] if wa else cand.iloc[0:0]
@@ -186,7 +186,7 @@ pri = rest[rest.centre_or_flagged].head(20).assign(selection='20 largest other u
 rest = rest.drop(pri.index)
 C_h = rest.groupby('stratum').cap_1970_mw.sum()
 quota = 50 * C_h / C_h.sum(); n_h = np.floor(quota).astype(int)
-for s_ in (quota - n_h).sort_values(ascending=False).index[:50 - int(n_h.sum())]: n_h[s_] += 1
+for s_ in (quota - n_h).sort_values(ascending=False, kind='stable').index[:50 - int(n_h.sum())]: n_h[s_] += 1
 n_h = np.minimum(n_h, rest.groupby('stratum').size())
 rng = np.random.default_rng(1970)
 drawn = []
