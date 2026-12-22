@@ -1,6 +1,8 @@
 # Review records
 
-These tables hold decisions that a person made after checking something against a source outside the pipeline. They are filled in by hand. No script writes to this folder, so running the pipeline again cannot change or remove a decision.
+These tables hold decisions made after checking something against a source outside the pipeline. They are filled in by hand. No script writes to this folder, so running the pipeline again cannot change or remove a decision.
+
+The rows of `location_review.csv` record a screen of documents, such as permits, regulatory filings, historical surveys and photographs, for the site of each plant. A person has not yet confirmed them against imagery, and the `reviewer` column of each row says so. A person who confirms a row replaces that entry with their name.
 
 The pipeline does two things with them. It lists the candidates for review in `results/` (the files named below), and next to each candidate it reports the decision on record here. A candidate with no row here, or with `review_status` set to `unreviewed`, has not been checked, and the result tables say so.
 
@@ -23,7 +25,7 @@ Every table has its key and these five columns.
 | `review_status` | `unreviewed` or `reviewed` |
 | `decision` | `accepted`: the source agrees with the record or the automated decision. `rejected`: the source contradicts it. `unresolved`: the source does not settle it. |
 | `source_url` | The page, file or imagery that was consulted. A full citation is accepted where there is no URL. For a caption check, the manuscript or supplement file that was read. |
-| `reviewer` | Who checked |
+| `reviewer` | Who checked, or, for a row that no person has confirmed, how it was checked |
 | `reason` | A short note. Required when the decision is `rejected` or `unresolved`. |
 
 A row marked `reviewed` must have a decision, a source and a reviewer. A row marked `unreviewed` must leave the other four columns empty. A script that reads a table which breaks these rules stops and names the rows.
@@ -42,7 +44,7 @@ Three tables carry extra columns:
   | `county_at_point` | The county in which the coordinates fall |
 
   The decision of a spot-check row follows from these. `accepted`: the record is matched, the location is supported and the county of the point is the county of the record. `rejected`: the location is unsuitable. `unresolved`: every other case, with the open point given in `reason`.
-- `location_review.csv` also holds the values that were checked (`plant_name`, `state`, `lat`, `lon`, `cap_1970_mw`), `location_finding` (the same terms as in the spot check), and `corrected_lat` and `corrected_lon`, the location found for a row whose decision is `rejected`. A rejected row without a location found is kept, and it changes no number.
+- `location_review.csv` also holds the values that were checked (`plant_name`, `state`, `lat`, `lon`, `cap_1970_mw`), `location_finding` (the same terms as in the spot check, judged from the imagery or from the documents in `source_url`), and `corrected_lat` and `corrected_lon`, the location found for a row whose decision is `rejected`. A rejected row without a location found is kept, and it changes no number.
 - `figure_caption_review.csv` also holds `figure_sha256`, the SHA-256 of the PNG that was looked at (copy it from `results/validation_figure_captions.csv`). A figure that has been redrawn since is flagged.
 
 ## What a decision changes
