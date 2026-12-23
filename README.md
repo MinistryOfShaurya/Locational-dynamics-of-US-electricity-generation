@@ -229,15 +229,15 @@ What to expect: on another machine most tables agree within the tolerance but ar
 
 Scripts only list records for checking (in `results/`). What a person found is written by hand in `review/`, no script writes there.
 
-Up to now only the spot check is done by hand. We checked all 30 plants of the sample against satellite imagery at the coordinates, the Census county at that point and the EIA generator inventories. For 18 the imagery supports the location. 16 of them are accepted, the other 2 stay unresolved because the pin falls in the next county. 1 is rejected (Poston, its coordinates are only the county centre). The remaining 11 are unresolved too, the imagery at the pin does not clearly show the plant. The other lists are not checked by anyone yet and stay `unreviewed`.
+Three lists are reviewed so far: the spot check, the 160 joins to check first and the 120 plants of 1970. For the spot check we checked all 30 plants of the sample against satellite imagery at the coordinates, the Census county at that point and the EIA generator inventories. For 18 the imagery supports the location. 16 of them are accepted, the other 2 stay unresolved because the pin falls in the next county. 1 is rejected (Poston, its coordinates are only the county centre). The remaining 11 are unresolved too, the imagery at the pin does not clearly show the plant. Of the 160 joins, 134 are accepted, 22 are unresolved and 4 are rejected. Of the 120 plants, 87 are accepted, 31 are rejected and 2 are unresolved, and for 27 of them the decision rests on documents because the imagery did not settle it. The flagged records, the figure captions and the other joins are not checked by anyone yet and stay `unreviewed`.
 
 | List (`results/`) | Checked by a person | Decisions (`review/`) | Used by |
 |---|---|---|---|
 | `validation_spotcheck_sample.csv`, 30 plants drawn at random (state in `validation_spotcheck_review.csv`) | 30 of 30 | `spotcheck_review.csv` | `06_validation.py` |
 | `validation_anomalies.csv`, records flagged by the checks | 0 of 262 | `anomaly_review.csv` | `06_validation.py` |
-| `validation_link_review_queue.csv`, every join of two generator records (`check_first` marks the 160 to check first) | 0 of 1,214 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
+| `validation_link_review_queue.csv`, every join of two generator records (`check_first` marks the 160 to check first) | 160 of 1,216 | `generator_link_review.csv` | `01_build_plants.py`: a rejected join is not made |
 | `validation_figure_captions.csv`, every figure with the hash of its file | 0 of 36 | `figure_caption_review.csv` | `14b_figure_check.py` |
-| `validation_location_sample_1970.csv`, 120 plants of 1970 that no outside inventory places | 0 of 120 | `location_review.csv` | `06c_location_checks.py`: a corrected location recalculates the 1970 mean (`validation_location_recalc_1970.csv`) |
+| `validation_location_sample_1970.csv`, 120 plants of 1970 that no outside inventory places | 120 of 120 | `location_review.csv` | `06c_location_checks.py`: a corrected location recalculates the 1970 mean (`validation_location_recalc_1970.csv`) |
 
 Columns and how to add a check: `review/README.md`.
 
