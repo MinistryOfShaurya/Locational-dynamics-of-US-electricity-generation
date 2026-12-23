@@ -2,7 +2,9 @@
 
 These tables hold decisions made after checking something against a source outside the pipeline. They are filled in by hand. No script writes to this folder, so running the pipeline again cannot change or remove a decision.
 
-The rows of `location_review.csv` record a screen of documents, such as permits, regulatory filings, historical surveys and photographs, for the site of each plant. A person has not yet confirmed them against imagery, and the `reviewer` column of each row says so. A person who confirms a row replaces that entry with their name.
+The rows of `location_review.csv` combine two checks: a screen of documents, such as permits, regulatory filings, historical surveys and photographs, for the site of each plant, and the author's answer on whether a plant is visible at the coordinates in satellite imagery (`imagery_answer`). A row carries the author's name where the imagery settles it together with the documents. Where the imagery is unclear, or shows a plant at a point that the documents reject, the decision follows the documents and the `reviewer` column says so.
+
+The rows of `generator_link_review.csv` cover the 160 joins that `check_first` marked before any join was rejected. A rejected join leaves the list, and the next largest takes its place. The unit records of both IDs in the EIA files were compared first, and the author then went through the resulting decisions and confirmed them. The other joins have not been checked one by one.
 
 The pipeline does two things with them. It lists the candidates for review in `results/` (the files named below), and next to each candidate it reports the decision on record here. A candidate with no row here, or with `review_status` set to `unreviewed`, has not been checked, and the result tables say so.
 
@@ -44,7 +46,7 @@ Three tables carry extra columns:
   | `county_at_point` | The county in which the coordinates fall |
 
   The decision of a spot-check row follows from these. `accepted`: the record is matched, the location is supported and the county of the point is the county of the record. `rejected`: the location is unsuitable. `unresolved`: every other case, with the open point given in `reason`.
-- `location_review.csv` also holds the values that were checked (`plant_name`, `state`, `lat`, `lon`, `cap_1970_mw`), `location_finding` (the same terms as in the spot check, judged from the imagery or from the documents in `source_url`), and `corrected_lat` and `corrected_lon`, the location found for a row whose decision is `rejected`. A rejected row without a location found is kept, and it changes no number.
+- `location_review.csv` also holds the values that were checked (`plant_name`, `state`, `lat`, `lon`, `cap_1970_mw`), `location_finding` (the same terms as in the spot check, judged from the documents in `source_url`), `imagery_answer` (`Yes`, `No` or `Unsure`: whether a plant is visible at the coordinates in present-day imagery), and `corrected_lat` and `corrected_lon`, the location found for a row whose decision is `rejected`. A rejected row without a location found is kept, and it changes no number.
 - `figure_caption_review.csv` also holds `figure_sha256`, the SHA-256 of the PNG that was looked at (copy it from `results/validation_figure_captions.csv`). A figure that has been redrawn since is flagged.
 
 ## What a decision changes
