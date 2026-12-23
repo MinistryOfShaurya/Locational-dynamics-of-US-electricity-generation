@@ -4,7 +4,7 @@ These tables hold decisions made after checking something against a source outsi
 
 The rows of `location_review.csv` combine two checks: a screen of documents, such as permits, regulatory filings, historical surveys and photographs, for the site of each plant, and the author's answer on whether a plant is visible at the coordinates in satellite imagery (`imagery_answer`). A row carries the author's name where the imagery settles it together with the documents. Where the imagery is unclear, or shows a plant at a point that the documents reject, the decision follows the documents and the `reviewer` column says so.
 
-The rows of `generator_link_review.csv` cover the 160 joins that `check_first` marked before any join was rejected. A rejected join leaves the list, and the next largest takes its place. The unit records of both IDs in the EIA files were compared first, and the author then went through the resulting decisions and confirmed them. The other joins have not been checked one by one.
+The rows of `generator_link_review.csv` cover the 160 joins that `check_first` marked when the review was made. The join rules were corrected afterwards, and 157 of the 160 are still candidates. A reviewed list is kept: `check_first` now marks the reviewed joins, and a changed build does not put unchecked joins in their place. The unit records of both IDs in the EIA files were compared first, and the author then went through the resulting decisions and confirmed them. The other joins have not been checked one by one.
 
 The pipeline does two things with them. It lists the candidates for review in `results/` (the files named below), and next to each candidate it reports the decision on record here. A candidate with no row here, or with `review_status` set to `unreviewed`, has not been checked, and the result tables say so.
 
@@ -16,7 +16,7 @@ The pipeline does two things with them. It lists the candidates for review in `r
 | `anomaly_review.csv` | `anomaly_id` | `results/validation_anomalies.csv` | Records flagged by the checks in `06_validation.py`: coordinates in another state or in no state, opening year after retirement, no opening year, coordinates that moved between the 2013 and 2025 plant files |
 | `generator_link_review.csv` | `link_id` | `results/validation_link_review_queue.csv`; totals in `results/validation_link_review_summary.csv` | Whether two generator records joined by `01_build_plants.py` are the same physical unit |
 | `figure_caption_review.csv` | `file` | `results/validation_figure_captions.csv` | Whether the caption in the paper says what the figure shows, including the notes and titles removed from the figure (`figures/figure_text_removed.csv`) |
-| `location_review.csv` | `plant_id` | `results/validation_location_sample_1970.csv` (120 plants of 1970 that no outside inventory places, written by `06c_location_checks.py`) | The plant's location against imagery and historical sources |
+| `location_review.csv` | `plant_id` | `results/validation_location_sample_1970.csv` (plants of 1970 that no outside inventory places, written by `06c_location_checks.py`; 120 were reviewed, and the list now holds 119, because Colfax no longer counts as operating in 1970) | The plant's location against imagery and historical sources |
 
 ## Columns
 
@@ -57,7 +57,7 @@ Three tables carry extra columns:
 
 ## How to record a check
 
-1. Open the candidates file in `results/` and pick a row. The queues are sorted with the largest capacity, or the largest distance, first. In the join queue, `check_first` marks the 160 joins to start with: the 100 largest, and 60 more drawn by capacity from the rest.
+1. Open the candidates file in `results/` and pick a row. The queues are sorted with the largest capacity, or the largest distance, first. In the join queue, `check_first` marks the joins to start with: the 100 largest, and 60 more drawn by capacity from the rest. Once 100 joins have been reviewed, it marks the reviewed ones.
 2. Check it against a source.
 3. Add or edit the row in the table here: copy the key exactly, set `review_status` to `reviewed`, and fill in the decision, the source and your name. For a spot check, make sure the values in the row are the ones you checked.
 4. Run the script that reads the table (`06_validation.py`, `06c_location_checks.py`, `01_build_plants.py` or `14b_figure_check.py`) and commit the table.

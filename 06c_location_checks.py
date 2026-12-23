@@ -12,6 +12,8 @@ Plant locations checked against records that do not come from EIA
     the others in strata of fuel and Census region, in proportion to stratum capacity and, within a stratum, with
     probability proportional to plant capacity (seed 1970). Decisions are recorded in review/location_review.csv
     (one row per plant, filled in by the reviewer, with corrected_lat and corrected_lon for a rejected location).
+    Once 100 or more plants have been reviewed, the reviewed plants stay the list and no new ones are drawn. A reviewed
+    plant that no longer operates in 1970, or that OpenStreetMap now places, leaves it.
 (3) Every plant operating in 1970 against the power plants mapped in OpenStreetMap (data_raw/osm/us_power_plants.geojson,
     an Overpass export of power=plant in the contiguous US, or the same export as Overpass JSON in us_power_plants.json;
     skipped if neither file is present). A plant is matched to an OpenStreetMap plant within 20 km that carries its
@@ -182,6 +184,9 @@ U['centre_or_flagged'] = U.coord_source.str.contains('centroid', na=False) | U.p
 U['stratum'] = U.fuel_group + ' / ' + U.region
 top = U.head(50).assign(selection='50 largest unmatched')
 rest = U.iloc[50:]
+rl = review_records.load('location_review', 'plant_id')
+kept = set(rl.plant_id[rl.review_status == 'reviewed'].astype(int)); keep = len(kept) >= 100     # a reviewed list is not drawn again
+if keep: print('reviewed plants no longer on the list:', sorted(kept - set(U.plant_id)))
 pri = rest[rest.centre_or_flagged].head(20).assign(selection='20 largest other unmatched at a county centre or flagged')
 rest = rest.drop(pri.index)
 C_h = rest.groupby('stratum').cap_1970_mw.sum()
@@ -196,6 +201,9 @@ for s_, k in n_h.items():
     pick = rng.choice(len(sub), size=int(k), replace=False, p=(sub.cap_1970_mw / sub.cap_1970_mw.sum()).values)
     drawn.append(sub.iloc[np.sort(pick)])
 drawn = pd.concat(drawn).assign(selection=DRAWN)
+if keep:
+    top, pri = top[top.plant_id.isin(kept)], pri[pri.plant_id.isin(kept)]
+    drawn = rest[rest.plant_id.isin(kept)].sort_values('stratum', kind='stable').assign(selection=DRAWN)
 smp = pd.concat([top, pri, drawn], ignore_index=True)
 smp['imagery_link'] = [f'https://www.google.com/maps/@{a:.5f},{b:.5f},1500m/data=!3m1!1e3' for a, b in zip(smp.lat, smp.lon)]
 smp = review_records.attach(smp, 'location_review', 'plant_id')
@@ -204,7 +212,7 @@ smp[['selection', 'stratum', 'plant_id', 'plant_name', 'state', 'county', 'fuel_
     + review_records.RECORD].round(4).to_csv(os.path.join(OUT, 'validation_location_sample_1970.csv'), index=False)
 print('location review of the 1970 check list:', review_records.tally(smp))
 print(smp.groupby('selection').agg(plants=('plant_id', 'size'), gw=('cap_1970_mw', lambda x: x.sum() / 1000)).round(2))
-print('draws by stratum:', n_h[n_h > 0].to_dict())
+print('plants of the drawn part by stratum:', drawn.groupby('stratum').size().to_dict())
 
 # ============ (4) the 1970 mean recalculated with the reviewed locations ============
 rec = review_records.load('location_review', 'plant_id')

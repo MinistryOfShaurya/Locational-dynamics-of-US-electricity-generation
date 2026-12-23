@@ -1,7 +1,7 @@
 """
 Tests of the shared helpers and of the generator joins.
 Run from the project folder:   python -m pytest tests   (or: python tests/test_common.py)
-The last test reads data_processed/unit_panel.parquet and is skipped when 01_build_plants.py has not been run.
+One test reads data_processed/unit_panel.parquet and is skipped when 01_build_plants.py has not been run.
 """
 import ast, os, sys
 import numpy as np, pandas as pd
@@ -99,7 +99,7 @@ def test_a_joined_unit_is_never_listed_twice_in_one_file():
         try:
             import pytest; pytest.skip('run 01_build_plants.py first')
         except ImportError:
-            print('skipped: run 01_build_plants.py first'); return
+            print('needs 01_build_plants.py to have run'); return 'skipped'
     p = pd.read_parquet(f, columns=['unit_id', 'obs_year', 'plant_id', 'gen_id'])
     n = p.drop_duplicates().groupby(['unit_id', 'obs_year']).size()
     assert (n == 1).all(), n[n > 1].head()
@@ -107,5 +107,11 @@ def test_a_joined_unit_is_never_listed_twice_in_one_file():
 
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_')]
-    for t in tests: t(); print('ok', t.__name__)
-    print(len(tests), 'tests passed')
+    skipped = 0
+    for t in tests:
+        try: r = t()
+        except BaseException as e:
+            if type(e).__name__ != 'Skipped': raise
+            r = 'skipped'
+        skipped += r == 'skipped'; print('skipped' if r == 'skipped' else 'ok', t.__name__)
+    print(len(tests) - skipped, 'tests passed,', skipped, 'skipped')

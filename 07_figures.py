@@ -202,7 +202,7 @@ ax.bar(x - w, [ac.km_fleet[f] for f in fuels], w, color=GREY, label='Operating f
 ax.bar(x, [ac.km_queue[f] for f in fuels], w, color=ACCENT, label='Active requests, end of 2025')
 ax.bar(x + w, [wd.km_queue[f] for f in fuels], w, color=ACCENT_LIGHT, label='Withdrawn requests')
 RA = pd.read_csv(os.path.join(OUT, 'c1_queue_vs_recent_additions.csv')).set_index('group')          # all resources together (16)
-ax.bar(x[-1] + 2 * w, RA.d_ua_county_centre['queue, operational'], w, color=TEAL, label='Requests that reached operation')
+ax.bar(x[-1] + 2 * w, RA.d_ua_county_centre['queue, operational 2011-2025'], w, color=TEAL, label='Requests that reached operation in 2011–2025')
 ax.bar(x[-1] + 3 * w, RA.d_ua_county_centre['opened 2011-2025'], w, color=OCHRE, label='Units that opened in 2011–2025')
 for i, f in enumerate(fuels):
     if f != 'all': ax.text(i, max(ac.km_fleet[f], ac.km_queue[f], wd.km_queue[f]) + 1.5, (f'{100 * ac.share_queue[f]:.0f}%' if ac.share_queue[f] >= 0.005 else '<1%'), ha='center', fontsize=6, va='bottom')

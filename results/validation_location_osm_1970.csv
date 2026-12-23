@@ -1,245 +1,245 @@
 plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,lon,d_ua_km,osm_match,osm_id,osm_name,osm_lat,osm_lon,osm_offset_km,nearest_osm_km,d_ua_osm_km
-1378,Paradise,KY,coal,2558.2,0.7202,EIA plant file,37.2608,-86.9783,50.8124,EIA code,way/602285071,TVA Paradise Combined Cycle Plant,37.2693,-86.9865,1.1912,0.4331,50.6036
-2500,Ravenswood,NY,oil,2309.5,0.6502,EIA plant file,40.7592,-73.9461,0.0,EIA code,way/240515268,Ravenswood Generating Station,40.76,-73.9456,0.1037,0.1037,0.0
-6163,Grand Coulee,WA,hydro,2280.0,0.6419,EIA plant file,47.9575,-118.9773,104.3718,EIA code,relation/898986,Grand Coulee Dam,47.9574,-118.9809,0.2668,0.2668,104.618
-2442,Four Corners,NM,coal,2269.8,0.639,EIA plant file,36.69,-108.4814,17.8407,EIA code,way/87263427,Four Corners Generating Station,36.6875,-108.4765,0.5163,0.5163,17.5119
-260,Dynegy Moss Landing Power Plant,CA,gas,2152.2,0.6059,EIA plant file,36.8048,-121.7822,9.1064,EIA code,way/643024351,Moss Landing Power Plant,36.8048,-121.778,0.3755,0.343,8.7371
-315,AES Alamitos LLC,CA,gas,2120.525,0.597,EIA plant file,33.7688,-118.1009,0.0,EIA code,way/27186594,Alamitos Generating Station,33.7665,-118.101,0.2596,0.1724,0.0
-2727,Marshall (NC),NC,coal,1996.0,0.5619,EIA plant file,35.5975,-80.9658,2.3272,EIA code,way/421376694,Marshall Steam Station,35.6086,-80.964,1.2457,1.2457,2.0257
-50,Widows Creek,AL,coal,1968.76,0.5542,EIA plant file,34.883,-85.7553,34.1769,no name match within 20 km,,,,,,18.1032,
-2693,Robert Moses Niagara,NY,hydro,1950.0,0.549,EIA plant file,43.1427,-79.0394,0.0,EIA code,way/111646277,Robert Moses Power Plant,43.1425,-79.0398,0.0438,0.0438,0.0288
-1743,St Clair,MI,coal,1929.106,0.5431,EIA plant file,42.7642,-82.4719,0.0,EIA code,way/418197246,Saint Clair Power Plant,42.7638,-82.4767,0.3934,0.3934,0.0
-3136,Keystone,PA,coal,1883.2,0.5302,EIA plant file,40.6604,-79.3411,18.0581,EIA code,way/64971452,Keystone Generating Station,40.6592,-79.3401,0.157,0.157,18.095
-3082,John Day,OR,hydro,1755.0,0.4941,EIA plant file,45.7164,-120.6941,88.4166,EIA code,way/419361408,John Day Powerhouse,45.7139,-120.6914,0.3476,0.3476,88.6495
-1379,Shawnee,KY,coal,1750.0,0.4927,EIA plant file,37.1517,-88.775,8.7573,EIA code,way/1246287257,Shawnee Fossil Plant,37.1485,-88.7782,0.4588,0.4588,8.6713
-3407,Kingston,TN,coal,1700.0,0.4786,EIA plant file,35.8992,-84.5194,16.2807,EIA code,relation/13749273,Kingston Steam Plant,35.9035,-84.5135,0.715,0.715,15.5686
-2866,W H Sammis,OH,coal,1680.5,0.4731,EIA plant file,40.5317,-80.6319,0.0,no name match within 20 km,,,,,,12.2389,
-8906,Astoria Generating Station,NY,oil,1626.0,0.4578,EIA plant file,40.7877,-73.9126,0.0,EIA code,way/588749771,Astoria Generating Station,40.7874,-73.9133,0.0696,0.0696,0.0
-400,Haynes,CA,gas,1606.0,0.4521,EIA plant file,33.7647,-118.0991,0.0,EIA code,way/27186609,Haynes Generating Station,33.7669,-118.0948,0.468,0.2591,0.0
-356,AES Redondo Beach LLC,CA,gas,1579.45,0.4446,EIA plant file,33.8504,-118.395,0.0,name candidate,way/448066895,Long Beach Generating Station,33.7641,-118.2267,18.2729,6.1606,0.0
-3140,Brunner Island,PA,coal,1566.98,0.4411,EIA plant file,40.0961,-76.6962,0.0,EIA code,way/168814620,Brunner Island Power Station,40.095,-76.6946,0.1875,0.1875,0.0
-3466,P H Robinson,TX,gas,1565.82,0.4408,EIA plant file,29.4867,-94.9794,1.0425,no name match within 20 km,,,,,,0.7573,
-709,Harllee Branch,GA,coal,1539.7,0.4335,EIA plant file,33.195,-83.2983,38.5884,no name match within 20 km,,,,,,9.2081,
-2872,Muskingum River,OH,coal,1529.606,0.4306,EIA plant file,39.5908,-81.6797,27.93,no name match within 20 km,,,,,,2.3223,
-3406,Johnsonville,TN,coal,1485.2,0.4181,EIA plant file,36.0278,-87.9861,70.5416,EIA code,way/158794201,Johnsonville Combustion Turbine Plant,36.0348,-87.9845,0.7954,0.7954,69.8947
-3797,Chesterfield,VA,coal,1484.94,0.418,EIA plant file,37.3822,-77.3833,0.0,EIA code,relation/8625752,Chesterfield Power Station,37.3775,-77.3767,0.7852,0.7852,0.0
-3921,Chief Joseph,WA,hydro,1412.32,0.3976,EIA plant file,47.9951,-119.6404,74.7763,EIA code,way/422748948,Chief Joseph Powerhouse,47.9954,-119.6415,0.0872,0.0872,74.7498
-47,Colbert,AL,coal,1350.0,0.3801,EIA plant file,34.7439,-87.8486,9.8254,EIA code,way/1270975089,Colbert Power Plant,34.7388,-87.8453,0.6408,0.6408,9.4827
-3122,Homer City Generating Station,PA,coal,1326.0,0.3733,EIA plant file,40.5128,-79.1961,16.6233,no name match within 20 km,,,,,,11.9241,
-384,Joliet 29,IL,coal,1320.0,0.3716,EIA plant file,41.4946,-88.1238,0.0,name candidate,relation/15627898,IKEA Joliet Rooftop PV System,41.4849,-88.0632,5.1694,4.7705,0.0
-876,Kincaid Generation LLC,IL,coal,1319.4,0.3714,EIA plant file,39.5906,-89.4964,15.5458,EIA code,way/421293282,Kincaid Power Station,39.5965,-89.4958,0.6621,0.6621,15.1763
+1378,Paradise,KY,coal,2558.2,0.72,EIA plant file,37.2608,-86.9783,50.8124,EIA code,way/602285071,TVA Paradise Combined Cycle Plant,37.2693,-86.9865,1.1912,0.4331,50.6036
+2500,Ravenswood,NY,oil,2309.5,0.65,EIA plant file,40.7592,-73.9461,0.0,EIA code,way/240515268,Ravenswood Generating Station,40.76,-73.9456,0.1037,0.1037,0.0
+6163,Grand Coulee,WA,hydro,2280.0,0.6417,EIA plant file,47.9575,-118.9773,104.3718,EIA code,relation/898986,Grand Coulee Dam,47.9574,-118.9809,0.2668,0.2668,104.618
+2442,Four Corners,NM,coal,2269.8,0.6388,EIA plant file,36.69,-108.4814,17.8407,EIA code,way/87263427,Four Corners Generating Station,36.6875,-108.4765,0.5163,0.5163,17.5119
+260,Dynegy Moss Landing Power Plant,CA,gas,2152.2,0.6057,EIA plant file,36.8048,-121.7822,9.1064,EIA code,way/643024351,Moss Landing Power Plant,36.8048,-121.778,0.3755,0.343,8.7371
+315,AES Alamitos LLC,CA,gas,2120.525,0.5968,EIA plant file,33.7688,-118.1009,0.0,EIA code,way/27186594,Alamitos Generating Station,33.7665,-118.101,0.2596,0.1724,0.0
+2727,Marshall (NC),NC,coal,1996.0,0.5618,EIA plant file,35.5975,-80.9658,2.3272,EIA code,way/421376694,Marshall Steam Station,35.6086,-80.964,1.2457,1.2457,2.0257
+50,Widows Creek,AL,coal,1968.76,0.5541,EIA plant file,34.883,-85.7553,34.1769,no name match within 20 km,,,,,,18.1032,
+2693,Robert Moses Niagara,NY,hydro,1950.0,0.5488,EIA plant file,43.1427,-79.0394,0.0,EIA code,way/111646277,Robert Moses Power Plant,43.1425,-79.0398,0.0438,0.0438,0.0288
+1743,St Clair,MI,coal,1929.106,0.5429,EIA plant file,42.7642,-82.4719,0.0,EIA code,way/418197246,Saint Clair Power Plant,42.7638,-82.4767,0.3934,0.3934,0.0
+3136,Keystone,PA,coal,1883.2,0.53,EIA plant file,40.6604,-79.3411,18.0581,EIA code,way/64971452,Keystone Generating Station,40.6592,-79.3401,0.157,0.157,18.095
+3082,John Day,OR,hydro,1755.0,0.4939,EIA plant file,45.7164,-120.6941,88.4166,EIA code,way/419361408,John Day Powerhouse,45.7139,-120.6914,0.3476,0.3476,88.6495
+1379,Shawnee,KY,coal,1750.0,0.4925,EIA plant file,37.1517,-88.775,8.7573,EIA code,way/1246287257,Shawnee Fossil Plant,37.1485,-88.7782,0.4588,0.4588,8.6713
+3407,Kingston,TN,coal,1700.0,0.4785,EIA plant file,35.8992,-84.5194,16.2807,EIA code,relation/13749273,Kingston Steam Plant,35.9035,-84.5135,0.715,0.715,15.5686
+2866,W H Sammis,OH,coal,1680.5,0.473,EIA plant file,40.5317,-80.6319,0.0,no name match within 20 km,,,,,,12.2389,
+8906,Astoria Generating Station,NY,oil,1626.0,0.4576,EIA plant file,40.7877,-73.9126,0.0,EIA code,way/588749771,Astoria Generating Station,40.7874,-73.9133,0.0696,0.0696,0.0
+400,Haynes,CA,gas,1606.0,0.452,EIA plant file,33.7647,-118.0991,0.0,EIA code,way/27186609,Haynes Generating Station,33.7669,-118.0948,0.468,0.2591,0.0
+356,AES Redondo Beach LLC,CA,gas,1579.45,0.4445,EIA plant file,33.8504,-118.395,0.0,name candidate,way/448066895,Long Beach Generating Station,33.7641,-118.2267,18.2729,6.1606,0.0
+3140,Brunner Island,PA,coal,1566.98,0.441,EIA plant file,40.0961,-76.6962,0.0,EIA code,way/168814620,Brunner Island Power Station,40.095,-76.6946,0.1875,0.1875,0.0
+3466,P H Robinson,TX,gas,1565.82,0.4407,EIA plant file,29.4867,-94.9794,1.0425,no name match within 20 km,,,,,,0.7573,
+709,Harllee Branch,GA,coal,1539.7,0.4333,EIA plant file,33.195,-83.2983,38.5884,no name match within 20 km,,,,,,9.2081,
+2872,Muskingum River,OH,coal,1529.606,0.4305,EIA plant file,39.5908,-81.6797,27.93,no name match within 20 km,,,,,,2.3223,
+3406,Johnsonville,TN,coal,1485.2,0.418,EIA plant file,36.0278,-87.9861,70.5416,EIA code,way/158794201,Johnsonville Combustion Turbine Plant,36.0348,-87.9845,0.7954,0.7954,69.8947
+3797,Chesterfield,VA,coal,1484.94,0.4179,EIA plant file,37.3822,-77.3833,0.0,EIA code,relation/8625752,Chesterfield Power Station,37.3775,-77.3767,0.7852,0.7852,0.0
+3921,Chief Joseph,WA,hydro,1412.32,0.3975,EIA plant file,47.9951,-119.6404,74.7763,EIA code,way/422748948,Chief Joseph Powerhouse,47.9954,-119.6415,0.0872,0.0872,74.7498
+47,Colbert,AL,coal,1350.0,0.38,EIA plant file,34.7439,-87.8486,9.8254,EIA code,way/1270975089,Colbert Power Plant,34.7388,-87.8453,0.6408,0.6408,9.4827
+3122,Homer City Generating Station,PA,coal,1326.0,0.3732,EIA plant file,40.5128,-79.1961,16.6233,no name match within 20 km,,,,,,11.9241,
+384,Joliet 29,IL,coal,1320.0,0.3715,EIA plant file,41.4946,-88.1238,0.0,name candidate,relation/15627898,IKEA Joliet Rooftop PV System,41.4849,-88.0632,5.1694,4.7705,0.0
+876,Kincaid Generation LLC,IL,coal,1319.4,0.3713,EIA plant file,39.5906,-89.4964,15.5458,EIA code,way/421293282,Kincaid Power Station,39.5965,-89.4958,0.6621,0.6621,15.1763
 2836,Avon Lake,OH,coal,1307.0,0.3679,EIA plant file,41.5045,-82.0546,0.0,no name match within 20 km,,,,,,19.1998,
-983,Clifty Creek,IN,coal,1303.56,0.367,EIA plant file,38.7378,-85.4206,36.062,EIA code,way/80362555,Clifty Creek Generating Station,38.739,-85.4173,0.3129,0.3129,36.2943
-153,Glen Canyon Dam,AZ,hydro,1288.184,0.3627,EIA plant file,36.9366,-111.4839,171.0389,EIA code,way/419361405,Glen Canyon Powerplant,36.9366,-111.4837,0.0124,0.0124,171.0512
-271,Pittsburg Power,CA,oil,1277.6,0.3597,EIA plant file,38.0392,-121.8945,0.0,name candidate,way/1148994856,Pittsburg Power Plant (decommissioned),38.0397,-121.8943,0.0581,0.0581,0.0
-3470,W A Parish,TX,gas,1271.72,0.358,EIA plant file,29.4828,-95.6311,5.286,EIA code,way/43706421,W. A. Parish Electric Generating Station,29.4777,-95.6326,0.5809,0.5809,5.5738
-884,Will County,IL,coal,1268.85,0.3572,EIA plant file,41.6334,-88.0629,0.3752,no name match within 20 km,,,,,,4.3293,
-228,Contra Costa,CA,gas,1268.8,0.3572,EIA plant file,38.0192,-121.7642,0.0,no name match within 20 km,,,,,,0.2773,
-617,Port Everglades,FL,oil,1268.35,0.3571,EIA plant file,26.0856,-80.1253,0.0,EIA code,way/542155046,Port Everglades Power Plant,26.0865,-80.1252,0.1013,0.1013,0.0
-3403,Gallatin (TN),TN,coal,1255.2,0.3534,EIA plant file,36.3156,-86.4006,4.0966,EIA code,relation/14226010,Gallatin Power Plant,36.3178,-86.4013,0.2531,0.2531,3.8824
-1402,Little Gypsy,LA,gas,1250.775,0.3521,EIA plant file,30.0051,-90.4617,0.0,EIA code,way/664019618,Little Gypsy Power Plant,30.0047,-90.462,0.0456,0.0456,0.0
-981,State Line Energy,IN,coal,1243.46,0.3501,EIA-860M inventory,41.7072,-87.5217,0.0,no name match within 20 km,,,,,,3.9413,
-2828,Cardinal,OH,coal,1230.4,0.3464,EIA plant file,40.2522,-80.6486,3.0916,EIA code,way/421339304,Cardinal Plant,40.2444,-80.6515,0.8973,0.8973,3.6423
-2403,PSEG Hudson Generating Station,NJ,coal,1229.68,0.3462,EIA plant file,40.7478,-74.0722,0.0,name candidate,relation/15687813,Hudson County Solar,40.7272,-74.1075,3.7524,1.4689,0.0
-2830,Walter C Beckjord,OH,coal,1221.3,0.3438,EIA plant file,38.9917,-84.2981,4.0683,none within 20 km,,,,,,,
-4041,South Oak Creek,WI,coal,1211.235,0.341,EIA plant file,42.8457,-87.8294,0.0,EIA code,way/362102766,Oak Creek Power Plant,42.8459,-87.8397,0.8405,0.1746,0.0
-883,Waukegan,IL,coal,1194.7,0.3363,EIA plant file,42.3833,-87.8133,0.0,EIA code,way/866708046,Waukegan NRG Energy Generating Station,42.3802,-87.8148,0.3614,0.3614,0.0
-3954,Mt Storm,WV,coal,1159.074,0.3263,EIA plant file,39.2008,-79.2636,68.0598,EIA code,way/839493843,Mount Storm Power Station,39.2015,-79.2679,0.3818,0.3818,67.7224
-2718,G G Allen,NC,coal,1155.0,0.3252,EIA plant file,35.1897,-81.0122,0.3837,no name match within 20 km,,,,,,5.303,
-3179,Hatfields Ferry Power Station,PA,coal,1152.0,0.3243,EIA plant file,39.8556,-79.9275,18.4972,no name match within 20 km,,,,,,0.9308,
-3943,FirstEnergy Fort Martin Power Station,WV,coal,1152.0,0.3243,EIA plant file,39.7108,-79.9275,2.5556,EIA code,way/96793997,Fort Martin Power Station,39.7132,-79.9265,0.2744,0.2744,2.806
-1619,Brayton Point,MA,coal,1135.62,0.3197,EIA plant file,41.7103,-71.1931,0.0,no name match within 20 km,,,,,,2.773,
-3895,The Dalles,OR,hydro,1120.0,0.3153,EIA plant file,45.614,-121.1346,91.4562,EIA code,way/422872608,The Dalles Powerhouse,45.6175,-121.1243,0.8916,0.8916,92.2699
+983,Clifty Creek,IN,coal,1303.56,0.3669,EIA plant file,38.7378,-85.4206,36.062,EIA code,way/80362555,Clifty Creek Generating Station,38.739,-85.4173,0.3129,0.3129,36.2943
+153,Glen Canyon Dam,AZ,hydro,1288.184,0.3626,EIA plant file,36.9366,-111.4839,171.0389,EIA code,way/419361405,Glen Canyon Powerplant,36.9366,-111.4837,0.0124,0.0124,171.0512
+271,Pittsburg Power,CA,oil,1277.6,0.3596,EIA plant file,38.0392,-121.8945,0.0,name candidate,way/1148994856,Pittsburg Power Plant (decommissioned),38.0397,-121.8943,0.0581,0.0581,0.0
+3470,W A Parish,TX,gas,1271.72,0.3579,EIA plant file,29.4828,-95.6311,5.286,EIA code,way/43706421,W. A. Parish Electric Generating Station,29.4777,-95.6326,0.5809,0.5809,5.5738
+884,Will County,IL,coal,1268.85,0.3571,EIA plant file,41.6334,-88.0629,0.3752,no name match within 20 km,,,,,,4.3293,
+228,Contra Costa,CA,gas,1268.8,0.3571,EIA plant file,38.0192,-121.7642,0.0,no name match within 20 km,,,,,,0.2773,
+617,Port Everglades,FL,oil,1268.35,0.357,EIA plant file,26.0856,-80.1253,0.0,EIA code,way/542155046,Port Everglades Power Plant,26.0865,-80.1252,0.1013,0.1013,0.0
+3403,Gallatin (TN),TN,coal,1255.2,0.3533,EIA plant file,36.3156,-86.4006,4.0966,EIA code,relation/14226010,Gallatin Power Plant,36.3178,-86.4013,0.2531,0.2531,3.8824
+1402,Little Gypsy,LA,gas,1250.775,0.352,EIA plant file,30.0051,-90.4617,0.0,EIA code,way/664019618,Little Gypsy Power Plant,30.0047,-90.462,0.0456,0.0456,0.0
+981,State Line Energy,IN,coal,1243.46,0.35,EIA-860M inventory,41.7072,-87.5217,0.0,no name match within 20 km,,,,,,3.9413,
+2828,Cardinal,OH,coal,1230.4,0.3463,EIA plant file,40.2522,-80.6486,3.0916,EIA code,way/421339304,Cardinal Plant,40.2444,-80.6515,0.8973,0.8973,3.6423
+2403,PSEG Hudson Generating Station,NJ,coal,1229.68,0.3461,EIA plant file,40.7478,-74.0722,0.0,name candidate,relation/15687813,Hudson County Solar,40.7272,-74.1075,3.7524,1.4689,0.0
+2830,Walter C Beckjord,OH,coal,1221.3,0.3437,EIA plant file,38.9917,-84.2981,4.0683,none within 20 km,,,,,,,
+4041,South Oak Creek,WI,coal,1211.235,0.3409,EIA plant file,42.8457,-87.8294,0.0,EIA code,way/362102766,Oak Creek Power Plant,42.8459,-87.8397,0.8405,0.1746,0.0
+883,Waukegan,IL,coal,1194.7,0.3362,EIA plant file,42.3833,-87.8133,0.0,EIA code,way/866708046,Waukegan NRG Energy Generating Station,42.3802,-87.8148,0.3614,0.3614,0.0
+3954,Mt Storm,WV,coal,1159.074,0.3262,EIA plant file,39.2008,-79.2636,68.0598,EIA code,way/839493843,Mount Storm Power Station,39.2015,-79.2679,0.3818,0.3818,67.7224
+2718,G G Allen,NC,coal,1155.0,0.3251,EIA plant file,35.1897,-81.0122,0.3837,no name match within 20 km,,,,,,5.303,
+3179,Hatfields Ferry Power Station,PA,coal,1152.0,0.3242,EIA plant file,39.8556,-79.9275,18.4972,no name match within 20 km,,,,,,0.9308,
+3943,FirstEnergy Fort Martin Power Station,WV,coal,1152.0,0.3242,EIA plant file,39.7108,-79.9275,2.5556,EIA code,way/96793997,Fort Martin Power Station,39.7132,-79.9265,0.2744,0.2744,2.806
+1619,Brayton Point,MA,coal,1135.62,0.3196,EIA plant file,41.7103,-71.1931,0.0,no name match within 20 km,,,,,,2.773,
+3895,The Dalles,OR,hydro,1120.0,0.3152,EIA plant file,45.614,-121.1346,91.4562,EIA code,way/422872608,The Dalles Powerhouse,45.6175,-121.1243,0.8916,0.8916,92.2699
 3938,Philip Sporn,WV,coal,1105.55,0.3112,EIA plant file,38.9669,-81.9231,35.8513,no name match within 20 km,,,,,,1.7,
 887,Joppa Steam,IL,coal,1100.25,0.3097,EIA plant file,37.2094,-88.8589,18.4037,no name match within 20 km,,,,,,9.8471,
-988,Tanners Creek,IN,coal,1100.1,0.3097,EIA plant file,39.0814,-84.8594,8.8251,no name match within 20 km,,,,,,1.2736,
-2107,Sioux,MO,coal,1099.6,0.3096,EIA plant file,38.9155,-90.2902,2.5384,EIA code,way/594614480,Ameren Sioux Power Plant,38.9146,-90.2898,0.1098,0.1098,2.6107
-1353,Big Sandy,KY,coal,1096.8,0.3088,EIA plant file,38.1707,-82.6176,17.5512,EIA code,way/157842436,Big Sandy Plant,38.1731,-82.6189,0.2856,0.2856,17.3107
+988,Tanners Creek,IN,coal,1100.1,0.3096,EIA plant file,39.0814,-84.8594,8.8251,no name match within 20 km,,,,,,1.2736,
+2107,Sioux,MO,coal,1099.6,0.3095,EIA plant file,38.9155,-90.2902,2.5384,EIA code,way/594614480,Ameren Sioux Power Plant,38.9146,-90.2898,0.1098,0.1098,2.6107
+1353,Big Sandy,KY,coal,1096.8,0.3087,EIA plant file,38.1707,-82.6176,17.5512,EIA code,way/157842436,Big Sandy Plant,38.1731,-82.6189,0.2856,0.2856,17.3107
 1745,Trenton Channel,MI,coal,1093.5,0.3078,EIA plant file,42.1217,-83.1808,0.0,name candidate,way/553651315,Trenton Channel Energy Center,42.1237,-83.1876,0.6015,0.6015,0.0
-2876,Kyger Creek,OH,coal,1086.3,0.3058,EIA plant file,38.9144,-82.1289,38.5547,EIA code,way/107015084,Kyger Creek Power Plant,38.9161,-82.1277,0.2192,0.2192,38.7096
-2712,Roxboro,NC,coal,1084.17,0.3052,EIA plant file,36.4833,-79.0731,39.9167,EIA code,relation/13244020,Roxboro Steam Electric Plant,36.4836,-79.073,0.0341,0.0341,39.9436
-26,E C Gaston,AL,coal,1082.05,0.3046,EIA plant file,33.2442,-86.4581,17.8146,EIA code,way/837679168,Earnest C Gaston Steam Plant,33.2422,-86.4602,0.2964,0.2964,17.7939
-1702,Dan E Karn,MI,coal,1074.0,0.3024,EIA plant file,43.645,-83.8401,0.8522,EIA code,way/207029038,D. E. Karn Generating Plant,43.6471,-83.8356,0.4338,0.4338,1.2803
+2876,Kyger Creek,OH,coal,1086.3,0.3057,EIA plant file,38.9144,-82.1289,38.5547,EIA code,way/107015084,Kyger Creek Power Plant,38.9161,-82.1277,0.2192,0.2192,38.7096
+2712,Roxboro,NC,coal,1084.17,0.3051,EIA plant file,36.4833,-79.0731,39.9167,EIA code,relation/13244020,Roxboro Steam Electric Plant,36.4836,-79.073,0.0341,0.0341,39.9436
+26,E C Gaston,AL,coal,1082.05,0.3045,EIA plant file,33.2442,-86.4581,17.8146,EIA code,way/837679168,Earnest C Gaston Steam Plant,33.2422,-86.4602,0.2964,0.2964,17.7939
+1702,Dan E Karn,MI,coal,1074.0,0.3023,EIA plant file,43.645,-83.8401,0.8522,EIA code,way/207029038,D. E. Karn Generating Plant,43.6471,-83.8356,0.4338,0.4338,1.2803
 259,Dynegy Morro Bay LLC,CA,gas,1056.2,0.2973,EIA plant file,35.3722,-120.8566,16.892,no name match within 20 km,,,,,,12.5742,
-331,Etiwanda Generating Station,CA,gas,1049.125,0.2954,EIA plant file,34.0912,-117.5266,0.0,name candidate,way/1072883371,Etiwanda Power Plant,34.1034,-117.5257,1.3622,0.6858,0.0
+331,Etiwanda Generating Station,CA,gas,1049.125,0.2953,EIA plant file,34.0912,-117.5266,0.0,name candidate,way/1072883371,Etiwanda Power Plant,34.1034,-117.5257,1.3622,0.6858,0.0
 869,Dresden Generating Station,IL,nuclear,1036.99,0.2919,EIA plant file,41.39,-88.27,1.2208,EIA code,way/43929754,Dresden Generating Station,41.3897,-88.2683,0.1413,0.1413,1.1586
-1363,Cane Run,KY,coal,1033.01,0.2908,EIA plant file,38.1831,-85.8892,0.0,EIA code,way/820090401,Cane Run Unit 7,38.1821,-85.8835,0.5063,0.5063,0.0
-154,Hoover Dam (NV),NV,hydro,1024.4,0.2884,EIA plant file,36.0155,-114.738,16.1895,EIA code,relation/1652352,Hoover Dam,36.016,-114.74,0.1851,0.1851,16.0104
-335,AES Huntington Beach LLC,CA,gas,1008.525,0.2839,EIA plant file,33.6439,-117.9792,0.0,EIA code,way/1270464988,AES Huntington Beach LLC,33.6444,-117.9787,0.0748,0.0748,0.0
+1363,Cane Run,KY,coal,1033.01,0.2907,EIA plant file,38.1831,-85.8892,0.0,EIA code,way/820090401,Cane Run Unit 7,38.1821,-85.8835,0.5063,0.5063,0.0
+154,Hoover Dam (NV),NV,hydro,1024.4,0.2883,EIA plant file,36.0155,-114.738,16.1895,EIA code,relation/1652352,Hoover Dam,36.016,-114.74,0.1851,0.1851,16.0104
+335,AES Huntington Beach LLC,CA,gas,1008.525,0.2838,EIA plant file,33.6439,-117.9792,0.0,EIA code,way/1270464988,AES Huntington Beach LLC,33.6444,-117.9787,0.0748,0.0748,0.0
 330,El Segundo Power,CA,gas,996.5,0.2805,EIA plant file,33.9098,-118.4242,0.0,name candidate,way/26663611,El Segundo Energy Center,33.9085,-118.4237,0.1551,0.1551,0.0
 1394,Willow Glen,LA,gas,994.4,0.2799,EIA plant file,30.2743,-91.1164,0.9537,no name match within 20 km,,,,,,4.996,
+2398,Bergen Generating Station,NJ,gas,994.242,0.2798,EIA plant file,40.8375,-74.0244,0.0,EIA code,way/95782347,Bergen Generating Station,40.8375,-74.0237,0.0594,0.0594,0.0
 3084,McNary,OR,hydro,990.5,0.2788,EIA plant file,45.9402,-119.2988,24.9582,EIA code,way/422872606,McNary Powerhouse,45.9339,-119.2976,0.7042,0.0295,25.6546
-3393,Allen Steam Plant,TN,coal,990.0,0.2787,EIA plant file,35.0741,-90.1487,1.5142,EIA code,relation/14260731,Thomas H. Allen Power Plant,35.0687,-90.1434,0.7694,0.707,1.8412
+3393,Allen Steam Plant,TN,coal,990.0,0.2786,EIA plant file,35.0741,-90.1487,1.5142,EIA code,relation/14260731,Thomas H. Allen Power Plant,35.0687,-90.1434,0.7694,0.707,1.8412
 3453,Mountain Creek,TX,gas,989.791,0.2786,EIA plant file,32.7231,-96.9358,0.2832,EIA code,way/29186062,Mountain Creek Generating Station,32.7252,-96.9364,0.2386,0.0383,0.4919
-1393,R S Nelson,LA,gas,982.2,0.2765,EIA plant file,30.2844,-93.2911,1.5132,EIA code,way/510819998,Roy S. Nelson Generating Plant,30.285,-93.2933,0.2241,0.2241,1.4375
-3,Barry,AL,coal,982.0,0.2765,EIA plant file,31.0069,-88.0103,11.7791,EIA code,relation/15553278,Barry Electric Generating Plant,30.9984,-88.0052,1.0685,1.0685,10.945
+1393,R S Nelson,LA,gas,982.2,0.2764,EIA plant file,30.2844,-93.2911,1.5132,EIA code,way/510819998,Roy S. Nelson Generating Plant,30.285,-93.2933,0.2241,0.2241,1.4375
+3,Barry,AL,coal,982.0,0.2764,EIA plant file,31.0069,-88.0103,11.7791,EIA code,relation/15553278,Barry Electric Generating Plant,30.9984,-88.0052,1.0685,1.0685,10.945
 2411,Sewaren,NJ,oil,965.25,0.2717,EIA plant file,40.5558,-74.2469,0.0,EIA code,way/666943318,PSEG Sewaren Generating Station,40.5569,-74.2476,0.139,0.139,0.0
-628,Crystal River,FL,coal,964.35,0.2715,EIA plant file,28.9656,-82.6977,14.5517,EIA code,relation/11777467,Crystal River Power Plant,28.9618,-82.6912,0.7563,0.7563,14.2221
+628,Crystal River,FL,coal,964.35,0.2714,EIA plant file,28.9656,-82.6977,14.5517,EIA code,relation/11777467,Crystal River Power Plant,28.9618,-82.6912,0.7563,0.7563,14.2221
 1409,Michoud,LA,gas,959.25,0.27,EIA plant file,30.0081,-89.9372,0.0,no name match within 20 km,,,,,,0.4947,
 2404,Kearny,NJ,oil,959.194,0.27,EIA plant file,40.7373,-74.0965,0.0,EIA code,way/39836037,Kearny Generating Station,40.7373,-74.0988,0.1953,0.1953,0.0
 3459,Sabine,TX,gas,952.1,0.268,EIA plant file,30.0242,-93.878,4.8929,EIA code,way/422852282,Sabine Power Plant,30.023,-93.8769,0.1655,0.1655,4.7725
 3396,Bull Run,TN,coal,950.0,0.2674,EIA plant file,36.0211,-84.1567,0.0,no name match within 20 km,,,,,,7.9019,
-3118,Conemaugh,PA,coal,947.2,0.2667,EIA plant file,40.3842,-79.0611,9.5515,EIA code,way/168814624,Conemaugh Generating Station,40.3845,-79.0638,0.233,0.233,9.7752
+3118,Conemaugh,PA,coal,947.2,0.2666,EIA plant file,40.3842,-79.0611,9.5515,EIA code,way/168814624,Conemaugh Generating Station,40.3845,-79.0638,0.233,0.233,9.7752
 1740,River Rouge,MI,coal,944.232,0.2658,EIA plant file,42.2739,-83.1119,0.0,no name match within 20 km,,,,,,0.7837,
-2951,Horseshoe Lake,OK,gas,943.425,0.2656,EIA plant file,35.5087,-97.1797,4.2619,EIA code,relation/13622192,Horseshoe Lake Power Plant,35.51,-97.1792,0.1561,0.1561,4.4011
-2490,Arthur Kill Generating Station,NY,oil,928.0,0.2613,EIA plant file,40.5916,-74.2,0.0,EIA code,way/996660335,Arthur Kill Power Plant,40.5913,-74.2007,0.0609,0.0609,0.0
-173,Robert E Ritchie,AR,gas,923.15,0.2599,EIA plant file,34.4629,-90.5987,65.5155,no name match within 20 km,,,,,,13.5677,
-2104,Meramec,MO,coal,923.04,0.2599,EIA plant file,38.4017,-90.3358,0.1139,EIA code,way/166834583,Meramec Energy Center,38.4036,-90.3391,0.3623,0.3623,0.0
+2951,Horseshoe Lake,OK,gas,943.425,0.2655,EIA plant file,35.5087,-97.1797,4.2619,EIA code,relation/13622192,Horseshoe Lake Power Plant,35.51,-97.1792,0.1561,0.1561,4.4011
+2490,Arthur Kill Generating Station,NY,oil,928.0,0.2612,EIA plant file,40.5916,-74.2,0.0,EIA code,way/996660335,Arthur Kill Power Plant,40.5913,-74.2007,0.0609,0.0609,0.0
+173,Robert E Ritchie,AR,gas,923.15,0.2598,EIA plant file,34.4629,-90.5987,65.5155,no name match within 20 km,,,,,,13.5677,
+2104,Meramec,MO,coal,923.04,0.2598,EIA plant file,38.4017,-90.3358,0.1139,EIA code,way/166834583,Meramec Energy Center,38.4036,-90.3391,0.3623,0.3623,0.0
 2694,Robert Moses Power Dam,NY,hydro,912.0,0.2567,EIA plant file,45.0038,-74.7994,124.7596,EIA code,way/418179055,St. Lawrence-Franklin D. Roosevelt Power Project,45.0051,-74.7976,0.1978,0.1978,124.9546
 2079,Hawthorn,MO,coal,908.088,0.2556,EIA plant file,39.1306,-94.4778,0.0,EIA code,way/449938178,Hawthorn Station,39.1281,-94.4798,0.3309,0.3309,0.0
-8902,Hoover Dam (AZ),AZ,hydro,906.8,0.2553,EIA plant file,36.0155,-114.738,16.1895,EIA code,relation/1652352,Hoover Dam,36.016,-114.74,0.1851,0.1851,16.0104
-867,Crawford,IL,coal,905.12,0.2548,EIA plant file,41.8285,-87.7229,0.0,no name match within 20 km,,,,,,1.6253,
-3612,V H Braunig,TX,gas,894.0,0.2517,EIA plant file,29.2567,-98.3825,5.6936,EIA code,way/1063095227,Braunig Power Station,29.2576,-98.3812,0.1648,0.1648,5.6075
-886,Fisk Street,IL,coal,886.082,0.2495,EIA plant file,41.8508,-87.6533,0.0,EIA code,way/157657590,Fisk Street Generating Station,41.8503,-87.6551,0.1562,0.1562,0.0
-3468,Sam Bertron,TX,gas,875.26,0.2464,EIA plant file,29.7268,-95.0598,0.0,no name match within 20 km,,,,,,2.4137,
-1010,Wabash River,IN,coal,868.5,0.2445,EIA plant file,39.53,-87.4247,1.6577,name candidate,way/1083014888,Wabash Valley Power IGCC,39.5324,-87.4262,0.2934,0.2934,1.857
-2496,Hudson Avenue,NY,oil,865.896,0.2438,EIA plant file,40.7052,-73.9807,0.0,name candidate,relation/15687813,Hudson County Solar,40.7272,-74.1075,10.9634,0.7519,0.0
-604,Buzzard Point,DC,oil,852.0,0.2399,EIA-860M inventory,38.8678,-77.0117,0.0,no name match within 20 km,,,,,,0.8073,
+8902,Hoover Dam (AZ),AZ,hydro,906.8,0.2552,EIA plant file,36.0155,-114.738,16.1895,EIA code,relation/1652352,Hoover Dam,36.016,-114.74,0.1851,0.1851,16.0104
+867,Crawford,IL,coal,905.12,0.2547,EIA plant file,41.8285,-87.7229,0.0,no name match within 20 km,,,,,,1.6253,
+3612,V H Braunig,TX,gas,894.0,0.2516,EIA plant file,29.2567,-98.3825,5.6936,EIA code,way/1063095227,Braunig Power Station,29.2576,-98.3812,0.1648,0.1648,5.6075
+886,Fisk Street,IL,coal,886.082,0.2494,EIA plant file,41.8508,-87.6533,0.0,EIA code,way/157657590,Fisk Street Generating Station,41.8503,-87.6551,0.1562,0.1562,0.0
+3468,Sam Bertron,TX,gas,875.26,0.2463,EIA plant file,29.7268,-95.0598,0.0,no name match within 20 km,,,,,,2.4137,
+1010,Wabash River,IN,coal,868.5,0.2444,EIA plant file,39.53,-87.4247,1.6577,name candidate,way/1083014888,Wabash Valley Power IGCC,39.5324,-87.4262,0.2934,0.2934,1.857
+2496,Hudson Avenue,NY,oil,865.896,0.2437,EIA plant file,40.7052,-73.9807,0.0,name candidate,relation/15687813,Hudson County Solar,40.7272,-74.1075,10.9634,0.7519,0.0
+604,Buzzard Point,DC,oil,852.0,0.2398,EIA-860M inventory,38.8678,-77.0117,0.0,no name match within 20 km,,,,,,0.8073,
 3492,Morgan Creek,TX,gas,848.027,0.2387,EIA plant file,32.3358,-100.9156,96.4376,EIA code,relation/6746717,Morgan Creek Power Plant,32.3338,-100.9144,0.2506,0.2506,96.1871
 3888,Wanapum,WA,hydro,831.25,0.234,EIA plant file,46.8731,-119.9703,43.8083,EIA code,way/419361416,Wanapum Powerhouse,46.8757,-119.971,0.2933,0.2933,43.8971
-2549,C R Huntley Generating Station,NY,coal,828.7,0.2333,EIA plant file,42.97,-78.93,0.0,no name match within 20 km,,,,,,1.0249,
+2549,C R Huntley Generating Station,NY,coal,828.7,0.2332,EIA plant file,42.97,-78.93,0.0,no name match within 20 km,,,,,,1.0249,
 621,Turkey Point,FL,gas,817.85,0.2302,EIA plant file,25.4356,-80.3308,7.0858,EIA code,way/116686106,Turkey Point Nuclear Generating Station,25.4349,-80.3326,0.1968,0.1968,7.0193
-3803,Chesapeake,VA,coal,812.391,0.2287,EIA plant file,36.7711,-76.3019,0.0,name candidate,relation/20028644,Chesapeake Solar Project,36.6808,-76.2994,10.0462,0.9646,1.245
-609,Cape Canaveral,FL,oil,804.1,0.2264,EIA plant file,28.4698,-80.7644,0.0,EIA code,way/419594707,Cape Canaveral Power Plant,28.4695,-80.7634,0.1008,0.1008,0.0
+3803,Chesapeake,VA,coal,812.391,0.2286,EIA plant file,36.7711,-76.3019,0.0,name candidate,relation/20028644,Chesapeake Solar Project,36.6808,-76.2994,10.0462,0.9646,1.245
+609,Cape Canaveral,FL,oil,804.1,0.2263,EIA plant file,28.4698,-80.7644,0.0,EIA code,way/419594707,Cape Canaveral Power Plant,28.4695,-80.7634,0.1008,0.1008,0.0
 708,Hammond,GA,coal,800.0,0.2252,EIA plant file,34.2528,-85.3456,0.0,no name match within 20 km,,,,,,1.6813,
 3164,Muddy Run,PA,storage,800.0,0.2252,EIA plant file,39.8076,-76.2993,15.7667,EIA code,way/419361411,Muddy Run Pumped Storage Facility,39.8076,-76.2993,0.0056,0.0056,15.7716
 3405,John Sevier,TN,coal,800.0,0.2252,EIA plant file,36.3767,-82.9639,22.6504,EIA code,way/108805167,John Sevier Combined Cycle Plant,36.3747,-82.9651,0.2481,0.2481,22.4342
 3928,Hanford Gen Project,WA,nuclear,800.0,0.2252,county pop-weighted centroid (2020),46.2299,-119.2767,0.0,no name match within 20 km,,,,,,14.5816,
-2516,Northport,NY,oil,790.18,0.2225,EIA plant file,40.9236,-73.3423,0.0,EIA code,way/49392092,Northport Power Station,40.9226,-73.3415,0.1315,0.1315,0.0
-3887,Priest Rapids,WA,hydro,788.5,0.222,EIA plant file,46.6451,-119.908,38.3483,EIA code,way/422872607,Priest Rapids Powerhouse,46.6452,-119.9083,0.0224,0.0224,38.328
+2516,Northport,NY,oil,790.18,0.2224,EIA plant file,40.9236,-73.3423,0.0,EIA code,way/49392092,Northport Power Station,40.9226,-73.3415,0.1315,0.1315,0.0
+3887,Priest Rapids,WA,hydro,788.5,0.2219,EIA plant file,46.6451,-119.908,38.3483,EIA code,way/422872607,Priest Rapids Powerhouse,46.6452,-119.9083,0.0224,0.0224,38.328
 3161,Eddystone Generating Station,PA,coal,786.9,0.2215,EIA plant file,39.858,-75.323,0.0,EIA code,way/539131523,Eddystone Generating Station,39.8595,-75.3264,0.3352,0.3352,0.0
 3356,Oahe,SD,hydro,784.0,0.2207,EIA plant file,44.4504,-100.3866,221.3421,EIA code,way/40155447,Oahe Powerhouse,44.4503,-100.3874,0.0667,0.0667,221.2755
 3508,Valley (TX),TX,gas,779.49,0.2194,EIA plant file,33.6281,-96.3676,17.8192,no name match within 20 km,,,,,,2.0681,
 3883,Rocky Reach,WA,hydro,778.05,0.219,EIA plant file,47.5336,-120.2953,4.9836,EIA code,way/419361414,Rocky Reach Powerhouse,47.5323,-120.2974,0.2193,0.2193,4.8333
-3886,Wells,WA,hydro,774.0,0.2179,EIA plant file,47.9469,-119.8653,60.2302,EIA code,way/57871388,Wells Dam,47.947,-119.8651,0.0182,0.0182,60.248
+3886,Wells,WA,hydro,774.0,0.2178,EIA plant file,47.9469,-119.8653,60.2302,EIA code,way/57871388,Wells Dam,47.947,-119.8651,0.0182,0.0182,60.248
 2408,PSEG Mercer Generating Station,NJ,coal,768.0,0.2162,EIA plant file,40.1792,-74.7339,0.0,name candidate,way/521952488,Mercer County Community College,40.256,-74.6461,11.3373,3.4314,0.9345
 8,Gorgas,AL,coal,765.9,0.2156,EIA plant file,33.6443,-87.1965,17.2898,no name match within 20 km,,,,,,12.5051,
-3460,Cedar Bayou,TX,gas,765.0,0.2154,EIA plant file,29.75,-94.9256,0.0,EIA code,way/39979635,Cedar Bayou Station,29.75,-94.9238,0.1757,0.1757,0.0
+3460,Cedar Bayou,TX,gas,765.0,0.2153,EIA plant file,29.75,-94.9256,0.0,EIA code,way/39979635,Cedar Bayou Station,29.75,-94.9238,0.1757,0.1757,0.0
 6705,Warrick,IN,coal,755.0,0.2125,EIA plant file,37.915,-87.3328,3.2419,EIA code,way/516455189,Warrick Power Plant,37.9209,-87.3369,0.7473,0.7473,2.4932
-170,Lake Catherine,AR,gas,752.0,0.2117,EIA plant file,34.4341,-92.9049,3.5234,EIA code,way/931807086,Lake Catherine Power Plant,34.4345,-92.9031,0.1726,0.1726,3.6034
-1571,Chalk Point LLC,MD,coal,744.0,0.2095,EIA plant file,38.5444,-76.6861,15.5346,EIA code,way/936900873,Chalk Point Generating Station,38.5461,-76.688,0.2525,0.2525,15.3359
-65285,Chalk Point Steam,MD,coal,744.0,0.2095,EIA plant file,38.5444,-76.6861,15.5346,name candidate,way/936900873,Chalk Point Generating Station,38.5461,-76.688,0.2525,0.2525,15.3359
-619,Riviera,FL,gas,739.54,0.2082,EIA plant file,26.7653,-80.0525,0.0,EIA code,way/48914639,Riviera Power Plant,26.7646,-80.0527,0.0849,0.0849,0.0
-1589,New Boston Generating Station,MA,oil,736.334,0.2073,EIA plant file,42.3392,-71.0353,0.0,name candidate,way/1147239896,Boston Scientific Solar,42.2932,-71.0341,5.1122,0.3165,0.0
-994,AES Petersburg,IN,coal,732.69,0.2063,EIA plant file,38.5281,-87.2525,49.5561,EIA code,way/421287651,Petersburg Generating Station,38.5268,-87.2526,0.1476,0.1476,49.4176
-2502,Waterside,NY,gas,726.3,0.2045,EIA plant file,40.7533,-73.9758,0.0,no name match within 20 km,,,,,,2.11,
+170,Lake Catherine,AR,gas,752.0,0.2116,EIA plant file,34.4341,-92.9049,3.5234,EIA code,way/931807086,Lake Catherine Power Plant,34.4345,-92.9031,0.1726,0.1726,3.6034
+1571,Chalk Point LLC,MD,coal,744.0,0.2094,EIA plant file,38.5444,-76.6861,15.5346,EIA code,way/936900873,Chalk Point Generating Station,38.5461,-76.688,0.2525,0.2525,15.3359
+65285,Chalk Point Steam,MD,coal,744.0,0.2094,EIA plant file,38.5444,-76.6861,15.5346,name candidate,way/936900873,Chalk Point Generating Station,38.5461,-76.688,0.2525,0.2525,15.3359
+619,Riviera,FL,gas,739.54,0.2081,EIA plant file,26.7653,-80.0525,0.0,EIA code,way/48914639,Riviera Power Plant,26.7646,-80.0527,0.0849,0.0849,0.0
+1589,New Boston Generating Station,MA,oil,736.334,0.2072,EIA plant file,42.3392,-71.0353,0.0,name candidate,way/1147239896,Boston Scientific Solar,42.2932,-71.0341,5.1122,0.3165,0.0
+994,AES Petersburg,IN,coal,732.69,0.2062,EIA plant file,38.5281,-87.2525,49.5561,EIA code,way/421287651,Petersburg Generating Station,38.5268,-87.2526,0.1476,0.1476,49.4176
+2502,Waterside,NY,gas,726.3,0.2044,EIA plant file,40.7533,-73.9758,0.0,no name match within 20 km,,,,,,2.11,
 613,Lauderdale,FL,gas,723.236,0.2036,EIA plant file,26.0686,-80.1984,0.0,EIA code,way/1266966812,Lauderdale Power Plant,26.074,-80.1959,0.6503,0.0641,0.0
 469,Cherokee,CO,coal,715.5,0.2014,EIA plant file,39.8073,-104.9645,0.0,EIA code,way/66366108,Cherokee Generating Station,39.8082,-104.9641,0.1079,0.1079,0.0
-3504,Stryker Creek,TX,gas,713.48,0.2009,EIA plant file,31.9398,-94.9898,40.0054,EIA code,way/544828059,Stryker Creek Power Plant,31.9407,-94.9921,0.2343,0.2343,39.7808
-3775,Clinch River,VA,coal,712.5,0.2006,EIA plant file,36.9333,-82.1997,27.4449,EIA code,way/454531873,Clinch River Power Plant,36.9293,-82.1987,0.4554,0.4554,27.0264
-3947,Kammer,WV,coal,712.5,0.2006,EIA plant file,39.8461,-80.8186,13.5026,no name match within 20 km,,,,,,1.597,
+3504,Stryker Creek,TX,gas,713.48,0.2008,EIA plant file,31.9398,-94.9898,40.0054,EIA code,way/544828059,Stryker Creek Power Plant,31.9407,-94.9921,0.2343,0.2343,39.7808
+3775,Clinch River,VA,coal,712.5,0.2005,EIA plant file,36.9333,-82.1997,27.4449,EIA code,way/454531873,Clinch River Power Plant,36.9293,-82.1987,0.4554,0.4554,27.0264
+3947,Kammer,WV,coal,712.5,0.2005,EIA plant file,39.8461,-80.8186,13.5026,no name match within 20 km,,,,,,1.597,
 2732,Riverbend,NC,coal,711.2,0.2002,EIA plant file,35.36,-80.9742,0.0,no name match within 20 km,,,,,,3.0842,
-3454,North Lake,TX,gas,708.605,0.1995,EIA plant file,32.9506,-96.975,0.0,no name match within 20 km,,,,,,8.4111,
+3454,North Lake,TX,gas,708.605,0.1994,EIA plant file,32.9506,-96.975,0.0,no name match within 20 km,,,,,,8.4111,
 881,Ridgeland,IL,oil,692.0,0.1948,county pop-weighted centroid (2020),41.8695,-87.758,0.0,no name match within 20 km,,,,,,0.1922,
 7873,H L Culbreath Bayside Power Station,FL,coal,684.86,0.1928,EIA plant file,27.9072,-82.4231,0.0,EIA code,relation/6284874,H.L. Culbreath Bayside Power Station,27.9072,-82.4177,0.5262,0.5262,0.0
-568,Bridgeport Station,CT,coal,679.136,0.1912,EIA plant file,41.1706,-73.1844,0.0,EIA code,way/872797848,Bridgeport Harbor Station,41.1698,-73.1818,0.239,0.1507,0.0
-1710,J H Campbell,MI,coal,670.6,0.1888,EIA plant file,42.9103,-86.2007,0.9422,EIA code,way/989033017,J. H. Campbell Generating Complex,42.9117,-86.2058,0.4385,0.4385,1.185
-2398,Bergen Generating Station,NJ,gas,669.026,0.1883,EIA plant file,40.8375,-74.0244,0.0,EIA code,way/95782347,Bergen Generating Station,40.8375,-74.0237,0.0594,0.0594,0.0
+568,Bridgeport Station,CT,coal,679.136,0.1911,EIA plant file,41.1706,-73.1844,0.0,EIA code,way/872797848,Bridgeport Harbor Station,41.1698,-73.1818,0.239,0.1507,0.0
+1710,J H Campbell,MI,coal,670.6,0.1887,EIA plant file,42.9103,-86.2007,0.9422,EIA code,way/989033017,J. H. Campbell Generating Complex,42.9117,-86.2058,0.4385,0.4385,1.185
 566,Millstone,CT,nuclear,661.5,0.1862,EIA plant file,41.3107,-72.1677,0.0,EIA code,way/43103844,Millstone Nuclear Power Plant,41.3125,-72.168,0.2011,0.2011,0.0
 2878,FirstEnergy Bay Shore,OH,coal,655.475,0.1845,EIA plant file,41.6917,-83.4378,0.0,EIA code,way/733092423,Bay Shore Generating Facility,41.6903,-83.437,0.1672,0.1672,0.0
-995,Bailly,IN,coal,653.1,0.1839,EIA plant file,41.645,-87.1225,0.0,no name match within 20 km,,,,,,1.7267,
-3471,Webster,TX,gas,651.36,0.1834,EIA plant file,29.5258,-95.1081,0.0,no name match within 20 km,,,,,,3.8587,
-641,Gulf Clean Energy Center,FL,coal,651.0,0.1833,EIA plant file,30.5661,-87.2244,1.2365,EIA code,way/92357950,Gulf Clean Energy Center,30.564,-87.2256,0.2593,0.2593,1.0477
+995,Bailly,IN,coal,653.1,0.1838,EIA plant file,41.645,-87.1225,0.0,no name match within 20 km,,,,,,1.7267,
+3471,Webster,TX,gas,651.36,0.1833,EIA plant file,29.5258,-95.1081,0.0,no name match within 20 km,,,,,,3.8587,
+641,Gulf Clean Energy Center,FL,coal,651.0,0.1832,EIA plant file,30.5661,-87.2244,1.2365,EIA code,way/92357950,Gulf Clean Energy Center,30.564,-87.2256,0.2593,0.2593,1.0477
 898,Wood River,IL,coal,650.1,0.183,EIA plant file,38.8639,-90.1347,0.0,no name match within 20 km,,,,,,2.914,
-2388,Oyster Creek,NJ,nuclear,650.0,0.183,EIA plant file,39.8143,-74.2062,0.0,no name match within 20 km,,,,,,0.4195,
-2589,Nine Mile Point Nuclear Station,NY,nuclear,646.75,0.1821,EIA plant file,43.5211,-76.41,29.4739,EIA code,way/161552118,Nine Mile Point Nuclear Generating Station,43.5206,-76.4082,0.1556,0.1556,29.3366
-2291,North Omaha,NE,coal,644.7,0.1815,EIA plant file,41.3291,-95.9447,0.0,EIA code,way/1086303445,North Omaha Power Station,41.3309,-95.9464,0.248,0.0798,0.0
-437,Edward C Hyatt,CA,hydro,644.25,0.1814,EIA plant file,39.543,-121.4922,27.6049,EIA code,way/474922237,Edward Hyatt Powerplant,39.5357,-121.4795,1.3573,1.2595,28.9566
+2388,Oyster Creek,NJ,nuclear,650.0,0.1829,EIA plant file,39.8143,-74.2062,0.0,no name match within 20 km,,,,,,0.4195,
+2589,Nine Mile Point Nuclear Station,NY,nuclear,646.75,0.182,EIA plant file,43.5211,-76.41,29.4739,EIA code,way/161552118,Nine Mile Point Nuclear Generating Station,43.5206,-76.4082,0.1556,0.1556,29.3366
+2291,North Omaha,NE,coal,644.7,0.1814,EIA plant file,41.3291,-95.9447,0.0,EIA code,way/1086303445,North Omaha Power Station,41.3309,-95.9464,0.248,0.0798,0.0
+437,Edward C Hyatt,CA,hydro,644.25,0.1813,EIA plant file,39.543,-121.4922,27.6049,EIA code,way/474922237,Edward Hyatt Powerplant,39.5357,-121.4795,1.3573,1.2595,28.9566
 1573,Morgantown Generating Plant,MD,coal,644.0,0.1813,EIA plant file,38.3592,-76.9767,21.3862,EIA code,relation/1020510,Morgantown Generating Station,38.3596,-76.9727,0.3485,0.3485,21.2768
-1554,Herbert A Wagner,MD,coal,643.854,0.1813,EIA plant file,39.1781,-76.5268,0.0,EIA code,way/62142182,Herbert A. Wagner Generating Station,39.182,-76.5308,0.5497,0.5497,0.0
-2963,Northeastern,OK,gas,642.5,0.1809,EIA plant file,36.4317,-95.7008,12.8953,EIA code,way/425144298,Northeastern Power Station,36.4228,-95.7007,0.9913,0.9913,12.0848
-1720,J C Weadock,MI,coal,635.1,0.1788,EIA plant file,43.6399,-83.8447,0.4138,no name match within 20 km,,,,,,1.0884,
-646,F J Gannon,FL,coal,635.02,0.1788,EIA plant file,27.9072,-82.4231,0.0,no name match within 20 km,,,,,,0.5218,
+1554,Herbert A Wagner,MD,coal,643.854,0.1812,EIA plant file,39.1781,-76.5268,0.0,EIA code,way/62142182,Herbert A. Wagner Generating Station,39.182,-76.5308,0.5497,0.5497,0.0
+2963,Northeastern,OK,gas,642.5,0.1808,EIA plant file,36.4317,-95.7008,12.8953,EIA code,way/425144298,Northeastern Power Station,36.4228,-95.7007,0.9913,0.9913,12.0848
+1720,J C Weadock,MI,coal,635.1,0.1787,EIA plant file,43.6399,-83.8447,0.4138,no name match within 20 km,,,,,,1.0884,
+646,F J Gannon,FL,coal,635.02,0.1787,EIA plant file,27.9072,-82.4231,0.0,no name match within 20 km,,,,,,0.5218,
 3490,Graham,TX,gas,634.775,0.1787,EIA plant file,33.1344,-98.6117,76.9613,EIA code,way/931194662,Graham Gas Power Plant,33.1356,-98.612,0.132,0.132,76.836
-6433,Boundary,WA,hydro,634.6,0.1787,EIA plant file,48.9871,-117.3478,127.3133,EIA code,way/419361400,Boundary Dam Powerhouse,48.9879,-117.3509,0.2399,0.2399,127.3957
-2406,PSEG Linden Generating Station,NJ,oil,633.238,0.1783,EIA plant file,40.6217,-74.2072,0.0,EIA code,way/378250807,Linden Generating Station,40.6235,-74.2096,0.2887,0.2887,0.0
-1588,Mystic,MA,oil,632.95,0.1782,EIA plant file,42.3908,-71.0675,0.0,no name match within 20 km,,,,,,0.2948,
+6433,Boundary,WA,hydro,634.6,0.1786,EIA plant file,48.9871,-117.3478,127.3133,EIA code,way/419361400,Boundary Dam Powerhouse,48.9879,-117.3509,0.2399,0.2399,127.3957
+2406,PSEG Linden Generating Station,NJ,oil,633.238,0.1782,EIA plant file,40.6217,-74.2072,0.0,EIA code,way/378250807,Linden Generating Station,40.6235,-74.2096,0.2887,0.2887,0.0
+1588,Mystic,MA,oil,632.95,0.1781,EIA plant file,42.3908,-71.0675,0.0,no name match within 20 km,,,,,,0.2948,
 3131,Shawville,PA,coal,631.0,0.1776,EIA plant file,41.0676,-78.3662,42.3742,EIA code,relation/14506483,Shawville Generating Station,41.0673,-78.3644,0.1591,0.1591,42.2335
 6440,Wilson Dam,AL,hydro,629.84,0.1773,EIA plant file,34.7978,-87.6254,0.3768,EIA code,relation/11643588,Wilson Dam,34.7959,-87.6249,0.2201,0.2201,0.1579
-2554,Dunkirk Generating Plant,NY,coal,628.7,0.177,EIA plant file,42.4915,-79.3466,36.0499,no name match within 20 km,,,,,,3.7343,
-874,Joliet 9,IL,coal,624.8,0.1759,EIA plant file,41.4931,-88.1153,0.063,name candidate,relation/15627898,IKEA Joliet Rooftop PV System,41.4849,-88.0632,4.4392,4.2379,0.0
+2554,Dunkirk Generating Plant,NY,coal,628.7,0.1769,EIA plant file,42.4915,-79.3466,36.0499,no name match within 20 km,,,,,,3.7343,
+874,Joliet 9,IL,coal,624.8,0.1758,EIA plant file,41.4931,-88.1153,0.063,name candidate,relation/15627898,IKEA Joliet Rooftop PV System,41.4849,-88.0632,4.4392,4.2379,0.0
 889,Baldwin Energy Complex,IL,coal,623.05,0.1754,EIA plant file,38.205,-89.8544,30.2483,EIA code,way/392195792,Baldwin Energy Complex,38.2037,-89.8585,0.3863,0.3863,30.3375
-2850,J M Stuart,OH,coal,621.2,0.1749,EIA plant file,38.6361,-83.6939,56.2854,no name match within 20 km,,,,,,12.8007,
-55243,Astoria Gas Turbines,NY,gas_peaker,606.9,0.1709,EIA plant file,40.787,-73.9048,0.0,name candidate,way/588749771,Astoria Generating Station,40.7874,-73.9133,0.7191,0.3109,0.0
+2850,J M Stuart,OH,coal,621.2,0.1748,EIA plant file,38.6361,-83.6939,56.2854,no name match within 20 km,,,,,,12.8007,
+55243,Astoria Gas Turbines,NY,gas_peaker,606.9,0.1708,EIA plant file,40.787,-73.9048,0.0,name candidate,way/588749771,Astoria Generating Station,40.7874,-73.9133,0.7191,0.3109,0.0
 1572,Dickerson,MD,coal,604.0,0.17,EIA plant file,39.2097,-77.4644,9.9457,EIA code,relation/13249368,Dickerson Generating Station,39.2113,-77.4534,0.9621,0.8436,9.8391
 558,Haddam Neck,CT,nuclear,600.3,0.169,county pop-weighted centroid (2020),41.479,-72.5716,0.9664,no name match within 20 km,,,,,,8.3566,
 1008,R Gallagher,IN,coal,600.0,0.1689,EIA plant file,38.2636,-85.8381,0.0,name candidate,way/106573773,Gallagher Station,38.2639,-85.8386,0.0515,0.0515,0.0
 1927,Riverside,MN,coal,599.0,0.1686,EIA plant file,45.0203,-93.2753,0.0,EIA code,way/81049528,Riverside Generating Plant,45.023,-93.2759,0.3048,0.3048,0.0
-1915,Allen S King,MN,coal,598.4,0.1685,EIA plant file,45.03,-92.7786,9.8492,EIA code,way/85532513,Allen S. King Power Plant,45.0321,-92.7804,0.2713,0.2713,9.7112
-620,Sanford,FL,oil,592.35,0.1668,EIA plant file,28.8419,-81.3256,0.0,EIA code,way/299714066,Sanford Power Plant,28.842,-81.3257,0.0183,0.0183,0.0
+1915,Allen S King,MN,coal,598.4,0.1684,EIA plant file,45.03,-92.7786,9.8492,EIA code,way/85532513,Allen S. King Power Plant,45.0321,-92.7804,0.2713,0.2713,9.7112
+620,Sanford,FL,oil,592.35,0.1667,EIA plant file,28.8419,-81.3256,0.0,EIA code,way/299714066,Sanford Power Plant,28.842,-81.3257,0.0183,0.0183,0.0
 65284,Dickerson,MD,coal,588.0,0.1655,EIA plant file,39.2097,-77.4644,9.9457,name candidate,relation/13249368,Dickerson Generating Station,39.2113,-77.4534,0.9621,0.8436,9.8391
-8226,Cheswick Power Plant,PA,coal,587.0,0.1653,EIA plant file,40.5383,-79.7906,0.0,no name match within 20 km,,,,,,2.0492,
-3804,Possum Point,VA,coal,586.996,0.1653,EIA plant file,38.5367,-77.2806,0.0,EIA code,relation/1028435,Possum Point Power Station,38.5383,-77.2815,0.1895,0.1895,0.0
+8226,Cheswick Power Plant,PA,coal,587.0,0.1652,EIA plant file,40.5383,-79.7906,0.0,no name match within 20 km,,,,,,2.0492,
+3804,Possum Point,VA,coal,586.996,0.1652,EIA plant file,38.5367,-77.2806,0.0,EIA code,relation/1028435,Possum Point Power Station,38.5383,-77.2815,0.1895,0.1895,0.0
 3506,Tradinghouse Power Company LLC,TX,gas,580.5,0.1634,EIA plant file,31.5728,-96.9642,10.039,no name match within 20 km,,,,,,3.1421,
-3319,Jefferies,SC,coal,578.2,0.1628,EIA plant file,33.2444,-79.9909,2.5696,EIA code,way/868721358,Jefferies Dam,33.2446,-79.9909,0.0264,0.0264,2.5835
+3319,Jefferies,SC,coal,578.2,0.1627,EIA plant file,33.2444,-79.9909,2.5696,EIA code,way/868721358,Jefferies Dam,33.2446,-79.9909,0.0264,0.0264,2.5835
 2837,FirstEnergy Eastlake,OH,coal,577.0,0.1624,EIA plant file,41.6711,-81.4425,0.0,no name match within 20 km,,,,,,8.5189,
 3440,Lon C Hill,TX,gas,574.2,0.1616,EIA plant file,27.85,-97.6167,0.0,no name match within 20 km,,,,,,0.6036,
 345,Mandalay,CA,gas,573.325,0.1614,EIA plant file,34.2067,-119.2511,0.3157,no name match within 20 km,,,,,,0.3229,
 2103,Labadie,MO,coal,572.0,0.161,EIA plant file,38.5622,-90.8377,16.0634,EIA code,way/422852281,Labadie Energy Center,38.5571,-90.8352,0.6141,0.6141,15.9196
 10,Greene County,AL,coal,568.48,0.16,EIA plant file,32.6017,-87.7811,53.1959,EIA code,way/717597572,Greene County Electric Generating Plant,32.5946,-87.788,1.0212,1.0212,54.1507
 2080,Montrose,MO,coal,563.1,0.1585,EIA plant file,38.3114,-93.9348,67.0595,none within 20 km,,,,,,,
-612,Fort Myers,FL,oil,558.3,0.1572,EIA plant file,26.6967,-81.7831,0.0,EIA code,way/194907813,Fort Myers Plant,26.6967,-81.7824,0.0657,0.0657,0.0
-2539,Albany,NY,gas,555.6,0.1564,EIA plant file,42.5942,-73.7638,1.4708,EIA code,way/425545119,Bethlehem Energy Center,42.5963,-73.7642,0.2338,0.2338,1.241
-603,Benning,DC,oil,554.0,0.156,EIA-860M inventory,38.8994,-76.9592,0.0,name candidate,relation/15728614,Benning Road Solar Panels,38.8982,-76.9551,0.3814,0.3814,0.0
+612,Fort Myers,FL,oil,558.3,0.1571,EIA plant file,26.6967,-81.7831,0.0,EIA code,way/194907813,Fort Myers Plant,26.6967,-81.7824,0.0657,0.0657,0.0
+2539,Albany,NY,gas,556.3,0.1566,EIA plant file,42.5942,-73.7638,1.4708,EIA code,way/425545119,Bethlehem Energy Center,42.5963,-73.7642,0.2338,0.2338,1.241
+603,Benning,DC,oil,554.0,0.1559,EIA-860M inventory,38.8994,-76.9592,0.0,name candidate,relation/15728614,Benning Road Solar Panels,38.8982,-76.9551,0.3814,0.3814,0.0
 3443,Victoria,TX,gas,553.5,0.1558,EIA plant file,28.7883,-97.01,0.0,EIA code,way/515655407,Victoria Power Station,28.7877,-97.0099,0.0636,0.0636,0.0
 2049,Jack Watson,MS,coal,551.4,0.1552,EIA plant file,30.4392,-89.0286,0.2643,EIA code,way/31573797,Plant Jack Watson,30.436,-89.0226,0.6771,0.6771,0.8387
-1726,Conners Creek,MI,coal,551.0,0.1551,EIA plant file,42.3592,-82.9597,0.0,no name match within 20 km,,,,,,5.0115,
 728,Yates,GA,coal,550.0,0.1548,EIA plant file,33.4622,-84.8986,7.2645,EIA code,way/1024438670,Plant Yates,33.4576,-84.897,0.5301,0.5301,6.8628
-2835,FirstEnergy Ashtabula,OH,coal,548.0,0.1543,EIA plant file,41.9086,-80.7697,20.5009,no name match within 20 km,,,,,,0.0419,
+1726,Conners Creek,MI,coal,548.0,0.1542,EIA plant file,42.3592,-82.9597,0.0,no name match within 20 km,,,,,,5.0115,
+2835,FirstEnergy Ashtabula,OH,coal,548.0,0.1542,EIA plant file,41.9086,-80.7697,20.5009,no name match within 20 km,,,,,,0.0419,
 996,Dean H Mitchell,IN,coal,546.8,0.1539,EIA plant file,41.6392,-87.4069,0.0,no name match within 20 km,,,,,,4.5485,
 408,Valley,CA,gas,545.6,0.1536,EIA plant file,34.245,-118.3913,0.0,EIA code,way/795888570,LADWP Valley Generating Station,34.2457,-118.3927,0.1472,0.1472,0.0
 2050,Baxter Wilson,MS,gas,544.6,0.1533,EIA plant file,32.2831,-90.9306,53.4728,no name match within 20 km,,,,,,11.8029,
 2720,Buck,NC,coal,544.565,0.1533,EIA plant file,35.7133,-80.3767,1.9165,EIA code,way/704158332,Buck Combined Cycle Station,35.7101,-80.3756,0.3678,0.3678,2.268
 2864,R E Burger,OH,coal,544.0,0.1531,EIA plant file,39.91,-80.7608,5.4321,no name match within 20 km,,,,,,9.9745,
-4046,Point Beach Nuclear Plant,WI,nuclear,543.435,0.153,EIA plant file,44.2806,-87.5369,35.0471,EIA code,way/109774222,Point Beach Nuclear Plant,44.2813,-87.5366,0.0817,0.0817,35.0306
+4046,Point Beach Nuclear Plant,WI,nuclear,543.435,0.1529,EIA plant file,44.2806,-87.5369,35.0471,EIA code,way/109774222,Point Beach Nuclear Plant,44.2813,-87.5366,0.0817,0.0817,35.0306
 1599,Canal,MA,oil,542.5,0.1527,EIA plant file,41.7694,-70.5097,0.0,EIA code,way/646672665,Canal Generating Plant,41.7706,-70.5128,0.2905,0.2905,0.0
 1240,Gordon Evans Energy Center,KS,gas,542.2,0.1526,EIA plant file,37.7903,-97.5217,2.7626,EIA code,way/69707335,Gordon Evans Energy Center,37.7894,-97.5224,0.1159,0.1159,2.8091
 445,Shasta,CA,hydro,539.0,0.1517,EIA plant file,40.7175,-122.4223,3.252,EIA code,way/1124207661,Shasta Powerplant,40.7176,-122.4262,0.3321,0.0047,3.4224
 2480,Danskammer Generating Station,NY,coal,537.41,0.1513,EIA plant file,41.5734,-73.9646,0.2172,EIA code,way/775143762,Danskammer Generating Station,41.5732,-73.9658,0.1017,0.1017,0.1335
-3075,Bonneville,OR,hydro,534.799,0.1506,EIA plant file,45.6441,-121.941,29.058,EIA code,relation/6287521,Bonneville Powerhouses,45.6441,-121.942,0.0742,0.0742,28.9848
+3075,Bonneville,OR,hydro,534.799,0.1505,EIA plant file,45.6441,-121.941,29.058,EIA code,relation/6287521,Bonneville Powerhouses,45.6441,-121.942,0.0742,0.0742,28.9848
 913,Venice,IL,oil,531.5,0.1496,EIA plant file,38.6642,-90.1764,0.0,EIA code,relation/14411541,Venice Gas Power Plant,38.6642,-90.1765,0.0118,0.0118,0.0
-1001,Cayuga,IN,coal,531.0,0.1495,EIA plant file,39.9242,-87.4244,39.8877,EIA code,relation/14411542,Cayuga Station,39.9196,-87.4264,0.5431,0.5431,39.3984
-3478,Wilkes,TX,gas,530.52,0.1494,EIA plant file,32.8482,-94.548,31.41,EIA code,way/165669467,Wilkes Power Plant,32.8477,-94.5488,0.097,0.097,31.3193
-2953,Mustang,OK,gas,530.186,0.1493,EIA plant file,35.4699,-97.675,0.0,EIA code,way/636021170,Mustang power plant,35.4739,-97.6765,0.467,0.467,0.0
+1001,Cayuga,IN,coal,531.0,0.1494,EIA plant file,39.9242,-87.4244,39.8877,EIA code,relation/14411542,Cayuga Station,39.9196,-87.4264,0.5431,0.5431,39.3984
+3478,Wilkes,TX,gas,530.52,0.1493,EIA plant file,32.8482,-94.548,31.41,EIA code,way/165669467,Wilkes Power Plant,32.8477,-94.5488,0.097,0.097,31.3193
+2953,Mustang,OK,gas,530.186,0.1492,EIA plant file,35.4699,-97.675,0.0,EIA code,way/636021170,Mustang power plant,35.4739,-97.6765,0.467,0.467,0.0
 3168,Richmond Generating Station,PA,oil,525.05,0.1478,EIA plant file,39.9845,-75.0752,0.0,EIA code,way/787261269,Richmond Power Station,39.9845,-75.0761,0.0735,0.0735,0.0
-2094,Sibley,MO,coal,523.5,0.1474,EIA plant file,39.1783,-94.1844,13.3712,no name match within 20 km,,,,,,11.2846,
+2094,Sibley,MO,coal,523.5,0.1473,EIA plant file,39.1783,-94.1844,13.3712,no name match within 20 km,,,,,,11.2846,
 3491,Handley,TX,gas,523.35,0.1473,EIA plant file,32.7283,-97.2192,0.0,EIA code,way/624148225,Handley Power Plant,32.7281,-97.2176,0.1472,0.1472,0.0
 3160,Delaware,PA,oil,523.3,0.1473,EIA plant file,39.968,-75.1252,0.0,EIA code,way/835823474,Delaware Generating Station,39.9681,-75.1254,0.0208,0.0208,0.0
 2399,Burlington Generating Station,NJ,oil,521.594,0.1468,EIA plant file,40.0766,-74.8792,0.0,EIA code,way/34447997,Burlington Generating Station,40.0762,-74.8773,0.1659,0.1659,0.0
 2838,FirstEnergy Lake Shore,OH,coal,520.0,0.1464,EIA plant file,41.5356,-81.6419,0.0,no name match within 20 km,,,,,,1.0687,
 2511,E F Barrett,NY,gas,519.0,0.1461,EIA plant file,40.6167,-73.6479,0.0,EIA code,relation/14320046,Edward F. Barrett Generation Station,40.617,-73.6472,0.0706,0.0706,0.0
-6122,R E Ginna Nuclear Power Plant,NY,nuclear,517.14,0.1456,EIA plant file,43.2777,-77.3099,2.7541,EIA code,way/403198409,R.E. Ginna Nuclear Station,43.2774,-77.3091,0.0734,0.0734,2.6864
+6122,R E Ginna Nuclear Power Plant,NY,nuclear,517.14,0.1455,EIA plant file,43.2777,-77.3099,2.7541,EIA code,way/403198409,R.E. Ginna Nuclear Station,43.2774,-77.3091,0.0734,0.0734,2.6864
 2815,Garrison,ND,hydro,517.0,0.1455,EIA plant file,47.4945,-101.4115,76.6058,EIA code,way/425223376,Garrison Dam Powerhouse,47.5021,-101.4317,1.7342,1.7342,76.1758
 1695,B C Cobb,MI,coal,516.5,0.1454,EIA plant file,43.2588,-86.2423,0.0,no name match within 20 km,,,,,,5.0964,
 3788,Potomac River,VA,coal,514.0,0.1447,EIA-860M inventory,38.8203,-77.0411,0.0,no name match within 20 km,,,,,,1.6631,
-2493,East River,NY,oil,512.5,0.1443,EIA plant file,40.7281,-73.9742,0.0,EIA code,way/146402114,Con Edison East River Generating Station,40.7277,-73.974,0.0524,0.0524,0.0
+2493,East River,NY,oil,512.5,0.1442,EIA plant file,40.7281,-73.9742,0.0,EIA code,way/146402114,Con Edison East River Generating Station,40.7277,-73.974,0.0524,0.0524,0.0
 1904,Black Dog,MN,coal,512.0,0.1441,EIA plant file,44.8108,-93.2501,0.5466,EIA code,relation/13149575,Black Dog Plant,44.812,-93.2494,0.1489,0.1489,0.6246
-3098,Elrama Power Plant,PA,coal,510.0,0.1436,EIA plant file,40.2518,-79.918,0.0,no name match within 20 km,,,,,,4.8155,
+3098,Elrama Power Plant,PA,coal,510.0,0.1435,EIA plant file,40.2518,-79.918,0.0,no name match within 20 km,,,,,,4.8155,
 3280,Canadys Steam,SC,coal,505.92,0.1424,EIA plant file,33.0647,-80.6228,30.1127,no name match within 20 km,,,,,,0.7092,
-1559,Riverside (MD),MD,gas_peaker,505.0,0.1422,EIA plant file,39.2369,-76.5133,0.0,no name match within 20 km,,,,,,3.0784,
+1559,Riverside (MD),MD,gas_peaker,505.0,0.1421,EIA plant file,39.2369,-76.5133,0.0,no name match within 20 km,,,,,,3.0784,
 126,H Wilson Sundt Generating Station,AZ,coal,504.5,0.142,EIA plant file,32.16,-110.9047,0.0,EIA code,way/292192781,H Wilson Sundt Generating Station,32.1563,-110.9002,0.5873,0.5873,0.0
-4039,North Oak Creek,WI,coal,500.0,0.1408,county pop-weighted centroid (2020),43.0314,-87.9595,0.0,name candidate,relation/15683099,IKEA Oak Creek Rooftop PV System,42.9077,-87.9387,13.8578,2.8538,0.0
+4039,North Oak Creek,WI,coal,500.0,0.1407,county pop-weighted centroid (2020),43.0314,-87.9595,0.0,name candidate,relation/15683099,IKEA Oak Creek Rooftop PV System,42.9077,-87.9387,13.8578,2.8538,0.0
 2364,Merrimack,NH,coal,496.4,0.1397,EIA plant file,43.1411,-71.4692,0.3594,EIA code,way/618567257,Merrimack Station,43.1398,-71.4712,0.2136,0.2136,0.1588
 984,Breed,IN,coal,495.55,0.1395,county pop-weighted centroid (2020),39.1038,-87.3932,27.9458,no name match within 20 km,,,,,,3.8014,
-2629,Lovett,NY,coal,495.1,0.1394,EIA plant file,41.2578,-73.9797,0.0,no name match within 20 km,,,,,,3.8294,
-3613,W B Tuttle,TX,gas,495.0,0.1394,EIA plant file,29.53,-98.4181,0.0,no name match within 20 km,,,,,,8.7317,
-634,P L Bartow,FL,oil,494.36,0.1392,EIA plant file,27.8595,-82.6018,1.2772,EIA code,relation/1014557,Bartow Power Plant,27.8617,-82.6015,0.2377,0.2377,1.225
-2708,Cape Fear,NC,coal,492.975,0.1388,EIA plant file,35.595,-79.0495,13.9344,no name match within 20 km,,,,,,1.7432,
+2629,Lovett,NY,coal,495.1,0.1393,EIA plant file,41.2578,-73.9797,0.0,no name match within 20 km,,,,,,3.8294,
+3613,W B Tuttle,TX,gas,495.0,0.1393,EIA plant file,29.53,-98.4181,0.0,no name match within 20 km,,,,,,8.7317,
+634,P L Bartow,FL,oil,494.36,0.1391,EIA plant file,27.8595,-82.6018,1.2772,EIA code,relation/1014557,Bartow Power Plant,27.8617,-82.6015,0.2377,0.2377,1.225
+2708,Cape Fear,NC,coal,492.975,0.1387,EIA plant file,35.595,-79.0495,13.9344,no name match within 20 km,,,,,,1.7432,
+310,Dynegy South Bay Power Plant,CA,gas,492.2,0.1385,EIA-860M inventory,32.6131,-117.0964,0.0,no name match within 20 km,,,,,,2.7498,
 710,Jack McDonough,GA,coal,490.0,0.1379,EIA plant file,33.8239,-84.4758,0.0,EIA code,way/186847078,Plant McDonough-Atkinson,33.8255,-84.4714,0.4408,0.4408,0.0
 2964,Southwestern,OK,gas,484.6,0.1364,EIA plant file,35.1009,-98.3524,47.0904,EIA code,way/425146901,Southwestern Power Plant,35.1012,-98.3512,0.1154,0.1154,47.1455
 1396,Coughlin Power Station,LA,gas,483.399,0.1361,EIA plant file,30.8439,-92.2611,46.0291,EIA code,way/865199672,Coughlin Power Station,30.8437,-92.2629,0.1693,0.1693,45.9868
-2517,Port Jefferson,NY,oil,483.0,0.136,EIA plant file,40.9497,-73.0785,0.0,EIA code,way/727172840,Port Jefferson Power Station,40.9501,-73.078,0.0637,0.0637,0.0
+2517,Port Jefferson,NY,oil,483.0,0.1359,EIA plant file,40.9497,-73.0785,0.0,EIA code,way/727172840,Port Jefferson Power Station,40.9501,-73.078,0.0637,0.0637,0.0
 4050,Edgewater,WI,coal,477.0,0.1343,EIA plant file,43.7151,-87.7059,0.0,EIA code,way/931044910,Edgewater Generating Station,43.7132,-87.7067,0.2305,0.2305,0.0
-2965,Tulsa,OK,gas,476.25,0.1341,EIA plant file,36.1165,-95.991,0.0,EIA code,way/470460825,Tulsa Power Station,36.1157,-95.9925,0.1621,0.1621,0.0
-3484,Nichols,TX,gas,474.77,0.1337,EIA plant file,35.2834,-101.7464,4.3405,EIA code,way/463732742,Nichols Generating Station,35.2871,-101.751,0.5841,0.5841,4.8348
-1574,Conowingo,MD,hydro,474.48,0.1336,EIA plant file,39.6572,-76.1752,6.7337,EIA code,way/67883260,Conowingo Hydroelectric Station,39.6575,-76.175,0.035,0.035,6.7378
-310,Dynegy South Bay Power Plant,CA,gas,473.6,0.1333,EIA-860M inventory,32.6131,-117.0964,0.0,no name match within 20 km,,,,,,2.7498,
-3375,Big Bend Dam,SD,hydro,468.0,0.1318,EIA plant file,44.0384,-99.4463,215.5098,EIA code,way/1059933101,Big Bend Dam,44.0387,-99.4461,0.0355,0.0355,215.4983
+2965,Tulsa,OK,gas,476.25,0.134,EIA plant file,36.1165,-95.991,0.0,EIA code,way/470460825,Tulsa Power Station,36.1157,-95.9925,0.1621,0.1621,0.0
+3484,Nichols,TX,gas,474.77,0.1336,EIA plant file,35.2834,-101.7464,4.3405,EIA code,way/463732742,Nichols Generating Station,35.2871,-101.751,0.5841,0.5841,4.8348
+1574,Conowingo,MD,hydro,474.48,0.1335,EIA plant file,39.6572,-76.1752,6.7337,EIA code,way/67883260,Conowingo Hydroelectric Station,39.6575,-76.175,0.035,0.035,6.7378
+3375,Big Bend Dam,SD,hydro,468.0,0.1317,EIA plant file,44.0384,-99.4463,215.5098,EIA code,way/1059933101,Big Bend Dam,44.0387,-99.4461,0.0355,0.0355,215.4983
 2168,Thomas Hill,MO,coal,465.0,0.1309,EIA plant file,39.5522,-92.6381,61.3851,EIA code,way/731589300,Thomas Hill Energy Center,39.5491,-92.6314,0.6691,0.6691,60.8309
 645,Big Bend,FL,coal,463.5,0.1305,EIA plant file,27.7944,-82.4036,0.0,EIA code,way/95340240,Big Bend Station,27.7945,-82.4024,0.1169,0.1169,0.0
 2847,Tait Electric Generating Station,OH,coal,459.6,0.1294,EIA plant file,39.7272,-84.2111,0.0,EIA code,way/835604138,Tait Electric Generating Station,39.7268,-84.2106,0.0594,0.0594,0.0
 4158,Dave Johnston,WY,coal,456.772,0.1286,EIA plant file,42.8378,-105.7769,35.1893,EIA code,way/449466224,Dave Johnston Plant,42.8413,-105.7786,0.4142,0.4142,35.0484
-360,San Onofre Nuclear Generating Station,CA,nuclear,456.0,0.1284,EIA plant file,33.3688,-117.5549,2.1146,no name match within 20 km,,,,,,0.063,
+360,San Onofre Nuclear Generating Station,CA,nuclear,456.0,0.1283,EIA plant file,33.3688,-117.5549,2.1146,no name match within 20 km,,,,,,0.063,
 3182,Springdale Power Station,PA,oil,454.375,0.1279,EIA plant file,40.5442,-79.7672,0.0,name candidate,way/387287685,Springdale 1 & 2,40.5464,-79.7687,0.2743,0.1141,0.2453
 3181,FirstEnergy Mitchell Power Station,PA,coal,448.7,0.1263,EIA plant file,40.2211,-79.9683,3.4185,no name match within 20 km,,,,,,4.207,
 2848,O H Hutchings,OH,coal,446.64,0.1257,EIA plant file,39.6088,-84.2921,0.3329,EIA code,way/742761179,O. H. Hutchings Station,39.6084,-84.2919,0.0523,0.0523,0.368
@@ -252,26 +252,26 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3485,Plant X,TX,gas,434.4,0.1223,EIA plant file,34.1661,-102.4114,63.9549,EIA code,way/168087476,Plant X,34.166,-102.4117,0.0278,0.0278,63.9614
 3780,Smith Mountain,VA,hydro,432.25,0.1217,EIA plant file,37.0413,-79.5356,35.6398,EIA code,relation/13857722,Smith Mountain Dam,37.0409,-79.5355,0.0455,0.0455,35.6683
 3138,New Castle Plant,PA,coal,430.576,0.1212,EIA plant file,40.9379,-80.369,14.5402,EIA code,way/835893722,New Castle Power Plant,40.939,-80.3672,0.1944,0.1944,14.7033
-544,Devon Station,CT,oil,429.0,0.1208,EIA plant file,41.2098,-73.109,0.0,EIA code,way/708337981,Devon Station,41.21,-73.1076,0.1147,0.1147,0.0
+544,Devon Station,CT,oil,429.0,0.1207,EIA plant file,41.2098,-73.109,0.0,EIA code,way/708337981,Devon Station,41.21,-73.1076,0.1147,0.1147,0.0
 1585,Exelon Edgar LLC,MA,oil,427.4,0.1203,EIA plant file,42.2415,-70.9649,0.0,no name match within 20 km,,,,,,0.0366,
 3264,W S Lee,SC,coal,425.2,0.1197,EIA plant file,34.6022,-82.435,8.0268,EIA code,way/186840936,W.S. Lee Power Plant,34.6,-82.4372,0.3139,0.3139,8.2273
-448,W R Gianelli,CA,storage,424.0,0.1194,EIA plant file,37.0692,-121.0772,40.7677,EIA code,way/24057536,Gianelli Powerhouse,37.0691,-121.0774,0.0242,0.0242,40.7458
+448,W R Gianelli,CA,storage,424.0,0.1193,EIA plant file,37.0692,-121.0772,40.7677,EIA code,way/24057536,Gianelli Powerhouse,37.0691,-121.0774,0.0242,0.0242,40.7458
 3170,Southwark,PA,oil,422.1,0.1188,EIA plant file,39.9144,-75.135,0.0,EIA code,way/707135992,Southwark Generating Station,39.9142,-75.1349,0.0231,0.0231,0.0
 8225,Seneca Generation LLC,PA,storage,422.0,0.1188,EIA plant file,41.8389,-79.0056,84.8051,EIA code,way/419361415,Seneca Pumped Storage Generating Station,41.8389,-79.0056,0.0031,0.0031,84.8075
 1912,High Bridge,MN,coal,421.1,0.1185,EIA plant file,44.9314,-93.1117,0.0,EIA code,way/45829005,High Bridge Power Plant,44.9328,-93.1095,0.2291,0.2291,0.0
-3152,Sunbury Generation LP,PA,coal,420.78,0.1185,EIA plant file,40.8361,-76.825,44.6062,EIA code,relation/14503076,Sunbury Generation,40.8364,-76.825,0.0381,0.0381,44.5679
+3152,Sunbury Generation LP,PA,coal,420.78,0.1184,EIA plant file,40.8361,-76.825,44.6062,EIA code,relation/14503076,Sunbury Generation,40.8364,-76.825,0.0381,0.0381,44.5679
 3159,Cromby Generating Station,PA,oil,420.25,0.1183,EIA plant file,40.1531,-75.5294,0.0,no name match within 20 km,,,,,,5.1184,
 4040,Port Washington,WI,coal,419.635,0.1181,EIA plant file,43.3842,-87.8689,14.2733,EIA code,way/425571342,Port Washington Generating Station,43.3847,-87.8694,0.071,0.071,14.3107
 2709,Lee,NC,coal,418.77,0.1179,EIA plant file,35.3799,-78.0878,0.1698,name candidate,way/426044667,H.F. Lee Combined Cycle Plant,35.3731,-78.0893,0.7697,0.7697,0.9357
-856,E D Edwards,IL,coal,416.5,0.1173,EIA plant file,40.5958,-89.6631,0.0,no name match within 20 km,,,,,,4.0054,
+856,E D Edwards,IL,coal,416.5,0.1172,EIA plant file,40.5958,-89.6631,0.0,no name match within 20 km,,,,,,4.0054,
 3507,Trinidad (TX),TX,gas,416.36,0.1172,EIA plant file,32.1245,-96.1013,67.8171,EIA code,way/460979363,Trinidad Power Plant,32.1268,-96.1016,0.2544,0.2544,67.6267
-1552,"CP Crane Power, LLC",MD,coal,415.84,0.1171,EIA plant file,39.3236,-76.3651,0.0,no name match within 20 km,,,,,,10.0246,
-2108,Taum Sauk,MO,storage,408.0,0.1149,EIA plant file,37.5208,-90.8347,79.2552,EIA code,way/301505685,Taum Sauk Hydroelectric Power Station,37.5208,-90.8346,0.0103,0.0103,79.2542
-3776,Glen Lyn,VA,coal,405.5,0.1142,EIA plant file,37.3706,-80.8633,35.9222,no name match within 20 km,,,,,,9.2109,
+1552,"CP Crane Power, LLC",MD,coal,415.84,0.117,EIA plant file,39.3236,-76.3651,0.0,no name match within 20 km,,,,,,10.0246,
+2108,Taum Sauk,MO,storage,408.0,0.1148,EIA plant file,37.5208,-90.8347,79.2552,EIA code,way/301505685,Taum Sauk Hydroelectric Power Station,37.5208,-90.8346,0.0103,0.0103,79.2542
+3776,Glen Lyn,VA,coal,405.5,0.1141,EIA plant file,37.3706,-80.8633,35.9222,no name match within 20 km,,,,,,9.2109,
 3927,Lower Monumental,WA,hydro,405.0,0.114,EIA plant file,46.5635,-118.5397,52.177,EIA code,way/422872605,Lower Monumental Powerhouse,46.5635,-118.5394,0.0195,0.0195,52.1927
-593,Edge Moor,DE,coal,402.3,0.1133,EIA plant file,39.7389,-75.5038,0.0,EIA code,way/1077852044,Edge Moor Power Plant,39.7376,-75.5047,0.1587,0.1587,0.0
+593,Edge Moor,DE,coal,402.3,0.1132,EIA plant file,39.7389,-75.5038,0.0,EIA code,way/1077852044,Edge Moor Power Plant,39.7376,-75.5047,0.1587,0.1587,0.0
 989,Twin Branch,IN,oil,402.26,0.1132,EIA plant file,41.665,-86.1322,0.0,EIA code,way/149696580,Twin Branch Power Plant,41.666,-86.1329,0.1265,0.1265,0.0
-2723,Dan River,NC,coal,401.97,0.1132,EIA plant file,36.4862,-79.7208,29.0021,EIA code,way/421376687,Dan River Combined Cycle Station,36.491,-79.7209,0.5367,0.5367,29.5339
+2723,Dan River,NC,coal,401.97,0.1131,EIA plant file,36.4862,-79.7208,29.0021,EIA code,way/421376687,Dan River Combined Cycle Station,36.491,-79.7209,0.5367,0.5367,29.5339
 3452,Lake Hubbard,TX,gas,396.519,0.1116,EIA plant file,32.8358,-96.5458,1.1257,EIA code,way/864993516,Lake Hubbard Station,32.8377,-96.549,0.3688,0.3688,0.7598
 991,Eagle Valley (IN),IN,coal,396.386,0.1116,EIA plant file,39.4852,-86.4183,6.237,EIA code,way/421287648,Eagle Valley Generating Station,39.4811,-86.4215,0.5279,0.5279,6.7669
 3099,F R Phillips,PA,coal,393.25,0.1107,EIA plant file,40.5758,-80.2286,0.0,no name match within 20 km,,,,,,8.8896,
@@ -279,36 +279,36 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2832,Miami Fort,OH,coal,393.2,0.1107,EIA plant file,39.1128,-84.8036,3.2823,EIA code,way/28534040,Miami Fort Station,39.1146,-84.8037,0.2018,0.2018,3.2208
 4072,Pulliam,WI,coal,392.5,0.1105,EIA plant file,44.54,-88.0086,0.0,EIA code,relation/12022710,J P Pulliam Power Plant,44.5438,-88.0141,0.6127,0.6127,0.0
 3013,Hells Canyon,OR,hydro,391.5,0.1102,EIA plant file,45.2439,-116.7008,122.9268,EIA code,relation/6192767,Hells Canyon Dam,45.2429,-116.7015,0.1259,0.1259,123.0256
-668,Southside Generating Station,FL,oil,390.6,0.11,EIA plant file,30.3164,-81.6489,0.0,no name match within 20 km,,,,,,1.4306,
+668,Southside Generating Station,FL,oil,390.6,0.1099,EIA plant file,30.3164,-81.6489,0.0,no name match within 20 km,,,,,,1.4306,
 141,Agua Fria,AZ,gas,390.4,0.1099,EIA plant file,33.5561,-112.2153,0.0,EIA code,way/377793939,Agua Fria Generating Station,33.5549,-112.216,0.1513,0.1513,0.0
-2053,Rex Brown,MS,gas,389.2,0.1096,EIA plant file,32.357,-90.213,0.0,no name match within 20 km,,,,,,2.5937,
+2053,Rex Brown,MS,gas,389.2,0.1095,EIA plant file,32.357,-90.213,0.0,no name match within 20 km,,,,,,2.5937,
 861,Coffeen,IL,coal,388.96,0.1095,EIA plant file,39.0586,-89.4031,52.1599,none within 20 km,,,,,,,
 399,Harbor,CA,gas,388.9,0.1095,EIA plant file,33.7706,-118.2656,0.0,EIA code,way/80213757,Harbor Generating Station,33.7693,-118.2652,0.1513,0.1513,0.0
 6522,Yards Creek Energy,NJ,storage,386.887,0.1089,EIA plant file,41.0006,-75.0314,17.5876,EIA code,way/419361417,Yards Creek Generating Station,41.0008,-75.0316,0.0323,0.0323,17.5915
-1366,Paddys Run,KY,coal,386.04,0.1087,EIA plant file,38.2236,-85.8417,0.0,EIA code,way/820090415,Paddys Run Power Plant,38.221,-85.8448,0.3939,0.3939,0.0
+1366,Paddys Run,KY,coal,386.04,0.1086,EIA plant file,38.2236,-85.8417,0.0,EIA code,way/820090415,Paddys Run Power Plant,38.221,-85.8448,0.3939,0.3939,0.0
 3297,Wateree,SC,coal,385.9,0.1086,EIA plant file,33.8264,-80.6228,16.9037,EIA code,relation/17131066,Wateree Station,33.8213,-80.6284,0.7683,0.7683,17.6221
-866,Calumet,IL,gas,385.625,0.1086,EIA plant file,41.7136,-87.5428,0.0,name candidate,way/493781206,Calumet Energy Power Plant,41.6835,-87.5569,3.5531,3.5531,0.0
-563,South Meadow,CT,oil,382.4,0.1077,EIA plant file,41.7495,-72.6524,0.0,no name match within 20 km,,,,,,1.2919,
+866,Calumet,IL,gas,385.625,0.1085,EIA plant file,41.7136,-87.5428,0.0,name candidate,way/493781206,Calumet Energy Power Plant,41.6835,-87.5569,3.5531,3.5531,0.0
+563,South Meadow,CT,oil,382.4,0.1076,EIA plant file,41.7495,-72.6524,0.0,no name match within 20 km,,,,,,1.2919,
 4162,Naughton,WY,coal,380.8,0.1072,EIA plant file,41.7581,-110.5983,97.1705,EIA code,way/191808735,Naughton Coal Plant,41.7571,-110.5968,0.1681,0.1681,97.2954
 990,Harding Street,IN,coal,378.477,0.1065,EIA plant file,39.7113,-86.1969,0.752,EIA code,way/421287650,Harding Street Station,39.7119,-86.1947,0.1965,0.1965,0.6539
 49,Wheeler Dam,AL,hydro,378.0,0.1064,EIA plant file,34.8069,-87.3819,16.1827,EIA code,relation/11643537,Wheeler Dam,34.7982,-87.3814,0.9737,0.9737,16.4428
 2594,Oswego Harbor Power,NY,oil,376.7,0.106,EIA plant file,43.4586,-76.5319,29.5821,EIA code,way/419984186,Oswego Harbor Power,43.4572,-76.5295,0.2464,0.2464,29.3463
-1728,Delray,MI,oil,375.0,0.1056,EIA plant file,42.2947,-83.1019,0.0,EIA code,way/636669940,Delray Peaking Facility,42.295,-83.1022,0.0405,0.0405,0.0
-3464,Greens Bayou,TX,gas,375.0,0.1056,EIA plant file,29.8222,-95.2194,0.0,EIA code,relation/2854431,Greens Bayou Electric Generating Station,29.8206,-95.2208,0.2184,0.2184,0.0
-3809,Yorktown,VA,coal,375.0,0.1056,EIA plant file,37.2144,-76.4611,0.2112,no name match within 20 km,,,,,,15.4246,
-666,J D Kennedy,FL,oil,373.6,0.1052,EIA plant file,30.3648,-81.626,0.0,EIA code,relation/12226366,Kennedy Generating Plant,30.3645,-81.6252,0.0792,0.0792,0.0
-52120,The Dow Chemical Company Texas Operation,TX,gas,370.4,0.1043,EIA plant file,28.9913,-95.4075,0.0,EIA code,way/1072756160,Freeport Energy,28.9911,-95.4074,0.0195,0.0195,0.0
+1728,Delray,MI,oil,375.0,0.1055,EIA plant file,42.2947,-83.1019,0.0,EIA code,way/636669940,Delray Peaking Facility,42.295,-83.1022,0.0405,0.0405,0.0
+3464,Greens Bayou,TX,gas,375.0,0.1055,EIA plant file,29.8222,-95.2194,0.0,EIA code,relation/2854431,Greens Bayou Electric Generating Station,29.8206,-95.2208,0.2184,0.2184,0.0
+3809,Yorktown,VA,coal,375.0,0.1055,EIA plant file,37.2144,-76.4611,0.2112,no name match within 20 km,,,,,,15.4246,
+666,J D Kennedy,FL,oil,373.6,0.1051,EIA plant file,30.3648,-81.626,0.0,EIA code,relation/12226366,Kennedy Generating Plant,30.3645,-81.6252,0.0792,0.0792,0.0
+52120,The Dow Chemical Company Texas Operation,TX,gas,370.4,0.1042,EIA plant file,28.9913,-95.4075,0.0,EIA code,way/1072756160,Freeport Energy,28.9911,-95.4074,0.0195,0.0195,0.0
 1831,Eckert Station,MI,coal,367.0,0.1033,EIA plant file,42.7184,-84.5581,0.0,no name match within 20 km,,,,,,0.6005,
-3549,Holly Street,TX,gas,365.0,0.1028,EIA plant file,30.25,-97.7167,0.0,no name match within 20 km,,,,,,3.2433,
+3549,Holly Street,TX,gas,365.0,0.1027,EIA plant file,30.25,-97.7167,0.0,no name match within 20 km,,,,,,3.2433,
 52071,Sandow Station,TX,coal,363.0,0.1022,EIA plant file,30.5681,-97.0614,44.0691,no name match within 20 km,,,,,,5.6112,
-811,Brownlee,ID,hydro,360.4,0.1015,EIA plant file,44.8367,-116.8975,125.5354,EIA code,way/419361401,Brownlee powerhouse,44.8365,-116.8984,0.0742,0.0742,125.5217
+811,Brownlee,ID,hydro,360.4,0.1014,EIA plant file,44.8367,-116.8975,125.5354,EIA code,way/419361401,Brownlee powerhouse,44.8365,-116.8984,0.0742,0.0742,125.5217
 6202,Ross,WA,hydro,360.0,0.1013,EIA plant file,48.7326,-121.0679,87.8659,EIA code,way/51794012,Ross Dam Powerhouse,48.7299,-121.0714,0.391,0.391,87.5404
 4143,Genoa,WI,coal,359.6,0.1012,EIA plant file,43.5589,-91.2325,18.4795,no name match within 20 km,,,,,,12.3338,
-594,Indian River Generating Station,DE,coal,358.6,0.101,EIA plant file,38.5857,-75.2341,29.7011,EIA code,relation/14504664,Indian River Power Station,38.5805,-75.2355,0.5938,0.5938,29.3311
-247,Hunters Point,CA,gas,356.5,0.1004,EIA plant file,37.7336,-122.3897,0.0,no name match within 20 km,,,,,,4.9249,
-864,Meredosia,IL,coal,354.36,0.0998,EIA plant file,39.8233,-90.5672,67.7611,no name match within 20 km,,,,,,1.331,
+594,Indian River Generating Station,DE,coal,358.6,0.1009,EIA plant file,38.5857,-75.2341,29.7011,EIA code,relation/14504664,Indian River Power Station,38.5805,-75.2355,0.5938,0.5938,29.3311
+247,Hunters Point,CA,gas,356.5,0.1003,EIA plant file,37.7336,-122.3897,0.0,no name match within 20 km,,,,,,4.9249,
+864,Meredosia,IL,coal,354.36,0.0997,EIA plant file,39.8233,-90.5672,67.7611,no name match within 20 km,,,,,,1.331,
 1560,Westport,MD,gas_peaker,353.0,0.0994,EIA plant file,39.266,-76.6295,0.0,no name match within 20 km,,,,,,0.4934,
-610,Cutler,FL,gas,351.5,0.099,EIA plant file,25.6321,-80.2989,0.0,no name match within 20 km,,,,,,9.8475,
+610,Cutler,FL,gas,351.5,0.0989,EIA plant file,25.6321,-80.2989,0.0,no name match within 20 km,,,,,,9.8475,
 1403,Nine Mile Point,LA,gas,351.337,0.0989,EIA plant file,29.9472,-90.1458,0.0,EIA code,way/419562308,Nine Mile Point Power Plant,29.9462,-90.1484,0.2746,0.2746,0.0
 859,R S Wallace,IL,coal,351.0,0.0988,county pop-weighted centroid (2020),40.6052,-89.5302,0.2842,no name match within 20 km,,,,,,14.4166,
 2722,Cowans Ford,NC,hydro,350.0,0.0985,EIA plant file,35.4346,-80.9588,0.1682,EIA code,way/602091960,Cowans Ford Hydroelectric Station,35.4347,-80.9591,0.0308,0.0308,0.1941
@@ -324,8 +324,8 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3455,Parkdale,TX,gas,340.625,0.0959,EIA plant file,32.7767,-96.7233,0.0,no name match within 20 km,,,,,,5.5324,
 198,Bull Shoals,AR,hydro,340.0,0.0957,EIA plant file,36.3635,-92.5763,88.7039,EIA code,way/727930712,Bull Shoals Dam Hydroelectric Plant,36.3648,-92.5752,0.1736,0.1736,88.6517
 643,Lansing Smith,FL,coal,340.0,0.0957,EIA plant file,30.2686,-85.7003,2.9218,EIA code,relation/12308939,Lansing Smith Electric Generating Plant,30.2715,-85.6997,0.3222,0.3222,3.1309
-3469,T H Wharton,TX,gas,339.12,0.0955,EIA plant file,29.9417,-95.5306,0.0,EIA code,way/126452423,T. H. Wharton Power Plant,29.943,-95.534,0.3593,0.2502,0.0
-3461,Deepwater,TX,gas,334.85,0.0943,EIA-860M inventory,29.7231,-95.2258,0.0,no name match within 20 km,,,,,,0.8124,
+3469,T H Wharton,TX,gas,339.12,0.0954,EIA plant file,29.9417,-95.5306,0.0,EIA code,way/126452423,T. H. Wharton Power Plant,29.943,-95.534,0.3593,0.2502,0.0
+3461,Deepwater,TX,gas,334.85,0.0942,EIA-860M inventory,29.7231,-95.2258,0.0,no name match within 20 km,,,,,,0.8124,
 1626,Salem Harbor,MA,coal,329.688,0.0928,EIA plant file,42.5256,-70.8772,0.0,name candidate,relation/21035576,Salem Harbor Station,42.5252,-70.8782,0.0967,0.0967,0.0
 2535,Cayuga Operating Company,NY,coal,327.982,0.0923,EIA plant file,42.6028,-76.6336,9.6978,no name match within 20 km,,,,,,5.6968,
 2384,Deepwater,NJ,gas,326.9,0.092,EIA plant file,39.6831,-75.5083,0.0,no name match within 20 km,,,,,,5.5257,
@@ -343,54 +343,53 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3148,PPL Martins Creek,PA,coal,318.0,0.0895,EIA plant file,40.7978,-75.1054,8.3532,EIA code,way/259674820,Martin's Creek Power Plant,40.7966,-75.1099,0.4026,0.4026,7.9637
 273,Potrero Power,CA,gas,317.9,0.0895,EIA-860M inventory,37.7508,-122.3683,0.5785,no name match within 20 km,,,,,,5.1085,
 2877,FirstEnergy Acme,OH,coal,316.5,0.0891,EIA plant file,41.6544,-83.5156,0.0,no name match within 20 km,,,,,,2.1117,
-2713,L V Sutton,NC,coal,316.32,0.0891,EIA plant file,34.2831,-77.9853,0.1159,name candidate,way/1087797214,Sutton Combined Cycle Plant,34.2822,-77.9853,0.098,0.098,0.1254
+2713,L V Sutton,NC,coal,316.32,0.089,EIA plant file,34.2831,-77.9853,0.1159,name candidate,way/1087797214,Sutton Combined Cycle Plant,34.2822,-77.9853,0.098,0.098,0.1254
 2867,Toronto,OH,coal,315.75,0.0889,EIA plant file,40.4825,-80.6044,0.0,no name match within 20 km,,,,,,18.1715,
 454,Colgate,CA,hydro,315.5,0.0888,EIA plant file,39.3308,-121.1917,33.5298,EIA code,way/136055463,New Colgate Powerhouse,39.3308,-121.1916,0.007,0.007,33.5345
-2378,B L England,NJ,coal,313.2,0.0882,EIA plant file,39.2908,-74.6364,0.7475,no name match within 20 km,,,,,,8.9765,
-3489,Eagle Mountain,TX,gas,310.0,0.0873,EIA plant file,32.9056,-97.4792,0.4497,no name match within 20 km,,,,,,8.6511,
+2378,B L England,NJ,coal,313.2,0.0881,EIA plant file,39.2908,-74.6364,0.7475,no name match within 20 km,,,,,,8.9765,
+3489,Eagle Mountain,TX,gas,310.0,0.0872,EIA plant file,32.9056,-97.4792,0.4497,no name match within 20 km,,,,,,8.6511,
 892,Hennepin Power Station,IL,coal,306.25,0.0862,EIA plant file,41.3028,-89.315,43.7494,no name match within 20 km,,,,,,4.0116,
 2504,74th Street,NY,oil,306.188,0.0862,EIA plant file,40.768,-73.9515,0.0,EIA code,way/284868527,74th Street Power Plant,40.7677,-73.9507,0.0749,0.0749,0.0
 1732,Marysville,MI,coal,306.0,0.0861,EIA plant file,42.9256,-82.4606,0.0,no name match within 20 km,,,,,,2.0842,
 3465,Hiram Clarke,TX,gas,306.0,0.0861,EIA-860M inventory,29.6481,-95.4506,0.0,name candidate,way/1072756157,HO Clarke Generating,29.6449,-95.4519,0.3714,0.1712,0.0
 907,Cahokia,IL,oil,304.0,0.0856,county pop-weighted centroid (2020),38.5482,-89.9902,0.0,no name match within 20 km,,,,,,7.1163,
 3295,Urquhart,SC,coal,302.275,0.0851,EIA plant file,33.435,-81.9111,0.1883,EIA code,way/449466234,Urquhart Station,33.4334,-81.9092,0.2517,0.2517,0.2347
-467,Cabin Creek,CO,storage,300.0,0.0845,EIA plant file,39.6551,-105.7088,40.6105,EIA code,way/1059933179,Cabin Creek Power Plant,39.6552,-105.7087,0.0141,0.0141,40.5976
-3918,Mossyrock,WA,hydro,300.0,0.0845,EIA plant file,46.5347,-122.4247,43.6133,EIA code,way/266202680,Mossyrock,46.5353,-122.4256,0.0987,0.0987,43.5947
-882,Sabrooke,IL,oil,299.7,0.0844,EIA plant file,42.2169,-89.0522,0.0,no name match within 20 km,,,,,,2.2051,
+467,Cabin Creek,CO,storage,300.0,0.0844,EIA plant file,39.6551,-105.7088,40.6105,EIA code,way/1059933179,Cabin Creek Power Plant,39.6552,-105.7087,0.0141,0.0141,40.5976
+3918,Mossyrock,WA,hydro,300.0,0.0844,EIA plant file,46.5347,-122.4247,43.6133,EIA code,way/266202680,Mossyrock,46.5353,-122.4256,0.0987,0.0987,43.5947
+882,Sabrooke,IL,oil,299.7,0.0843,EIA plant file,42.2169,-89.0522,0.0,no name match within 20 km,,,,,,2.2051,
 3169,Schuylkill Generating Station,PA,oil,296.75,0.0835,EIA plant file,39.9419,-75.1883,0.0,EIA code,way/1089181022,Schuylkill Generating Station,39.9417,-75.1877,0.0569,0.0169,0.0
 1248,Hutchinson Energy Center,KS,gas,296.2,0.0834,EIA plant file,38.0906,-97.8747,47.8231,EIA code,way/849917833,Hutchinson Energy Center,38.0923,-97.872,0.3041,0.3041,47.794
 630,Higgins,FL,gas,294.505,0.0829,EIA plant file,28.0033,-82.6615,0.6049,no name match within 20 km,,,,,,5.4851,
-55318,Indian River,FL,gas,294.3,0.0829,EIA plant file,28.4932,-80.7802,0.0,EIA code,way/70080734,Indian River Plant,28.4931,-80.7806,0.0328,0.0328,0.0
+55318,Indian River,FL,gas,294.3,0.0828,EIA plant file,28.4932,-80.7802,0.0,EIA code,way/70080734,Indian River Plant,28.4931,-80.7806,0.0328,0.0328,0.0
 3287,McMeekin,SC,coal,293.76,0.0827,EIA plant file,34.0556,-81.2172,0.6914,EIA code,way/186840912,McMeekin Station,34.0559,-81.2169,0.0452,0.0452,0.6475
 1355,E W Brown,KY,coal,293.156,0.0825,EIA plant file,37.7883,-84.7126,22.5187,EIA code,way/449254194,E.W. Brown Generating Station,37.7904,-84.7158,0.3665,0.3665,22.4153
 2497,Indian Point 2,NY,nuclear,291.575,0.0821,EIA plant file,41.2706,-73.9527,0.0,no name match within 20 km,,,,,,1.1635,
-1404,Sterlington,LA,gas,291.475,0.0821,EIA plant file,32.7047,-92.0792,10.2438,EIA code,way/607491724,Sterlington Power Station,32.703,-92.0798,0.1942,0.1942,10.0623
+1404,Sterlington,LA,gas,291.475,0.082,EIA plant file,32.7047,-92.0792,10.2438,EIA code,way/607491724,Sterlington Power Station,32.703,-92.0798,0.1942,0.1942,10.0623
 2834,West End,OH,gas,291.0,0.0819,county pop-weighted centroid (2020),39.1811,-84.5091,0.0,no name match within 20 km,,,,,,4.3781,
 3601,Sim Gideon,TX,gas,288.0,0.0811,EIA plant file,30.1456,-97.2708,32.5665,name candidate,way/931210474,Sim Gideon Power Plant,30.1454,-97.2712,0.0453,0.0453,32.5319
 3456,Newman,TX,gas,285.0,0.0802,EIA plant file,31.9836,-106.4318,4.543,EIA code,way/347013546,Newman Power Station,31.9841,-106.4306,0.1221,0.1221,4.5879
 3157,Chester Generating Station,PA,oil,281.6,0.0793,EIA plant file,39.8301,-75.3837,0.0,EIA code,way/1063766454,Chester Generating Station,39.8304,-75.3839,0.0349,0.0349,0.0
-2349,Comerford,NH,hydro,280.8,0.0791,EIA plant file,44.3251,-72.001,83.4077,EIA code,way/495564974,Comerford Station Dam,44.3262,-72.0005,0.1359,0.1359,83.414
-2351,S C Moore,NH,hydro,280.8,0.0791,EIA plant file,44.3356,-71.8742,92.973,EIA code,way/495564979,Moore Dam,44.3374,-71.8732,0.2134,0.2134,93.0099
+2349,Comerford,NH,hydro,280.8,0.079,EIA plant file,44.3251,-72.001,83.4077,EIA code,way/495564974,Comerford Station Dam,44.3262,-72.0005,0.1359,0.1359,83.414
+2351,S C Moore,NH,hydro,280.8,0.079,EIA plant file,44.3356,-71.8742,92.973,EIA code,way/495564979,Moore Dam,44.3374,-71.8732,0.2134,0.2134,93.0099
 3130,Seward,PA,coal,280.229,0.0789,EIA plant file,40.4062,-79.0337,8.622,EIA code,way/544753417,Seward Power Plant,40.4042,-79.0337,0.2325,0.2325,8.4812
 3323,J Strom Thurmond,SC,hydro,280.0,0.0788,EIA plant file,33.6602,-82.1961,7.3567,EIA code,way/1042037357,J Strom Thurmond Dam,33.6612,-82.1977,0.1844,0.1844,7.4622
 3942,FirstEnergy Albright,WV,coal,278.25,0.0783,EIA plant file,39.4886,-79.6369,23.654,no name match within 20 km,,,,,,19.6098,
-1417,Lieberman,LA,gas,277.272,0.0781,EIA plant file,32.7047,-93.9597,7.6174,EIA code,way/959568109,Lieberman Power Plant,32.705,-93.9615,0.1689,0.1689,7.7545
+1417,Lieberman,LA,gas,277.272,0.078,EIA plant file,32.7047,-93.9597,7.6174,EIA code,way/959568109,Lieberman Power Plant,32.705,-93.9615,0.1689,0.1689,7.7545
 4042,Valley (WI),WI,coal,274.75,0.0773,EIA plant file,43.0303,-87.9233,0.0,EIA code,way/33100746,Valley Power Plant,43.0299,-87.9245,0.1074,0.1074,0.0
-477,Valmont,CO,coal,273.75,0.0771,EIA plant file,40.0195,-105.202,0.3867,EIA code,way/64482106,Valmont Power Station,40.0194,-105.2015,0.0454,0.0454,0.3787
+477,Valmont,CO,coal,273.75,0.077,EIA plant file,40.0195,-105.202,0.3867,EIA code,way/64482106,Valmont Power Station,40.0194,-105.2015,0.0454,0.0454,0.3787
 3457,Lewis Creek,TX,gas,271.4,0.0764,EIA plant file,30.4356,-95.5214,0.5207,EIA code,way/1063095221,Lewis Creek Power Plant,30.4358,-95.5211,0.0337,0.0337,0.5123
 1380,Wolf Creek,KY,hydro,270.0,0.076,EIA plant file,36.8691,-85.147,103.9385,EIA code,way/845516153,Wolf Creek Hydroelectric Power Plant,36.8705,-85.1462,0.1737,0.1737,103.9812
 3925,Ice Harbor,WA,hydro,270.0,0.076,EIA plant file,46.2498,-118.8798,11.8969,EIA code,relation/1144261,Ice Harbor Dam,46.2489,-118.8816,0.168,0.168,11.7386
 3926,Little Goose,WA,hydro,270.0,0.076,EIA plant file,46.5838,-118.0273,55.5681,EIA code,way/422872604,Little Goose Powerhouse,46.5837,-118.0269,0.0332,0.0332,55.5701
 4054,Nelson Dewey Generating Station,WI,coal,267.2,0.0752,EIA plant file,42.7225,-91.0085,28.1681,no name match within 20 km,,,,,,2.501,
-52006,LaO Energy Systems,LA,gas,267.0,0.0752,EIA plant file,30.3186,-91.2325,0.0,no name match within 20 km,,,,,,0.3511,
+52006,LaO Energy Systems,LA,gas,267.0,0.0751,EIA plant file,30.3186,-91.2325,0.0,no name match within 20 km,,,,,,0.3511,
 167,Cecil Lynch,AR,gas,265.598,0.0748,EIA plant file,34.7535,-92.1987,0.0,no name match within 20 km,,,,,,3.2412,
 2454,Cunningham,NM,gas,265.4,0.0747,EIA plant file,32.7131,-103.3533,120.9981,EIA code,way/685991068,Cunningham Station,32.7134,-103.3546,0.1241,0.1241,121.0985
 754,Hartwell Lake,GA,hydro,264.0,0.0743,EIA plant file,34.3564,-82.8219,12.7902,EIA code,way/171556329,Hartwell Lake Dam,34.3571,-82.8214,0.0885,0.0885,12.7044
 1357,Green River,KY,coal,263.636,0.0742,EIA plant file,37.3636,-87.1214,39.0408,no name match within 20 km,,,,,,10.0609,
-3097,Colfax,PA,other,263.0,0.074,county pop-weighted centroid (2020),40.4478,-79.9716,0.0,no name match within 20 km,,,,,,6.3716,
-3115,Titus,PA,coal,260.6,0.0734,EIA plant file,40.3056,-75.9081,0.2231,EIA code,way/304001756,Titus,40.306,-75.9103,0.1921,0.1921,0.4093
+3115,Titus,PA,coal,260.6,0.0733,EIA plant file,40.3056,-75.9081,0.2231,EIA code,way/304001756,Titus,40.306,-75.9103,0.1921,0.1921,0.4093
 10485,"RG Steel Sparrows Point, LLC",MD,gas,260.0,0.0732,EIA-860M inventory,39.213,-76.4729,0.0,no name match within 20 km,,,,,,1.0147,
-2823,Milton R Young,ND,coal,257.0,0.0724,EIA plant file,47.0659,-101.2131,28.3269,EIA code,way/865399727,Milton R. Young Power Plant,47.0647,-101.2145,0.1668,0.1668,28.3
+2823,Milton R Young,ND,coal,257.0,0.0723,EIA plant file,47.0659,-101.2131,28.3269,EIA code,way/865399727,Milton R. Young Power Plant,47.0647,-101.2145,0.1668,0.1668,28.3
 3609,Leon Creek,TX,gas,255.0,0.0718,EIA plant file,29.3525,-98.5761,0.0,EIA code,way/121051560,Leon Creek Power Plant,29.3518,-98.5767,0.1009,0.1009,0.0
 3796,Bremo Bluff,VA,coal,254.277,0.0716,EIA plant file,37.7089,-78.2878,30.8188,no name match within 20 km,,,,,,1.4926,
 1391,Louisiana 1,LA,gas,253.0,0.0712,EIA plant file,30.4922,-91.1864,0.0,EIA code,way/935115535,Louisiana Power Plant,30.4905,-91.1879,0.2344,0.2344,0.0
@@ -410,15 +409,15 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2401,PSEG Essex Generating Station,NJ,oil,241.0,0.0678,EIA plant file,40.7372,-74.1206,0.0,name candidate,way/767624517,Covanta Essex Company,40.7385,-74.1263,0.5054,0.5054,0.0
 629,G E Turner,FL,gas,240.73,0.0678,EIA plant file,28.8696,-81.274,0.0,no name match within 20 km,,,,,,5.8961,
 3415,Pickwick Landing Dam,TN,hydro,240.24,0.0676,EIA plant file,35.0683,-88.2494,53.1047,EIA code,relation/11638742,Pickwick Landing Dam Powerhouse,35.0703,-88.2508,0.254,0.254,53.3013
-152,Davis Dam,AZ,hydro,240.0,0.0676,EIA plant file,35.197,-114.5707,2.0318,EIA code,way/75355415,Davis Powerplant,35.1971,-114.5702,0.0439,0.0439,2.0114
-1407,A B Paterson,LA,gas,240.0,0.0676,EIA plant file,30.0158,-90.0256,0.0,no name match within 20 km,,,,,,0.5466,
-2692,Lewiston Niagara,NY,storage,240.0,0.0676,EIA plant file,43.143,-79.022,0.0222,EIA code,way/111646274,Lewiston Pump-Generating Plant,43.1426,-79.0218,0.0394,0.0394,0.0346
-3419,Watts Bar Fossil,TN,coal,240.0,0.0676,EIA plant file,35.6108,-84.7811,34.8207,name candidate,way/158980767,Watts Bar Dam Powerhouse,35.6204,-84.7838,1.0913,1.0913,34.7096
+152,Davis Dam,AZ,hydro,240.0,0.0675,EIA plant file,35.197,-114.5707,2.0318,EIA code,way/75355415,Davis Powerplant,35.1971,-114.5702,0.0439,0.0439,2.0114
+1407,A B Paterson,LA,gas,240.0,0.0675,EIA plant file,30.0158,-90.0256,0.0,no name match within 20 km,,,,,,0.5466,
+2692,Lewiston Niagara,NY,storage,240.0,0.0675,EIA plant file,43.143,-79.022,0.0222,EIA code,way/111646274,Lewiston Pump-Generating Plant,43.1426,-79.0218,0.0394,0.0394,0.0346
+3419,Watts Bar Fossil,TN,coal,240.0,0.0675,EIA plant file,35.6108,-84.7811,34.8207,name candidate,way/158980767,Watts Bar Dam Powerhouse,35.6204,-84.7838,1.0913,1.0913,34.7096
 2779,Fontana Dam,NC,hydro,238.5,0.0671,EIA plant file,35.4507,-83.805,29.6622,EIA code,way/120335561,Fontana Dam Powerhouse,35.4517,-83.8046,0.1212,0.1212,29.5777
 54134,Great Northern Paper,ME,oil,237.64,0.0669,EIA plant file,45.6472,-68.7044,73.3992,EIA code,way/508693141,Millinocket Mill Power Station,45.6471,-68.7047,0.0229,0.0229,73.3975
 1048,Milton L Kapp,IA,coal,237.2,0.0668,EIA plant file,41.8081,-90.2336,16.6186,no name match within 20 km,,,,,,3.7378,
 2444,Rio Grande,NM,gas,234.0,0.0659,EIA plant file,31.8047,-106.5472,0.0,EIA code,way/669794725,Rio Grande Power Plant,31.8049,-106.5485,0.1225,0.1225,0.0
-1043,Frank E Ratts,IN,coal,233.2,0.0657,EIA plant file,38.5201,-87.2662,48.2702,name candidate,relation/21395759,RATTS 1 and Heirloom Solar,38.5187,-87.1902,6.6123,1.3996,51.0009
+1043,Frank E Ratts,IN,coal,233.2,0.0656,EIA plant file,38.5201,-87.2662,48.2702,name candidate,relation/21395759,RATTS 1 and Heirloom Solar,38.5187,-87.1902,6.6123,1.3996,51.0009
 647,Hookers Point,FL,oil,232.6,0.0655,EIA plant file,27.9375,-82.4444,0.0,no name match within 20 km,,,,,,2.6566,
 465,Arapahoe,CO,coal,232.0,0.0653,EIA plant file,39.67,-105.0028,0.0,name candidate,way/851424889,Arapahoe Station,39.6705,-105.0023,0.0642,0.0642,0.0
 2844,Poston,OH,coal,232.0,0.0653,county pop-weighted centroid (2020),39.3427,-82.0996,36.5719,no name match within 20 km,,,,,,1.916,
@@ -427,18 +426,19 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 733,Kraft,GA,coal,229.9,0.0647,EIA plant file,32.1486,-81.1458,0.0,no name match within 20 km,,,,,,4.0278,
 1081,Riverside,IA,coal,229.5,0.0646,EIA plant file,41.54,-90.4481,0.0,no name match within 20 km,,,,,,0.0233,
 2277,Sheldon,NE,coal,228.65,0.0644,EIA plant file,40.5589,-96.7847,18.8696,EIA code,way/403198412,Sheldon Power Station,40.5616,-96.7867,0.3389,0.1377,18.6765
-1642,Essential Power Massachusetts LLC,MA,oil,228.23,0.0643,EIA plant file,42.095,-72.595,0.0,no name match within 20 km,,,,,,0.3009,
+1642,Essential Power Massachusetts LLC,MA,oil,228.23,0.0642,EIA plant file,42.095,-72.595,0.0,no name match within 20 km,,,,,,0.3009,
 2324,Reid Gardner,NV,coal,228.0,0.0642,EIA plant file,36.6573,-114.6333,52.9363,EIA code,way/1468623517,Reid Gardner Storage,36.6586,-114.6344,0.1672,0.1672,52.9823
 116,Ocotillo,AZ,gas,227.272,0.064,EIA plant file,33.4225,-111.9122,0.0,EIA code,way/30408669,APS Ocotillo Power Plant,33.4256,-111.9134,0.3621,0.3621,0.0
 3145,Holtwood,PA,coal,225.2,0.0634,EIA plant file,39.8272,-76.3318,13.9811,EIA code,relation/11786850,Holtwood Dam,39.8272,-76.3315,0.0259,0.0259,13.9723
 4,Walter Bouldin Dam,AL,hydro,225.0,0.0633,EIA plant file,32.5839,-86.2831,7.6189,EIA code,way/1014206635,Walter Bouldin Dam,32.5828,-86.2834,0.1192,0.1192,7.5113
 2051,Delta,MS,gas,225.0,0.0633,EIA plant file,33.7947,-90.7139,130.0844,no name match within 20 km,,,,,,17.7106,
 3451,Dallas,TX,gas,223.75,0.063,county pop-weighted centroid (2020),32.8098,-96.7876,0.0,name candidate,way/1475136390,SMT Dallas BESS,32.7768,-96.6642,12.1131,12.1131,0.0
-3251,H B Robinson,SC,coal,222.955,0.0628,EIA plant file,34.4017,-80.1589,23.8117,EIA code,way/1080961016,H. B. Robinson Nuclear Generating Station,34.4029,-80.1592,0.1352,0.1352,23.8997
+3251,H B Robinson,SC,coal,222.955,0.0627,EIA plant file,34.4017,-80.1589,23.8117,EIA code,way/1080961016,H. B. Robinson Nuclear Generating Station,34.4029,-80.1592,0.1352,0.1352,23.8997
 1729,Fermi,MI,oil,222.0,0.0625,EIA plant file,41.9631,-83.2581,1.5985,EIA code,way/104526986,Enrico Fermi Nuclear Generating Station,41.9608,-83.2655,0.6624,0.6624,1.3231
 2393,Gilbert,NJ,oil,221.3,0.0623,EIA plant file,40.5658,-75.1639,9.6364,EIA code,way/41060488,Gilbert Generating Station,40.5674,-75.1602,0.3578,0.3578,9.5987
 1696,B E Morrow,MI,gas,221.0,0.0622,EIA plant file,42.2802,-85.4925,0.2815,no name match within 20 km,,,,,,0.2292,
 3442,La Palma,TX,gas,219.2,0.0617,EIA plant file,26.1331,-97.6389,0.0,no name match within 20 km,,,,,,8.6501,
+2503,59th Street,NY,oil,218.704,0.0616,EIA plant file,40.7713,-73.9912,0.0,EIA code,way/269210910,West 59th Street Generating Station,40.7719,-73.9921,0.1049,0.1049,0.0
 3934,Cabin Creek,WV,coal,217.0,0.0611,county pop-weighted centroid (2020),38.3633,-81.6582,0.0,no name match within 20 km,,,,,,14.538,
 2817,Leland Olds,ND,coal,216.0,0.0608,EIA plant file,47.2808,-101.3212,52.5401,EIA code,way/870613222,Leland Olds Station,47.2791,-101.3158,0.4517,0.4517,52.1707
 2640,Rochester 3,NY,coal,215.2,0.0606,EIA plant file,43.1617,-77.6181,0.0,name candidate,way/1155620094,City of Rochester Solar,43.1778,-77.6765,5.0637,0.2598,0.0
@@ -469,9 +469,9 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2367,Schiller,NH,coal,196.25,0.0552,EIA plant file,43.0978,-70.7842,0.0,no name match within 20 km,,,,,,0.6414,
 341,Long Beach Generation,CA,oil,196.0,0.0552,EIA plant file,33.7641,-118.2248,0.0,EIA code,way/448066895,Long Beach Generating Station,33.7641,-118.2267,0.175,0.175,0.0
 2857,Edgewater,OH,coal,192.87,0.0543,EIA plant file,41.4681,-82.1869,0.0,no name match within 20 km,,,,,,7.5912,
-2831,Dick's Creek,OH,gas_peaker,191.94,0.054,EIA plant file,39.465,-84.3778,0.0,EIA code,way/943705723,Dicks Creek Power Plant,39.4658,-84.3771,0.1042,0.1042,0.0
+2831,Dick's Creek,OH,gas_peaker,192.14,0.0541,EIA plant file,39.465,-84.3778,0.0,EIA code,way/943705723,Dicks Creek Power Plant,39.4658,-84.3771,0.1042,0.1042,0.0
 2187,J E Corette Plant,MT,coal,191.0,0.0538,EIA plant file,45.7756,-108.481,0.0,no name match within 20 km,,,,,,5.8942,
-699,Arkwright,GA,coal,190.58,0.0537,EIA plant file,32.9269,-83.6994,0.1347,no name match within 20 km,,,,,,15.2068,
+699,Arkwright,GA,coal,190.58,0.0536,EIA plant file,32.9269,-83.6994,0.1347,no name match within 20 km,,,,,,15.2068,
 435,White Rock/Slab Creek,CA,hydro,190.0,0.0535,EIA plant file,38.7653,-120.7874,13.4485,EIA code,way/148290846,White Rock Powerhouse,38.7651,-120.7869,0.0464,0.0464,13.4495
 525,Hayden,CO,coal,190.0,0.0535,EIA plant file,40.4856,-107.185,166.1827,EIA code,way/864234576,Hayden Station,40.4881,-107.1841,0.2911,0.2911,166.1855
 2322,Clark,NV,gas,190.0,0.0535,EIA plant file,36.0875,-115.0507,0.0,EIA code,way/27738479,Edward W. Clark Generating Station,36.0876,-115.0506,0.0108,0.0108,0.0
@@ -480,15 +480,14 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3438,J L Bates,TX,gas,188.7,0.0531,EIA plant file,26.2222,-98.3944,0.0,no name match within 20 km,,,,,,1.5721,
 3644,Carbon,UT,coal,188.636,0.0531,EIA plant file,39.7272,-110.8644,72.5806,no name match within 20 km,,,,,,18.9173,
 55029,De Pere Energy Center,WI,gas_peaker,187.255,0.0527,EIA plant file,44.4486,-88.072,0.0,EIA code,way/480351203,De Pere Energy Center,44.4486,-88.0722,0.0171,0.0171,0.0
-3476,Knox Lee,TX,gas,186.0,0.0524,EIA plant file,32.3766,-94.6415,3.0177,EIA code,way/936532372,Knox Lee Power Plant,32.3765,-94.6415,0.0158,0.0158,3.0121
+3476,Knox Lee,TX,gas,186.0,0.0523,EIA plant file,32.3766,-94.6415,3.0177,EIA code,way/936532372,Knox Lee Power Plant,32.3765,-94.6415,0.0158,0.0158,3.0121
 6623,Fort Peck,MT,hydro,185.3,0.0522,EIA plant file,48.0122,-106.4123,282.4489,EIA code,way/753664626,Fort Peck Power Plant,48.0126,-106.4116,0.0683,0.0683,282.5151
 1645,Yankee Rowe,MA,nuclear,185.0,0.0521,county pop-weighted centroid (2020),42.5782,-72.5592,16.8913,no name match within 20 km,,,,,,0.7829,
 3992,Blount Street,WI,coal,184.8,0.052,EIA plant file,43.0789,-89.3744,0.0,EIA code,way/654806717,Blount Generating Station,43.079,-89.3742,0.0236,0.0236,0.0
-2503,59th Street,NY,oil,183.704,0.0517,EIA plant file,40.7713,-73.9912,0.0,EIA code,way/269210910,West 59th Street Generating Station,40.7719,-73.9921,0.1049,0.1049,0.0
-169,Harvey Couch,AR,gas,182.8,0.0515,EIA plant file,33.3592,-93.4649,46.7339,none within 20 km,,,,,,,
+169,Harvey Couch,AR,gas,182.8,0.0514,EIA plant file,33.3592,-93.4649,46.7339,none within 20 km,,,,,,,
 3945,FirstEnergy Rivesville,WV,coal,182.75,0.0514,EIA plant file,39.5314,-80.1131,12.0457,no name match within 20 km,,,,,,5.4512,
 56163,Kennecott Power Plant,UT,coal,182.0,0.0512,EIA plant file,40.7119,-112.1225,0.935,EIA code,way/1070098089,Kennecott Copper Power Plant,40.7113,-112.1231,0.0777,0.0777,0.9829
-4140,Alma,WI,coal,181.0,0.051,EIA plant file,44.3083,-91.9111,46.9323,no name match within 20 km,,,,,,1.1707,
+4140,Alma,WI,coal,181.0,0.0509,EIA plant file,44.3083,-91.9111,46.9323,no name match within 20 km,,,,,,1.1707,
 450,Spring Creek,CA,hydro,180.0,0.0507,EIA plant file,40.6281,-122.4675,1.2524,EIA code,way/150426795,Spring Creek Powerhouse,40.6281,-122.4675,0.0021,0.0021,1.2518
 3100,J H Reed,PA,other,180.0,0.0507,county pop-weighted centroid (2020),40.4478,-79.9716,0.0,no name match within 20 km,,,,,,6.3716,
 1233,Fort Dodge,KS,gas,179.75,0.0506,EIA plant file,37.7328,-99.9497,206.2651,EIA code,way/925611860,Fort Dodge power plant,37.7323,-99.9493,0.0676,0.0676,206.2329
@@ -507,31 +506,31 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2824,Stanton,ND,coal,172.0,0.0484,EIA plant file,47.2866,-101.3319,53.5145,no name match within 20 km,,,,,,1.4793,
 2843,Picway,OH,coal,170.75,0.0481,EIA plant file,39.7933,-83.0097,1.9847,no name match within 20 km,,,,,,6.5186,
 6431,Gorge,WA,hydro,170.61,0.048,EIA plant file,48.6981,-121.2086,76.773,EIA code,way/184792900,Gorge Powerhouse,48.6757,-121.2404,3.4121,3.4121,73.8916
-727,Mitchell (GA),GA,coal,170.0,0.0479,EIA plant file,31.4447,-84.1347,6.245,no name match within 20 km,,,,,,8.2843,
-1416,Arsenal Hill,LA,gas,170.0,0.0479,EIA plant file,32.5181,-93.7611,0.0,EIA code,way/488598781,Arsenal Hill Power Plant,32.5173,-93.7629,0.1886,0.1886,0.0
-3008,Mooreland,OK,gas,170.0,0.0479,EIA plant file,36.4372,-99.2254,112.2441,EIA code,way/686683639,Mooreland Power Plant,36.4372,-99.2254,0.0061,0.0061,112.239
+727,Mitchell (GA),GA,coal,170.0,0.0478,EIA plant file,31.4447,-84.1347,6.245,no name match within 20 km,,,,,,8.2843,
+1416,Arsenal Hill,LA,gas,170.0,0.0478,EIA plant file,32.5181,-93.7611,0.0,EIA code,way/488598781,Arsenal Hill Power Plant,32.5173,-93.7629,0.1886,0.1886,0.0
+3008,Mooreland,OK,gas,170.0,0.0478,EIA plant file,36.4372,-99.2254,112.2441,EIA code,way/686683639,Mooreland Power Plant,36.4372,-99.2254,0.0061,0.0061,112.239
 1553,Gould Street,MD,oil,169.5,0.0477,EIA plant file,39.2663,-76.6047,0.0,no name match within 20 km,,,,,,1.2442,
 334,Riverside Canal,CA,gas,169.0,0.0476,EIA-860M inventory,34.0228,-117.3303,0.0,name candidate,relation/17393824,Broadway 2 - UC Riverside,33.9728,-117.3345,5.5663,0.3198,0.0
 249,James B Black,CA,hydro,168.6,0.0475,EIA plant file,40.9923,-121.9752,45.0052,EIA code,way/896560639,James B. Black Powerhouse,40.9925,-121.975,0.032,0.032,45.0364
 2188,Selis Ksanka Qlispe,MT,hydro,168.0,0.0473,EIA plant file,47.6777,-114.2339,79.1394,EIA code,way/732542034,Seli’š Ksanka Qlispe’ Power Plant,47.6779,-114.2378,0.2902,0.2902,79.1896
 246,Humboldt Bay,CA,nuclear,167.4,0.0471,EIA plant file,40.7415,-124.2103,147.8734,EIA code,way/1071143538,Humboldt Bay Power Plant,40.7409,-124.2089,0.1363,0.1363,147.7522
 3420,Watts Bar Hydro,TN,hydro,166.5,0.0469,EIA plant file,35.6197,-84.7855,34.8831,EIA code,way/158980767,Watts Bar Dam Powerhouse,35.6204,-84.7838,0.1763,0.1763,34.7096
-3494,Permian Basin,TX,gas,166.09,0.0468,EIA plant file,31.5839,-102.9633,46.3536,EIA code,way/459877999,Permian Basin Power Plant,31.5838,-102.9637,0.0368,0.0368,46.389
-380,Dion R Holm,CA,hydro,165.0,0.0465,EIA plant file,37.8966,-119.9675,71.2822,EIA code,way/62202083,Holm Powerhouse,37.8966,-119.9686,0.0949,0.0949,71.2273
+3494,Permian Basin,TX,gas,166.09,0.0467,EIA plant file,31.5839,-102.9633,46.3536,EIA code,way/459877999,Permian Basin Power Plant,31.5838,-102.9637,0.0368,0.0368,46.389
+380,Dion R Holm,CA,hydro,165.0,0.0464,EIA plant file,37.8966,-119.9675,71.2822,EIA code,way/62202083,Holm Powerhouse,37.8966,-119.9686,0.0949,0.0949,71.2273
 3610,Mission Road,TX,gas,164.0,0.0462,EIA plant file,29.3983,-98.4892,0.0,no name match within 20 km,,,,,,8.5192,
 3317,Dolphus M Grainger,SC,coal,163.2,0.0459,EIA plant file,33.8267,-79.0534,0.1798,no name match within 20 km,,,,,,11.9244,
 1294,Kaw,KS,coal,161.28,0.0454,EIA plant file,39.0867,-94.6514,0.0,no name match within 20 km,,,,,,6.6802,
 1730,Hancock,MI,gas_peaker,160.335,0.0451,EIA plant file,42.5497,-83.4425,0.0,EIA code,relation/14345928,Hancock Power Plant,42.5496,-83.4428,0.0228,0.0228,0.0
 689,S O Purdom,FL,oil,160.0,0.045,EIA plant file,30.1623,-84.2007,23.3731,EIA code,way/719981176,S O Purdom Power Plant,30.1624,-84.2003,0.043,0.043,23.3705
 2908,Lake Road,OH,coal,160.0,0.045,EIA plant file,41.5278,-81.6494,0.0,no name match within 20 km,,,,,,1.0558,
-664,John R Kelly,FL,gas,159.71,0.045,EIA plant file,29.6461,-82.3208,0.0,EIA code,way/380632521,John R. Kelly Generating Station,29.6462,-82.321,0.0254,0.0254,0.0
+664,John R Kelly,FL,gas,159.71,0.0449,EIA plant file,29.6461,-82.3208,0.0,EIA code,way/380632521,John R. Kelly Generating Station,29.6462,-82.321,0.0254,0.0254,0.0
 1570,FirstEnergy R Paul Smith Power Station,MD,coal,159.5,0.0449,EIA plant file,39.595,-77.8269,0.1388,no name match within 20 km,,,,,,2.6481,
 50488,PPG Riverside,LA,gas,159.0,0.0448,EIA plant file,30.2217,-93.2807,0.0,EIA code,way/1178437038,PPG Powerhouse B,30.2215,-93.2807,0.0236,0.0236,0.0
 2336,Tracy,NV,gas,158.0,0.0445,EIA plant file,39.5625,-119.525,12.7276,EIA code,way/90091909,Frank A. Tracy Generating Station,39.5623,-119.5225,0.2146,0.2146,12.9166
 18,Lewis Smith Dam,AL,hydro,157.5,0.0443,EIA plant file,33.9406,-87.1077,34.0168,EIA code,way/183946505,Lewis Smith Dam,33.9406,-87.1079,0.0169,0.0169,34.0256
 1239,Riverton,KS,coal,157.5,0.0443,EIA plant file,37.0726,-94.6987,9.0807,EIA code,way/664045876,Riverton Power Plant,37.0704,-94.7008,0.3051,0.3051,9.2413
 1077,Sutherland,IA,coal,156.6,0.0441,EIA plant file,42.0473,-92.8594,50.737,no name match within 20 km,,,,,,0.2839,
-4078,Weston,WI,coal,156.5,0.0441,EIA plant file,44.8606,-89.6553,0.0058,EIA code,relation/14283068,Weston Power Plant,44.8548,-89.6532,0.6685,0.5061,0.0
+4078,Weston,WI,coal,156.5,0.044,EIA plant file,44.8606,-89.6553,0.0058,EIA code,relation/14283068,Weston Power Plant,44.8548,-89.6532,0.6685,0.5061,0.0
 3500,Collin,TX,gas,156.25,0.044,EIA-860M inventory,33.2028,-96.8106,0.7157,no name match within 20 km,,,,,,17.4014,
 10025,"RED-Rochester, LLC",NY,coal,155.675,0.0438,EIA plant file,43.1989,-77.6319,0.0,name candidate,way/583552797,RED Rochester Power Plant,43.1977,-77.6658,2.747,2.1023,0.0
 420,Broadway (CA),CA,oil,155.0,0.0436,EIA plant file,34.1254,-118.148,0.0,no name match within 20 km,,,,,,0.177,
@@ -539,9 +538,9 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 442,Judge F Carr,CA,hydro,154.4,0.0435,EIA plant file,40.6469,-122.627,14.7913,EIA code,way/489629229,Judge Francis Carr Powerhouse,40.647,-122.6269,0.0038,0.0038,14.7889
 1443,Louis Doc Bonin,LA,gas,154.4,0.0435,EIA plant file,30.238,-92.0463,0.0,no name match within 20 km,,,,,,1.1365,
 16,Martin Dam,AL,hydro,154.2,0.0434,EIA plant file,32.6804,-85.9114,33.1533,EIA code,way/190492028,Martin Powerhouse,32.68,-85.9115,0.0443,0.0443,33.1426
-2450,Reeves,NM,gas,154.0,0.0434,EIA plant file,35.171,-106.6019,0.0,EIA code,relation/14496364,Reeves Generating Station,35.1702,-106.6011,0.1119,0.1119,0.0
+2450,Reeves,NM,gas,154.0,0.0433,EIA plant file,35.171,-106.6019,0.0,EIA code,relation/14496364,Reeves Generating Station,35.1702,-106.6011,0.1119,0.1119,0.0
 675,Larsen Memorial,FL,gas,153.75,0.0433,EIA plant file,28.0491,-81.9238,0.0,EIA code,way/736863204,Larsen Memorial Power Plant,28.0493,-81.9238,0.0186,0.0186,0.0
-899,Moline,IL,gas,152.6,0.043,EIA plant file,41.51,-90.534,0.0,EIA code,relation/12841970,Moline Power Plant,41.5101,-90.5334,0.0582,0.0582,0.0
+899,Moline,IL,gas,152.6,0.0429,EIA plant file,41.51,-90.534,0.0,EIA code,relation/12841970,Moline Power Plant,41.5101,-90.5334,0.0582,0.0582,0.0
 1091,George Neal North,IA,coal,152.55,0.0429,EIA plant file,42.3252,-96.3797,5.5521,EIA code,way/921329659,George Neal Station North,42.3233,-96.3773,0.2857,0.2857,5.6631
 251,Kern,CA,oil,152.0,0.0428,county pop-weighted centroid (2020),35.3698,-118.9418,0.0,name candidate,way/1229781121,Southeast Kern River Cogen,35.4206,-118.9644,6.0062,2.6452,0.6567
 1374,Elmer Smith,KY,coal,151.0,0.0425,EIA plant file,37.7942,-87.0608,0.0,no name match within 20 km,,,,,,11.1118,
@@ -557,14 +556,14 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 638,Suwannee River,FL,oil,147.0,0.0414,EIA plant file,30.3764,-83.1806,42.9481,EIA code,way/831443352,Suwannee River Power Plant,30.3757,-83.1799,0.0994,0.0212,43.0374
 329,Coolwater,CA,gas,146.88,0.0413,EIA plant file,34.8606,-116.8539,42.6593,no name match within 20 km,,,,,,2.3961,
 1496,Mason Steam,ME,oil,146.5,0.0412,EIA-860M inventory,43.9914,-69.6708,29.704,no name match within 20 km,,,,,,2.9385,
-569,English,CT,oil,144.75,0.0408,county pop-weighted centroid (2020),41.3966,-72.9423,0.2299,no name match within 20 km,,,,,,5.8479,
+569,English,CT,oil,144.75,0.0407,county pop-weighted centroid (2020),41.3966,-72.9423,0.2299,no name match within 20 km,,,,,,5.8479,
 1004,Edwardsport,IN,coal,144.25,0.0406,EIA plant file,38.8067,-87.2472,62.2491,EIA code,way/421376688,Edwardsport Integrated Gasification Combined Cycle,38.8023,-87.2511,0.6009,0.6009,62.679
 303,Kearny,CA,gas_peaker,144.0,0.0405,EIA plant file,32.834,-117.1338,0.0,name candidate,relation/13791348,Kearny North Energy Storage,32.8334,-117.134,0.0674,0.0674,0.0
 1555,Notch Cliff,MD,gas_peaker,144.0,0.0405,EIA plant file,39.4217,-76.5087,0.2928,no name match within 20 km,,,,,,2.6674,
 2982,Salina,OK,storage,144.0,0.0405,EIA plant file,36.2647,-95.1036,55.734,EIA code,relation/23099452,Salina Power Plant,36.2664,-95.105,0.2347,0.2347,55.6256
 272,Poe,CA,hydro,142.8,0.0402,EIA plant file,39.7229,-121.4698,23.6089,EIA code,way/154936773,Poe Powerhouse,39.7234,-121.4697,0.0535,0.0535,23.6178
 430,Camino,CA,hydro,142.5,0.0401,EIA plant file,38.8288,-120.5371,34.8578,EIA code,way/149630801,Camino Powerhouse,38.7956,-120.622,8.2301,0.7493,26.675
-684,Lake Highland,FL,gas,142.3,0.0401,county pop-weighted centroid (2020),28.5261,-81.3884,0.0,no name match within 20 km,,,,,,6.3457,
+684,Lake Highland,FL,gas,142.3,0.04,county pop-weighted centroid (2020),28.5261,-81.3884,0.0,no name match within 20 km,,,,,,6.3457,
 268,Pit 5,CA,hydro,141.6,0.0399,EIA plant file,40.9862,-121.9776,44.3701,EIA code,way/896560640,Pit 5 Powerhouse,40.9864,-121.9768,0.0733,0.0733,44.4331
 3526,Rio Pecos,TX,gas,141.5,0.0398,EIA-860M inventory,31.0867,-102.3692,78.5125,name candidate,relation/15576361,East Pecos Solar,31.0052,-102.2819,12.297,2.9166,88.2074
 451,Trinity,CA,hydro,140.0,0.0394,EIA plant file,40.7973,-122.7626,31.8453,EIA code,way/733743620,Trinity Dam Power Plant,40.7973,-122.7626,0.0067,0.0067,31.8518
@@ -577,7 +576,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2269,Harold Kramer,NE,coal,136.5,0.0384,county pop-weighted centroid (2020),41.1529,-96.0437,0.0,no name match within 20 km,,,,,,6.444,
 1606,Mount Tom,MA,coal,136.0,0.0383,EIA plant file,42.2806,-72.6055,0.0,name candidate,way/707051780,Mt. Tom Solar Project Hybrid,42.2693,-72.6035,1.2659,1.2659,0.4699
 3847,Merwin,WA,hydro,136.0,0.0383,EIA plant file,45.9567,-122.5544,17.1529,EIA code,way/357058429,Merwin Dam,45.9566,-122.5566,0.1646,0.1646,17.151
-3397,Cherokee Dam,TN,hydro,135.18,0.0381,EIA plant file,36.1682,-83.4977,2.8911,EIA code,way/419919323,Cherokee Dam Powerhouse,36.1673,-83.498,0.1055,0.1055,2.9341
+3397,Cherokee Dam,TN,hydro,135.18,0.038,EIA plant file,36.1682,-83.4977,2.8911,EIA code,way/419919323,Cherokee Dam Powerhouse,36.1673,-83.498,0.1055,0.1055,2.9341
 240,Haas,CA,hydro,135.0,0.038,EIA plant file,36.9274,-119.0202,53.8296,EIA code,way/896262393,Haas Hydro Power Plant,36.9273,-119.0205,0.0276,0.0276,53.8039
 6417,Center Hill,TN,hydro,135.0,0.038,EIA plant file,36.0972,-85.8274,49.4445,EIA code,way/1059983268,Center Hill Hydroelectric Station,36.0974,-85.8273,0.019,0.019,49.4563
 10474,4 AC Station,IN,gas,135.0,0.038,EIA plant file,41.68,-87.4264,0.0,no name match within 20 km,,,,,,0.49,
@@ -588,7 +587,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 6624,Gavins Point,NE,hydro,132.3,0.0372,EIA plant file,42.8488,-97.4815,84.5482,EIA code,way/916813886,Gavins Point Dam Powerhouse,42.8487,-97.4812,0.0266,0.0266,84.5232
 3236,Manchester Street,RI,oil,132.0,0.0372,EIA plant file,41.8167,-71.4042,0.0,EIA code,way/935098926,Manchester Street Generating Station,41.8161,-71.4049,0.0906,0.0906,0.0
 1082,Walter Scott Jr Energy Center,IA,coal,130.6,0.0368,EIA plant file,41.18,-95.8408,0.0,EIA code,way/767999391,Council Bluffs Energy Center,41.1802,-95.8378,0.2485,0.2485,0.0
-358,Mountainview,CA,gas,130.56,0.0368,EIA plant file,34.0818,-117.2418,0.0,EIA code,way/33604038,Mountain View Power Plant,34.0809,-117.2409,0.1316,0.1316,0.0
+358,Mountainview,CA,gas,130.56,0.0367,EIA plant file,34.0818,-117.2418,0.0,EIA code,way/33604038,Mountain View Power Plant,34.0809,-117.2409,0.1316,0.1316,0.0
 761,Walter F George,GA,hydro,130.0,0.0366,EIA plant file,31.6245,-85.0652,47.7516,EIA code,way/1052462615,Walter F. George Dam,31.6245,-85.065,0.0221,0.0221,47.7703
 1371,Barkley,KY,hydro,130.0,0.0366,EIA plant file,37.0217,-88.2211,23.7698,EIA code,way/847835435,Barkley Power Plant,37.0214,-88.2215,0.0495,0.0495,23.7311
 3293,Saluda Lexington,SC,hydro,130.0,0.0366,EIA plant file,34.0533,-81.2172,0.916,EIA code,way/186840913,Saluda Hydroelectric Plant,34.0534,-81.2168,0.0369,0.0369,0.8866
@@ -616,8 +615,8 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3917,Mayfield,WA,hydro,121.5,0.0342,EIA plant file,46.5035,-122.5885,31.6386,EIA code,way/803095210,Mayfield Power Plant,46.5035,-122.5927,0.3211,0.3211,31.4067
 6442,Calderwood,TN,hydro,121.5,0.0342,county pop-weighted centroid (2020),35.7532,-83.9735,0.0,none within 20 km,,,,,,,
 54900,Calderwood,TN,hydro,121.5,0.0342,EIA plant file,35.4923,-83.9806,20.7872,EIA code,way/1009118078,Calderwood,35.494,-83.9888,0.7646,0.7646,20.5054
-1564,Vienna Operations,MD,oil,120.6,0.034,EIA plant file,38.4878,-75.8208,17.4331,EIA code,relation/1082445,Vienna Generating Station,38.4872,-75.822,0.1252,0.1252,17.4579
-3400,Douglas Dam,TN,hydro,120.6,0.034,EIA plant file,35.9623,-83.5393,14.4867,EIA code,way/425223018,Douglas Dam Powerhouse,35.9616,-83.5389,0.0822,0.0822,14.5406
+1564,Vienna Operations,MD,oil,120.6,0.0339,EIA plant file,38.4878,-75.8208,17.4331,EIA code,relation/1082445,Vienna Generating Station,38.4872,-75.822,0.1252,0.1252,17.4579
+3400,Douglas Dam,TN,hydro,120.6,0.0339,EIA plant file,35.9623,-83.5393,14.4867,EIA code,way/425223018,Douglas Dam Powerhouse,35.9616,-83.5389,0.0822,0.0822,14.5406
 447,Parker Dam,CA,hydro,120.0,0.0338,EIA plant file,34.2953,-114.1402,19.8363,EIA code,way/77275141,Parker Dam,34.2953,-114.1402,0.0078,0.0078,19.8441
 1167,Muscatine Plant #1,IA,coal,120.0,0.0338,EIA plant file,41.3917,-91.0569,33.2357,EIA code,way/249936499,Muscatine Power Plant,41.3885,-91.0602,0.4515,0.4515,33.6282
 3083,Lookout Point,OR,hydro,120.0,0.0338,EIA plant file,43.9153,-122.7531,15.5808,EIA code,way/358456900,Lookout Point Power Plant,43.9153,-122.7535,0.0338,0.0338,15.5644
@@ -647,7 +646,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2383,Missouri Avenue,NJ,coal,113.8,0.032,EIA plant file,39.3662,-74.4441,0.0,no name match within 20 km,,,,,,0.3023,
 113,Cholla,AZ,coal,113.636,0.032,EIA plant file,34.9394,-110.3033,113.4334,no name match within 20 km,,,,,,15.2374,
 2513,Far Rockaway,NY,oil,113.6,0.032,EIA plant file,40.6109,-73.761,0.0,no name match within 20 km,,,,,,0.0773,
-1243,Neosho,KS,gas,113.5,0.032,EIA plant file,37.3056,-95.1103,48.4942,none within 20 km,,,,,,,
+1243,Neosho,KS,gas,113.5,0.0319,EIA plant file,37.3056,-95.1103,48.4942,none within 20 km,,,,,,,
 3503,River Crest,TX,gas,112.5,0.0317,EIA plant file,33.3931,-95.1467,89.8173,no name match within 20 km,,,,,,12.8539,
 57842,Wabash Valley Power IGCC,IN,coal,112.5,0.0317,EIA plant file,39.53,-87.4247,1.6577,EIA code,way/1083014888,Wabash Valley Power IGCC,39.5324,-87.4262,0.2934,0.2934,1.857
 182,Beaver Dam (AR),AR,hydro,112.0,0.0315,EIA plant file,36.4215,-93.8474,21.8513,EIA code,way/727932369,Beaver Dam,36.4222,-93.8472,0.0818,0.0818,21.8822
@@ -672,7 +671,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 734,Riverside,GA,gas,106.028,0.0298,EIA plant file,32.0836,-81.0956,0.0,no name match within 20 km,,,,,,3.5908,
 2330,Fort Churchill,NV,gas,105.174,0.0296,EIA plant file,39.1281,-119.1322,46.0138,EIA code,relation/10078056,Fort Churchill Generating Station,39.1245,-119.1321,0.4017,0.4017,46.0935
 422,Glenarm,CA,oil,105.0,0.0296,EIA plant file,34.126,-118.1494,0.0,EIA code,way/460122722,Glenarm Power Plant,34.1266,-118.1492,0.0742,0.0742,0.0
-1006,Miami Wabash,IN,oil,104.62,0.0295,EIA plant file,40.7884,-85.8178,36.0008,no name match within 20 km,,,,,,19.17,
+1006,Miami Wabash,IN,oil,104.62,0.0294,EIA plant file,40.7884,-85.8178,36.0008,no name match within 20 km,,,,,,19.17,
 1888,Fox Lake,MN,coal,104.6,0.0294,EIA plant file,43.6728,-94.7075,73.8409,no name match within 20 km,,,,,,9.3031,
 124,Demoss Petrie,AZ,gas,104.5,0.0294,EIA plant file,32.2523,-110.9921,0.0,EIA code,way/960202501,Demoss Petrie Power Plant,32.2522,-110.9921,0.0125,0.0125,0.0
 1717,Saginaw River,MI,other,104.0,0.0293,county pop-weighted centroid (2020),43.3991,-83.9964,0.0,no name match within 20 km,,,,,,8.8136,
@@ -688,15 +687,15 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3411,Norris Dam,TN,hydro,100.8,0.0284,EIA plant file,36.2242,-84.0914,3.1863,EIA code,way/971407524,Norris Dam Powerhouse,36.224,-84.0916,0.0268,0.0268,3.175
 375,Magnolia,CA,gas,100.644,0.0283,EIA plant file,34.1781,-118.3156,0.0,name candidate,way/31985994,Magnolia Power Project,34.1785,-118.3146,0.1026,0.0965,0.0
 2758,Roanoke Rapids,NC,hydro,100.08,0.0282,EIA plant file,36.4789,-77.6722,48.0266,EIA code,way/1088960825,Roanoke Rapids Power Plant,36.4791,-77.6721,0.0264,0.0264,48.0531
-13,Jordan Dam,AL,hydro,100.0,0.0282,EIA plant file,32.6189,-86.2548,12.3168,EIA code,way/259093314,Jordan Dam,32.6188,-86.2555,0.0675,0.0675,12.2694
-381,Moccasin,CA,hydro,100.0,0.0282,EIA plant file,37.8094,-120.2993,50.3577,EIA code,way/28665170,Moccasin Powerhouse,37.8093,-120.2994,0.0134,0.0134,50.3472
-1007,Noblesville,IN,coal,100.0,0.0282,EIA plant file,40.0969,-85.9714,1.8365,EIA code,way/741340893,Noblesville Power Plant,40.0984,-85.9714,0.1631,0.1631,2.0007
-2790,R M Heskett,ND,coal,100.0,0.0282,EIA plant file,46.8669,-100.8836,0.2725,EIA code,way/676408877,Heskett Station,46.8672,-100.8856,0.1523,0.1523,0.3998
-3077,Detroit,OR,hydro,100.0,0.0282,EIA plant file,44.7224,-122.2511,46.6384,EIA code,way/700760530,Detroit Power Plant,44.7225,-122.2515,0.0307,0.0307,46.6077
-3101,Shippingport,PA,nuclear,100.0,0.0282,county pop-weighted centroid (2020),40.6843,-80.302,0.0,no name match within 20 km,,,,,,2.0421,
-3426,Old Hickory,TN,hydro,100.0,0.0282,EIA plant file,36.2972,-86.6556,0.0479,EIA code,way/379808120,Old Hickory Power Plant,36.2973,-86.6556,0.0132,0.0132,0.0369
-3805,Reeves Ave,VA,oil,100.0,0.0282,county pop-weighted centroid (2020),36.8962,-76.2606,0.0,no name match within 20 km,,,,,,5.7194,
-6415,Broken Bow Dam,OK,hydro,100.0,0.0282,EIA plant file,34.1388,-94.6845,86.3071,EIA code,way/1070460988,Broken Bow Dam,34.1388,-94.6846,0.0053,0.0053,86.3103
+13,Jordan Dam,AL,hydro,100.0,0.0281,EIA plant file,32.6189,-86.2548,12.3168,EIA code,way/259093314,Jordan Dam,32.6188,-86.2555,0.0675,0.0675,12.2694
+381,Moccasin,CA,hydro,100.0,0.0281,EIA plant file,37.8094,-120.2993,50.3577,EIA code,way/28665170,Moccasin Powerhouse,37.8093,-120.2994,0.0134,0.0134,50.3472
+1007,Noblesville,IN,coal,100.0,0.0281,EIA plant file,40.0969,-85.9714,1.8365,EIA code,way/741340893,Noblesville Power Plant,40.0984,-85.9714,0.1631,0.1631,2.0007
+2790,R M Heskett,ND,coal,100.0,0.0281,EIA plant file,46.8669,-100.8836,0.2725,EIA code,way/676408877,Heskett Station,46.8672,-100.8856,0.1523,0.1523,0.3998
+3077,Detroit,OR,hydro,100.0,0.0281,EIA plant file,44.7224,-122.2511,46.6384,EIA code,way/700760530,Detroit Power Plant,44.7225,-122.2515,0.0307,0.0307,46.6077
+3101,Shippingport,PA,coal,100.0,0.0281,county pop-weighted centroid (2020),40.6843,-80.302,0.0,no name match within 20 km,,,,,,2.0421,
+3426,Old Hickory,TN,hydro,100.0,0.0281,EIA plant file,36.2972,-86.6556,0.0479,EIA code,way/379808120,Old Hickory Power Plant,36.2973,-86.6556,0.0132,0.0132,0.0369
+3805,Reeves Ave,VA,oil,100.0,0.0281,county pop-weighted centroid (2020),36.8962,-76.2606,0.0,no name match within 20 km,,,,,,5.7194,
+6415,Broken Bow Dam,OK,hydro,100.0,0.0281,EIA plant file,34.1388,-94.6845,86.3071,EIA code,way/1070460988,Broken Bow Dam,34.1388,-94.6846,0.0053,0.0053,86.3103
 976,Marion,IL,coal,99.0,0.0279,EIA plant file,37.6197,-88.9531,56.6335,EIA code,relation/14411543,Marion Power Plant,37.6168,-88.9555,0.3874,0.3874,56.2801
 2008,Silver Lake,MN,coal,99.0,0.0279,EIA plant file,44.0282,-92.4604,0.0,no name match within 20 km,,,,,,0.9165,
 642,Scholz,FL,coal,98.0,0.0276,EIA plant file,30.6692,-84.8869,49.5738,no name match within 20 km,,,,,,5.0158,
@@ -723,7 +722,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 50846,"Atlantic Alumina, Gramercy Operations",LA,gas,92.7,0.0261,EIA plant file,30.054,-90.6693,0.0,EIA code,way/1175858608,Atlantic Alumina Cogen,30.0578,-90.6686,0.4268,0.4268,0.0
 1058,Sixth Street,IA,coal,92.25,0.026,EIA plant file,41.9848,-91.6686,0.0,no name match within 20 km,,,,,,3.4554,
 320,Big Creek 4,CA,hydro,92.0,0.0259,EIA plant file,37.139,-119.4898,32.8528,EIA code,way/169674283,Big Creek 4 Power Station,37.139,-119.49,0.0178,0.0178,32.8491
-1595,Kendall Square Station,MA,oil,90.77,0.0256,EIA plant file,42.3633,-71.0792,0.0,EIA code,way/891350340,Kendall Square Cogeneration Station,42.3634,-71.08,0.068,0.068,0.0
+1595,Kendall Square Station,MA,oil,90.77,0.0255,EIA plant file,42.3633,-71.0792,0.0,EIA code,way/891350340,Kendall Square Cogeneration Station,42.3634,-71.08,0.068,0.068,0.0
 2682,S A Carlson,NY,coal,90.7,0.0255,EIA plant file,42.0933,-79.2478,57.1699,EIA code,way/617324535,Samuel A. Carlson Electric Generating Station,42.0935,-79.2475,0.0358,0.0358,57.1941
 1706,Gaylord,MI,gas_peaker,90.6,0.0255,EIA plant file,45.0306,-84.7039,63.5551,name candidate,way/436328673,Gaylord Power Plant,45.0045,-84.7215,3.2121,2.1067,61.269
 3600,Marshall Ford,TX,hydro,90.5,0.0255,EIA plant file,30.3899,-97.9073,0.2838,EIA code,way/508684688,Marshall Ford Power Plant,30.3899,-97.9081,0.0722,0.0722,0.2982
@@ -733,14 +732,14 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 6419,Eufaula Dam,OK,hydro,90.0,0.0253,EIA plant file,35.3069,-95.3572,74.4132,EIA code,way/143042786,Eufaula Dam,35.3069,-95.3574,0.0205,0.0205,74.4075
 6558,D G Hunter,LA,gas,90.0,0.0253,EIA plant file,31.3207,-92.4613,0.0,EIA code,way/860699629,D. G. Hunter Power Station,31.3209,-92.4631,0.1705,0.1705,0.0
 3067,Carmen Smith,OR,hydro,89.965,0.0253,EIA plant file,44.286,-122.0414,57.6832,EIA code,way/345999993,Carmen Smith Power Plant,44.2859,-122.0412,0.0139,0.0139,57.6705
-443,Keswick,CA,hydro,89.0,0.0251,EIA plant file,40.6119,-122.4464,0.15,EIA code,way/938908288,Keswick Dam Power Station,40.6119,-122.4464,0.004,0.004,0.1492
+443,Keswick,CA,hydro,89.0,0.025,EIA plant file,40.6119,-122.4464,0.15,EIA code,way/938908288,Keswick Dam Power Station,40.6119,-122.4464,0.004,0.004,0.1492
 20,Weiss Dam,AL,hydro,87.75,0.0247,EIA plant file,34.1721,-85.7538,22.3382,EIA code,way/606808107,Weiss Dam,34.1323,-85.7939,5.7654,5.7654,16.8466
 2858,Gorge,OH,coal,87.5,0.0246,county pop-weighted centroid (2020),41.1162,-81.5119,0.0,no name match within 20 km,,,,,,4.2394,
 3858,Shuffleton,WA,oil,87.5,0.0246,county pop-weighted centroid (2020),47.5505,-122.2304,0.0,no name match within 20 km,,,,,,12.726,
 1244,Ripley,KS,gas,87.3,0.0246,county pop-weighted centroid (2020),37.6803,-97.3444,0.0,no name match within 20 km,,,,,,7.5915,
 120,Yucca,AZ,gas,86.7,0.0244,EIA plant file,32.7214,-114.7106,1.878,EIA code,way/90961472,Yucca Power Plant,32.7216,-114.7109,0.0306,0.0306,1.9082
 121,Yuma Axis,AZ,gas,86.7,0.0244,county pop-weighted centroid (2020),32.6414,-114.6054,0.0,name candidate,way/1073692884,Yuma Cogeneration Associates,32.7287,-114.6542,10.7254,2.918,0.3251
-2529,AES Hickling LLC,NY,coal,86.5,0.0244,EIA-860M inventory,42.1231,-76.9831,2.0282,no name match within 20 km,,,,,,0.0891,
+2529,AES Hickling LLC,NY,coal,86.5,0.0243,EIA-860M inventory,42.1231,-76.9831,2.0282,no name match within 20 km,,,,,,0.0891,
 512,Blue Mesa,CO,hydro,86.4,0.0243,EIA plant file,38.4532,-107.3375,112.7409,EIA code,way/312682441,Blue Mesa Powerplant,38.4531,-107.3375,0.0054,0.0054,112.7445
 2981,Pensacola,OK,hydro,86.3,0.0243,EIA plant file,36.4675,-95.0414,60.1399,EIA code,way/137443211,Pensacola Power Plant,36.4682,-95.0409,0.0872,0.0872,60.0927
 759,Buford,GA,hydro,86.0,0.0242,EIA plant file,34.1623,-84.0774,0.0,EIA code,way/171642665,Buford Dam,34.1616,-84.076,0.1419,0.1419,0.0
@@ -775,7 +774,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3080,Green Peter,OR,hydro,80.0,0.0225,EIA plant file,44.4494,-122.5494,43.382,EIA code,way/1213748131,Green Peter Dam,44.4501,-122.5492,0.0824,0.0824,43.3677
 3028,John C Boyle,OR,hydro,79.99,0.0225,EIA plant file,42.0936,-122.0703,47.7968,no name match within 20 km,,,,,,14.0042,
 2195,Thompson Falls,MT,hydro,79.9,0.0225,EIA plant file,47.5932,-115.3582,104.1834,EIA code,way/1007491810,Thompson Falls Hydroelectric Power Station,47.5936,-115.3601,0.151,0.151,104.0327
-1400,Teche,LA,gas,79.399,0.0224,EIA plant file,29.8222,-91.5425,37.5208,EIA code,way/842252594,Cleco Teche Power Station,29.8233,-91.5441,0.1932,0.1932,37.3276
+1400,Teche,LA,gas,79.399,0.0223,EIA plant file,29.8222,-91.5425,37.5208,EIA code,way/842252594,Cleco Teche Power Station,29.8233,-91.5441,0.1932,0.1932,37.3276
 269,Pit 6,CA,hydro,79.2,0.0223,EIA plant file,40.9226,-121.9929,38.5261,EIA code,way/896557920,Pit 6 Powerhouse,40.9222,-121.9926,0.0459,0.0459,38.5191
 427,Ralston,CA,hydro,79.2,0.0223,EIA plant file,39.001,-120.7251,34.4339,EIA code,way/192782455,Ralston Powerhouse,39.0011,-120.7252,0.0138,0.0138,34.4255
 1835,Ottawa Street,MI,coal,79.0,0.0222,county pop-weighted centroid (2020),42.6884,-84.4863,0.0,no name match within 20 km,,,,,,2.7971,
@@ -783,6 +782,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 1830,James De Young,MI,coal,78.25,0.022,EIA plant file,42.7956,-86.1133,0.0,no name match within 20 km,,,,,,1.7365,
 171,Mabelvale,AR,gas_peaker,78.2,0.022,EIA plant file,34.636,-92.4096,0.0,no name match within 20 km,,,,,,13.1052,
 7652,US DOE Savannah River Site (D Area),SC,coal,78.2,0.022,EIA-860M inventory,33.2906,-81.6831,19.6704,name candidate,relation/20818407,Savannah River Site Biomass Cogen,33.2746,-81.6873,1.8186,1.8186,21.329
+1097,Merl Parr,IA,oil,77.04,0.0217,EIA plant file,43.0563,-92.6932,57.8293,no name match within 20 km,,,,,,3.4881,
 1492,Harris Hydro,ME,hydro,76.5,0.0215,EIA plant file,45.4592,-69.8658,105.5491,EIA code,way/457754853,Harris Hydro,45.4591,-69.8653,0.0415,0.0415,105.5118
 3395,Boone Dam,TN,hydro,76.4,0.0215,EIA plant file,36.4403,-82.4381,0.9219,EIA code,way/941065698,Boone Dam,36.4404,-82.4376,0.0442,0.0442,0.8873
 6492,Station L,OR,oil,76.0,0.0214,county pop-weighted centroid (2020),45.5179,-122.5912,0.0,no name match within 20 km,,,,,,5.7482,
@@ -805,7 +805,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 54001,Pittsburg Power Plant,CA,gas_peaker,74.0,0.0208,EIA-860M inventory,38.0261,-120.15,72.7282,no name match within 20 km,,,,,,17.7909,
 222,Caribou 1,CA,hydro,73.85,0.0208,EIA plant file,40.0855,-121.1482,62.4893,EIA code,way/896330859,Caribou Powerhouses,40.0856,-121.1486,0.0321,0.0321,62.476
 2947,Arbuckle,OK,gas,73.5,0.0207,EIA plant file,34.5117,-96.9797,75.0136,no name match within 20 km,,,,,,7.6657,
-3176,Hunlock Power Station,PA,coal,72.998,0.0206,EIA plant file,41.2006,-76.07,3.5653,EIA code,way/862782983,Hunlock Power Station,41.2017,-76.07,0.126,0.126,3.6666
+3176,Hunlock Power Station,PA,coal,72.998,0.0205,EIA plant file,41.2006,-76.07,3.5653,EIA code,way/862782983,Hunlock Power Station,41.2017,-76.07,0.126,0.126,3.6666
 11,H Neely Henry Dam,AL,hydro,72.9,0.0205,EIA plant file,33.7845,-86.0524,7.6272,EIA code,way/1014947564,H. Neely Henry Dam,33.7841,-86.0526,0.0455,0.0455,7.669
 220,Bucks Creek,CA,hydro,72.6,0.0204,EIA plant file,39.9106,-121.3277,39.6029,EIA code,way/155166323,Bucks Creek Powerhouse,39.9106,-121.3277,0.0055,0.0055,39.5992
 17,Mitchell Dam,AL,hydro,72.5,0.0204,EIA plant file,32.806,-86.4449,30.6356,EIA code,way/39994852,Mitchell Dam,32.8055,-86.4448,0.0578,0.0578,30.5777
@@ -886,7 +886,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 514,Morrow Point,CO,hydro,60.0,0.0169,EIA plant file,38.4518,-107.5393,100.3942,EIA code,node/1215416738,Morrow Point Dam Powerhouse,38.4517,-107.5392,0.012,0.012,100.406
 720,Oliver Dam,GA,hydro,60.0,0.0169,EIA plant file,32.5155,-85.0004,0.1355,EIA code,way/120329100,Oliver Dam,32.5157,-84.9992,0.1165,0.1165,0.244
 816,Lower Salmon,ID,hydro,60.0,0.0169,EIA plant file,42.8416,-114.9036,41.9686,EIA code,way/1396121494,Lower Salmon Dam,42.8416,-114.9037,0.009,0.009,41.9724
-1039,Johnson Street,IN,coal,60.0,0.0169,county pop-weighted centroid (2020),39.8433,-84.9487,46.5991,no name match within 20 km,,,,,,1.5579,
 2052,Natchez,MS,gas,60.0,0.0169,EIA plant file,31.5987,-91.3464,96.5561,none within 20 km,,,,,,,
 2385,Werner,NJ,oil,60.0,0.0169,EIA plant file,40.4912,-74.281,0.0,no name match within 20 km,,,,,,2.2168,
 2728,Mountain Island,NC,hydro,60.0,0.0169,EIA plant file,35.3339,-80.9867,0.324,EIA code,way/1084139802,Mountain Island Dam,35.3342,-80.9865,0.0317,0.0317,0.2931
@@ -897,12 +896,12 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 10148,White Pine Electric Power,MI,coal,60.0,0.0169,EIA plant file,46.7644,-89.5669,185.1019,none within 20 km,,,,,,,
 50730,Fairfield Works,AL,gas,60.0,0.0169,EIA plant file,33.4885,-86.9212,0.0,no name match within 20 km,,,,,,10.2966,
 2241,C W Burdick,NE,gas,59.749,0.0168,EIA plant file,40.9228,-98.3269,0.0,EIA code,way/59139115,C.W. Burdick Power Plant,40.9231,-98.3273,0.043,0.043,0.0
-6583,Key West,FL,oil,59.5,0.0168,county pop-weighted centroid (2020),24.7474,-81.2448,104.6888,none within 20 km,,,,,,,
+6583,Key West,FL,oil,59.5,0.0167,county pop-weighted centroid (2020),24.7474,-81.2448,104.6888,none within 20 km,,,,,,,
 54090,International Paper Louisiana Mill,LA,other,59.26,0.0167,EIA-860M inventory,32.8719,-90.0839,37.3458,none within 20 km,,,,,,,
 732,Boulevard,GA,oil,59.1,0.0166,EIA plant file,32.0411,-81.145,0.0,no name match within 20 km,,,,,,2.2658,
 2169,Chamois,MO,coal,59.0,0.0166,EIA plant file,38.6839,-91.7558,31.7968,no name match within 20 km,,,,,,9.102,
-321,Big Creek 8,CA,hydro,58.8,0.0166,EIA plant file,37.2096,-119.3289,46.5521,EIA code,way/169674288,Big Creek 8 Power Station,37.2097,-119.329,0.0132,0.0132,46.5572
-52130,Whiting Refinery,IN,gas,58.8,0.0166,EIA plant file,41.6703,-87.4803,0.0,EIA code,way/1083639400,Whiting Refinery Power Station,41.6699,-87.4804,0.0397,0.0397,0.0
+321,Big Creek 8,CA,hydro,58.8,0.0165,EIA plant file,37.2096,-119.3289,46.5521,EIA code,way/169674288,Big Creek 8 Power Station,37.2097,-119.329,0.0132,0.0132,46.5572
+52130,Whiting Refinery,IN,gas,58.8,0.0165,EIA plant file,41.6703,-87.4803,0.0,EIA code,way/1083639400,Whiting Refinery Power Station,41.6699,-87.4804,0.0397,0.0397,0.0
 10605,Brunswick Cellulose,GA,other,58.7,0.0165,EIA plant file,31.1731,-81.5192,0.0,no name match within 20 km,,,,,,5.3077,
 19,Thurlow Dam,AL,hydro,58.0,0.0163,EIA plant file,32.5354,-85.8876,24.5184,EIA code,way/1082780753,Thurlow Hydroelectric Generating Plant,32.5347,-85.8891,0.1653,0.1653,24.355
 1484,Cape Gas Turbine,ME,oil,57.605,0.0162,EIA plant file,43.6436,-70.2544,0.0,EIA code,way/923804758,Cape Gas Turbine,43.644,-70.2535,0.0866,0.0866,0.0
@@ -950,7 +949,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 54901,Chilhowee,TN,hydro,50.034,0.0141,EIA plant file,35.5453,-84.0503,14.9887,EIA code,way/1086296312,Chilhowee Power Plant,35.5454,-84.0503,0.008,0.008,14.981
 6400,Canyon Ferry,MT,hydro,50.001,0.0141,EIA plant file,46.649,-111.7279,10.647,EIA code,way/733071630,Canyon Ferry Dam Power Plant,46.6491,-111.728,0.0142,0.0142,10.6374
 1336,Garden City,KS,gas_peaker,50.0,0.0141,EIA plant file,37.9703,-100.8956,290.2265,EIA code,way/924969305,Garden City Power Plant,37.9705,-100.8948,0.0715,0.0715,290.1618
-1362,Canal,KY,other,50.0,0.0141,county pop-weighted centroid (2020),38.2015,-85.6862,0.0,no name match within 20 km,,,,,,11.3425,
 2818,William J Neal,ND,coal,50.0,0.0141,county pop-weighted centroid (2020),48.1797,-100.7007,32.2783,no name match within 20 km,,,,,,17.6375,
 3477,Lone Star,TX,gas,50.0,0.0141,EIA plant file,32.9215,-94.7226,33.8622,no name match within 20 km,,,,,,8.6743,
 3913,Alder,WA,hydro,50.0,0.0141,EIA plant file,46.8016,-122.3102,23.2593,EIA code,way/256619312,Alder Dam Power House,46.8012,-122.3102,0.0495,0.0495,23.3079
@@ -1008,7 +1006,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 254,Kings River PH,CA,hydro,44.1,0.0124,EIA plant file,36.8882,-119.1588,41.2366,EIA code,way/169507758,Kings River Power Plant,36.8881,-119.1588,0.0031,0.0031,41.2366
 1217,Earl F Wisdom,IA,coal,44.1,0.0124,EIA plant file,43.1606,-95.2569,109.924,EIA code,way/741437480,Earl F. Wisdom Generating Station,43.16,-95.2577,0.0897,0.0897,109.8351
 2062,Henderson,MS,coal,43.9,0.0124,EIA plant file,33.5173,-90.2097,108.444,no name match within 20 km,,,,,,13.0363,
-54752,International Paper Pine Hill Mill,AL,gas,43.52,0.0123,EIA plant file,31.9698,-87.4806,105.1915,EIA code,way/1082780729,International Paper Pine Hill Mill Cogen,31.9698,-87.4808,0.0161,0.0161,105.2071
+54752,International Paper Pine Hill Mill,AL,gas,43.52,0.0122,EIA plant file,31.9698,-87.4806,105.1915,EIA code,way/1082780729,International Paper Pine Hill Mill Cogen,31.9698,-87.4808,0.0161,0.0161,105.2071
 2747,Nantahala,NC,hydro,43.2,0.0122,EIA plant file,35.2715,-83.6762,52.8218,EIA code,way/717248616,Nantahala Hydro Power Plant,35.2712,-83.6759,0.0423,0.0423,52.8636
 3914,Cushman 1,WA,hydro,43.2,0.0122,EIA plant file,47.4181,-123.2252,34.5741,EIA code,way/120910725,Cushman No. 1 Hydroelectric Power Plant,47.4223,-123.2203,0.5984,0.5984,34.1218
 4126,Wildwood,WI,coal,43.0,0.0121,county pop-weighted centroid (2020),44.4785,-89.9625,38.5976,no name match within 20 km,,,,,,17.7891,
@@ -1021,7 +1019,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2397,PSEG Bayonne Generating Station,NJ,oil,42.5,0.012,EIA plant file,40.6608,-74.0853,0.0,name candidate,way/538975195,Bayonne Energy Center,40.6529,-74.0916,1.0318,1.0318,0.0
 693,Vero Beach Municipal Power Plant,FL,gas,42.4,0.0119,EIA plant file,27.6334,-80.3776,0.0,no name match within 20 km,,,,,,15.8124,
 2382,Middle Station,NJ,oil,42.4,0.0119,EIA plant file,39.0269,-74.8772,0.3216,no name match within 20 km,,,,,,3.9114,
-54099,Ticonderoga Mill,NY,other,42.1,0.0119,EIA plant file,43.8914,-73.397,44.1568,EIA code,way/1227204836,Ticonderoga Mill Power Plant,43.8914,-73.3971,0.0082,0.0082,44.1488
+54099,Ticonderoga Mill,NY,other,42.1,0.0118,EIA plant file,43.8914,-73.397,44.1568,EIA code,way/1227204836,Ticonderoga Mill Power Plant,43.8914,-73.3971,0.0082,0.0082,44.1488
 279,Salt Springs,CA,hydro,42.0,0.0118,EIA plant file,38.4979,-120.2181,61.0461,EIA code,way/896316082,Salt Springs Powerhouse,38.498,-120.2181,0.0043,0.0043,61.0456
 851,Albeni Falls,ID,hydro,42.0,0.0118,EIA plant file,48.1802,-116.9986,44.5418,EIA code,way/1071037665,Albeni Falls Power Plant,48.1802,-116.9988,0.0174,0.0174,44.5436
 2276,Bluffs,NE,gas,42.0,0.0118,county pop-weighted centroid (2020),41.8651,-103.6804,116.4011,no name match within 20 km,,,,,,2.1626,
@@ -1029,7 +1027,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 54897,Tuckertown Hydro,NC,hydro,42.0,0.0118,EIA plant file,35.4856,-80.1758,19.6074,EIA code,way/1073222211,Tuckertown Hydro,35.4856,-80.1753,0.0492,0.0492,19.6533
 3860,Snoqualmie,WA,hydro,41.99,0.0118,EIA plant file,47.5401,-121.837,10.8865,EIA code,way/1071037660,Snoqualmie Falls Power Plant #1,47.5407,-121.8369,0.0618,0.0618,10.8705
 412,Chicago Park,CA,hydro,41.5,0.0117,EIA plant file,39.1779,-120.8909,36.9441,EIA code,way/104053503,Chicago Park Powerhouse,39.1782,-120.891,0.0335,0.0335,36.9631
-1024,Crawfordsville Power Plant,IN,coal,41.15,0.0116,EIA plant file,40.0489,-86.8992,32.5887,name candidate,way/1010465368,Crawfordsville Solar Park,40.0529,-86.8882,1.0419,1.0419,32.1557
 1086,Big Sioux,IA,gas,41.0,0.0115,county pop-weighted centroid (2020),42.4833,-96.346,0.0,name candidate,way/1089478207,South Sioux City Energy Storage,42.4331,-96.4073,7.5134,7.5134,0.4725
 3745,Bellows Falls,VT,hydro,40.8,0.0115,EIA plant file,43.1375,-72.4464,64.2009,EIA code,way/288142971,Bellows Falls Power Plant,43.1334,-72.4419,0.586,0.586,63.6487
 6278,Urquhart,SC,oil,40.7,0.0115,county pop-weighted centroid (2020),33.5357,-81.7745,0.7292,name candidate,way/449466234,Urquhart Station,33.4334,-81.9092,16.8966,7.2013,0.2347
@@ -1064,6 +1061,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2935,Orrville,OH,coal,38.5,0.0108,EIA plant file,40.851,-81.7658,12.7619,EIA code,way/764225383,Orrville,40.8514,-81.766,0.0561,0.0561,12.7142
 3416,South Holston,TN,hydro,38.5,0.0108,EIA plant file,36.5232,-82.0902,5.6751,EIA code,way/1087368078,South Holston Power Plant,36.5241,-82.0904,0.1012,0.1012,5.6259
 3047,North Fork,OR,hydro,38.4,0.0108,EIA plant file,45.2433,-122.28,19.0355,EIA code,way/1213750258,North Fork Dam,45.2435,-122.2799,0.0207,0.0207,19.033
+54088,Hudson River Mill,NY,gas,38.4,0.0108,EIA-860M inventory,43.25,-73.8167,8.3478,name candidate,way/623238133,Hudson Falls Hydroelectric Project,43.2955,-73.5939,18.73,0.2032,0.125
 3320,Myrtle Beach,SC,oil,38.1,0.0107,EIA plant file,33.7083,-78.9241,0.0,EIA code,way/946697482,Myrtle Beach Peaking Plant,33.7081,-78.9243,0.0222,0.0222,0.0
 1095,Kirk,IA,oil,38.0,0.0107,county pop-weighted centroid (2020),42.4833,-96.346,0.0,no name match within 20 km,,,,,,7.5134,
 2875,Woodcock,OH,coal,38.0,0.0107,county pop-weighted centroid (2020),40.7572,-84.1237,0.0,no name match within 20 km,,,,,,3.5544,
@@ -1091,7 +1089,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2914,Dover (OH),OH,coal,36.2,0.0102,EIA plant file,40.5201,-81.4682,22.1517,EIA code,way/742029368,Dover Power Plant,40.5207,-81.4676,0.0869,0.0869,22.0989
 597,West Station (DE),DE,oil,36.15,0.0102,EIA plant file,39.7283,-75.6289,0.0,EIA code,way/1089181008,West Station,39.7289,-75.6275,0.1394,0.1394,0.0
 860,Sterling Avenue,IL,gas_peaker,36.0,0.0101,EIA plant file,40.6253,-89.6311,0.0,no name match within 20 km,,,,,,8.1479,
-1097,Merl Parr,IA,gas_peaker,36.0,0.0101,EIA plant file,43.0563,-92.6932,57.8293,no name match within 20 km,,,,,,3.4881,
 1905,Chemolite,MN,oil,36.0,0.0101,county pop-weighted centroid (2020),44.9857,-92.9214,1.7887,no name match within 20 km,,,,,,8.1567,
 2096,Viaduct,MO,gas_peaker,36.0,0.0101,EIA plant file,37.2572,-89.5642,0.2101,no name match within 20 km,,,,,,7.7533,
 2134,Jackson Square,MO,oil,36.0,0.0101,EIA plant file,39.0946,-94.4115,0.0,EIA code,way/1085229103,Jackson Square Power Plant,39.0947,-94.4115,0.0116,0.0116,0.0
@@ -1118,7 +1115,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3885,Longview,WA,coal,35.0,0.0099,county pop-weighted centroid (2020),46.1355,-122.8948,0.0,no name match within 20 km,,,,,,6.9626,
 4036,Commerce,WI,gas,35.0,0.0099,county pop-weighted centroid (2020),43.0314,-87.9595,0.0,no name match within 20 km,,,,,,2.8538,
 50282,Luke Mill,MD,coal,35.0,0.0099,EIA plant file,39.4736,-79.0569,68.3514,no name match within 20 km,,,,,,5.4117,
-54088,Hudson River Mill,NY,oil,35.0,0.0099,EIA-860M inventory,43.25,-73.8167,8.3478,name candidate,way/623238133,Hudson Falls Hydroelectric Project,43.2955,-73.5939,18.73,0.2032,0.125
 527,Nucla,CO,coal,34.5,0.0097,EIA plant file,38.2383,-108.5069,87.4774,none within 20 km,,,,,,,
 2003,Owatonna,MN,gas,34.5,0.0097,EIA plant file,44.0833,-93.23,52.415,EIA code,way/546878925,Owatonna Public Utilities (OPU),44.0836,-93.2303,0.0439,0.0439,52.4388
 3277,Burton,SC,oil,34.5,0.0097,EIA plant file,32.4361,-80.7214,0.0,no name match within 20 km,,,,,,4.6653,
@@ -1184,6 +1180,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 690,J Woodruff,FL,hydro,30.0,0.0084,EIA plant file,30.7086,-84.8639,48.8443,EIA code,way/119201362,Jim Woodruff Powerhouse,30.709,-84.8623,0.1614,0.1614,48.7193
 829,Oneida,ID,hydro,30.0,0.0084,EIA plant file,42.2678,-111.7485,46.6136,EIA code,way/176411933,Oneida Power Plant,42.2678,-111.7486,0.0065,0.0065,46.6162
 1026,Lawton Park,IN,coal,30.0,0.0084,county pop-weighted centroid (2020),41.1008,-85.1252,0.0,no name match within 20 km,,,,,,19.2635,
+1090,Emmetsburg,IA,other,30.0,0.0084,county pop-weighted centroid (2020),43.1011,-94.6885,126.3101,no name match within 20 km,,,,,,13.4671,
 1703,Elm Street,MI,other,30.0,0.0084,county pop-weighted centroid (2020),42.2896,-85.106,0.2937,no name match within 20 km,,,,,,6.7706,
 1707,Hardy,MI,hydro,30.0,0.0084,EIA plant file,43.4866,-85.6299,34.2357,EIA code,way/320543783,Hardy Hydroelectric Plant,43.4864,-85.6297,0.0224,0.0224,34.2146
 1928,Southeast,MN,oil,30.0,0.0084,county pop-weighted centroid (2020),44.9767,-93.3612,0.0,name candidate,way/1530145097,Southeast Steam Plant,44.9803,-93.2478,8.9294,6.4007,0.0
@@ -1219,7 +1216,8 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3029,Lemolo 1,OR,hydro,29.0,0.0082,EIA plant file,43.3558,-122.2494,89.766,name candidate,way/1059933085,Lemolo Powerplant Number 2,43.2806,-122.4027,14.9556,14.9556,91.6033
 3414,Ocoee 3,TN,hydro,28.8,0.0081,EIA plant file,35.075,-84.4833,27.8451,EIA code,way/259086925,Ocoee #3 Dam,35.0749,-84.4831,0.0165,0.0165,27.8611
 3124,Piney,PA,hydro,28.8,0.0081,EIA plant file,41.1921,-79.4335,56.4006,EIA code,way/627163390,Piney Hydro Power Plant,41.1921,-79.4353,0.1527,0.1527,56.3351
-2327,Westside,NV,oil,28.6,0.0081,county pop-weighted centroid (2020),36.1411,-115.153,0.0,no name match within 20 km,,,,,,2.893,
+1024,Crawfordsville Power Plant,IN,coal,28.65,0.0081,EIA plant file,40.0489,-86.8992,32.5887,name candidate,way/1010465368,Crawfordsville Solar Park,40.0529,-86.8882,1.0419,1.0419,32.1557
+2327,Westside,NV,oil,28.6,0.008,county pop-weighted centroid (2020),36.1411,-115.153,0.0,no name match within 20 km,,,,,,2.893,
 4056,Prairie Du Sac,WI,hydro,28.44,0.008,EIA plant file,43.3099,-89.7278,22.7021,EIA code,way/192168821,Prairie du Sac Hydroelectric Dam,43.31,-89.7276,0.0115,0.0115,22.6993
 1225,Colby,KS,gas_peaker,28.3,0.008,EIA plant file,39.403,-101.0382,271.1009,name candidate,way/526554866,Colby power station,39.3945,-101.0584,1.9768,0.6096,273.0466
 1682,Cleary Flood Hybrid,MA,oil,28.3,0.008,EIA plant file,41.8653,-71.1061,0.0,EIA code,way/925287501,Cleary Flood Hybrid Power Plant,41.8652,-71.1067,0.05,0.05,0.0
@@ -1306,7 +1304,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 50557,TXI Riverside Cement Power House,CA,coal,24.0,0.0068,EIA-860M inventory,34.6068,-117.336,2.473,no name match within 20 km,,,,,,2.6386,
 433,Robbs Peak,CA,hydro,23.75,0.0067,EIA plant file,38.8965,-120.3783,50.4751,EIA code,way/149799497,Robbs Peak Powerhouse,38.8966,-120.3783,0.0121,0.0121,50.4826
 2619,Trenton Falls,NY,hydro,23.7,0.0067,EIA plant file,43.2758,-75.1567,11.794,EIA code,way/953608221,Trenton Falls Power Station,43.2756,-75.1562,0.0454,0.0454,11.7776
-50810,Westrock Hodge (LA),LA,other,23.625,0.0067,EIA plant file,32.2752,-92.7277,51.1615,none within 20 km,,,,,,,
+50810,Westrock Hodge (LA),LA,other,23.625,0.0066,EIA plant file,32.2752,-92.7277,51.1615,none within 20 km,,,,,,,
 2063,Wright,MS,gas,23.5,0.0066,EIA plant file,33.5166,-90.1833,108.3287,no name match within 20 km,,,,,,10.6101,
 1580,Easton,MD,gas_peaker,23.47,0.0066,EIA plant file,38.7786,-76.0769,35.9749,EIA code,way/954051452,Easton Power Plant,38.7788,-76.0766,0.0309,0.0309,35.99
 1993,Marshall (MN),MN,oil,23.4,0.0066,EIA plant file,44.4466,-95.7921,117.5278,EIA code,way/1239194709,Marshall (MN) Power Plant,44.4466,-95.7923,0.0134,0.0134,117.5187
@@ -1363,9 +1361,9 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 54201,Iowa State University,IA,coal,20.5,0.0058,EIA plant file,42.0275,-93.6394,0.0,EIA code,way/183191045,Iowa State University Power Plant,42.0278,-93.6395,0.0335,0.0335,0.0
 10860,Archer Daniels Midland Clinton,IA,coal,20.375,0.0057,EIA plant file,41.8206,-90.2097,18.8682,EIA code,way/1088042245,Archer Daniels Midland Clinton Power Plant,41.8287,-90.198,1.3256,1.3256,20.1664
 2126,Fulton (MO),MO,coal,20.3,0.0057,EIA plant file,38.8681,-91.9478,23.7885,EIA code,way/889393228,Fulton (MO),38.8685,-91.9477,0.0413,0.0413,23.7755
+726,Emigrant Gap,CA,gas,20.2,0.0057,county pop-weighted centroid (2020),38.8397,-121.1984,0.1203,no name match within 20 km,,,,,,9.1635,
 762,Ponca,OK,gas,20.2,0.0057,EIA plant file,36.7198,-97.0858,71.5984,name candidate,way/1070460938,Ponca City power station,36.7203,-97.0872,0.145,0.145,71.5163
 7546,Ponca City,OK,gas,20.2,0.0057,EIA plant file,36.7198,-97.0858,71.5984,EIA code,way/1070460938,Ponca City power station,36.7203,-97.0872,0.145,0.145,71.5163
-10074,Pulp Mill Power House,CA,gas,20.2,0.0057,EIA plant file,40.8054,-124.1949,147.3227,no name match within 20 km,,,,,,0.9463,
 1698,C W Tippy,MI,hydro,20.001,0.0056,EIA plant file,44.2591,-85.9396,46.9428,EIA code,way/320757149,C W Tippy Power Plant,44.2588,-85.9393,0.04,0.04,46.9626
 238,El Dorado,CA,hydro,20.0,0.0056,EIA plant file,38.7936,-120.6192,26.7694,EIA code,way/149630805,El Dorado Powerhouse,38.7934,-120.6192,0.016,0.016,26.7572
 294,Copco 1,CA,hydro,20.0,0.0056,EIA plant file,41.9789,-122.3353,32.3081,EIA code,way/271667377,Copco 1,41.9789,-122.3354,0.0034,0.0034,32.3049
@@ -1383,6 +1381,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 6527,E J West,NY,hydro,20.0,0.0056,EIA plant file,43.3189,-73.9208,14.7475,EIA code,way/805486091,Conklingville Dam Power Station,43.3187,-73.9208,0.0262,0.0262,14.7525
 6552,Foster,OR,hydro,20.0,0.0056,EIA plant file,44.4146,-122.6712,36.3094,EIA code,way/1213748166,Foster Dam,44.4161,-122.6705,0.1804,0.1804,36.2972
 6574,Los Alamos Unit,NM,gas,20.0,0.0056,county pop-weighted centroid (2020),35.8692,-106.2723,31.2635,name candidate,relation/16006527,Los Alamos Photovoltaic Site,35.8757,-106.3111,3.57,3.4724,33.7605
+10074,Pulp Mill Power House,CA,other,20.0,0.0056,EIA plant file,40.8054,-124.1949,147.3227,no name match within 20 km,,,,,,0.9463,
 10321,Lowland,TN,coal,20.0,0.0056,EIA-860M inventory,36.1261,-83.1775,7.2388,no name match within 20 km,,,,,,17.8723,
 10685,Westend Facility,CA,gas_peaker,20.0,0.0056,EIA plant file,35.7075,-117.3956,121.1341,no name match within 20 km,,,,,,6.563,
 54657,Versailles Mill,CT,gas,20.0,0.0056,EIA plant file,41.6242,-72.0417,2.1224,no name match within 20 km,,,,,,2.1031,
@@ -1418,7 +1417,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2369,White Lake,NH,oil,18.6,0.0052,EIA plant file,43.8478,-71.2069,53.8719,EIA code,way/1078684655,White Lake Power Plant,43.8476,-71.2067,0.0248,0.0248,53.85
 2518,Shoreham,NY,oil,18.6,0.0052,EIA plant file,40.9616,-72.865,0.1361,EIA code,way/1240606116,Shoreham,40.9599,-72.8655,0.1925,0.1925,0.3008
 50397,Pixelle Specialty Solutions LLC - Spring,PA,coal,18.6,0.0052,EIA plant file,39.8709,-76.8681,0.0,EIA code,relation/10996632,Spring Grove Power Plant,39.8689,-76.8691,0.2383,0.2383,0.1062
-54339,Smurfit Newsprint,CA,oil,18.6,0.0052,EIA-860M inventory,34.0589,-117.7817,0.0,no name match within 20 km,,,,,,4.1073,
 540,Branford,CT,oil,18.594,0.0052,EIA plant file,41.2925,-72.7942,0.0,EIA code,way/1238419632,Branford Power Plant,41.2926,-72.7935,0.058,0.058,0.0
 545,Enfield,CT,oil,18.594,0.0052,county pop-weighted centroid (2020),41.7612,-72.7179,0.0,no name match within 20 km,,,,,,2.1117,
 561,Franklin Drive,CT,oil,18.594,0.0052,EIA plant file,41.7989,-73.1163,11.2188,EIA code,way/1270462069,Franklin Drive Power Plant,41.7989,-73.1162,0.0093,0.0093,11.2095
@@ -1453,7 +1451,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 6707,Naval Training Center,CA,gas_peaker,18.0,0.0051,EIA plant file,32.7356,-117.2083,0.0,no name match within 20 km,,,,,,0.5209,
 52188,Ponca City Refinery,OK,gas,18.0,0.0051,EIA plant file,36.688,-97.088,69.7068,name candidate,way/1070460938,Ponca City power station,36.7203,-97.0872,3.5966,3.5966,71.5163
 57069,Twin Cities Hydro LLC,MN,hydro,18.0,0.0051,EIA plant file,44.9156,-93.1994,0.0,EIA code,way/51545939,Twin Cities Hydroelectric Facility,44.9156,-93.1996,0.0189,0.0189,0.0
-1826,Grand Haven Diesel Plant,MI,oil,17.93,0.005,EIA plant file,43.0598,-86.2379,0.0,no name match within 20 km,,,,,,16.6771,
 1660,Potter Station 2,MA,oil,17.9,0.005,EIA plant file,42.235,-70.9672,0.0,no name match within 20 km,,,,,,0.0488,
 60084,PCA-Valdosta Mill,GA,other,17.6,0.005,EIA plant file,30.6944,-83.3031,7.4031,EIA code,way/1082780730,PCA-Valdosta Mill,30.6942,-83.3046,0.1508,0.1508,7.4876
 965,Reynolds,IL,oil,17.55,0.0049,EIA plant file,39.8069,-89.6417,0.0,no name match within 20 km,,,,,,4.829,
@@ -1479,7 +1476,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2185,Hauser,MT,hydro,17.0,0.0048,EIA plant file,46.7659,-111.8873,10.6239,EIA code,way/733072717,Hauser Dam Power Plant,46.7658,-111.8875,0.0192,0.0192,10.6071
 3735,Colchester 16,VT,oil,17.0,0.0048,EIA plant file,44.4906,-73.1703,0.0,EIA code,way/1239243470,Colchester 16 Power Plant,44.4905,-73.1712,0.0678,0.0678,0.0
 10686,Rapids Energy Center,MN,other,16.9,0.0048,EIA plant file,47.2348,-93.5372,108.6519,EIA code,way/346677536,Rapids Energy Center,47.2345,-93.5367,0.0474,0.0474,108.6083
-4142,Flambeau Hydroelectric Station,WI,hydro,16.875,0.0048,EIA plant file,45.4918,-91.0472,59.6608,EIA code,way/1016760382,Flambeau Hydroelectric Station,45.4919,-91.0472,0.0035,0.0035,59.6642
+4142,Flambeau Hydroelectric Station,WI,hydro,16.875,0.0047,EIA plant file,45.4918,-91.0472,59.6608,EIA code,way/1016760382,Flambeau Hydroelectric Station,45.4919,-91.0472,0.0035,0.0035,59.6642
 717,Morgan Falls,GA,hydro,16.8,0.0047,EIA plant file,33.9681,-84.3841,0.0,EIA code,way/338791207,Morgan Falls Dam,33.9684,-84.3827,0.1337,0.1337,0.0
 1505,Skelton,ME,hydro,16.8,0.0047,EIA plant file,43.5708,-70.5583,8.5878,EIA code,way/991637349,Skelton Dam Generator House,43.5708,-70.5576,0.0559,0.0559,8.544
 961,South Main Street,IL,gas,16.5,0.0046,EIA plant file,41.9092,-89.0504,21.2908,no name match within 20 km,,,,,,1.9531,
@@ -1491,6 +1488,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 688,Arvah B Hopkins,FL,oil,16.32,0.0046,EIA plant file,30.4522,-84.4,0.4376,EIA code,way/803057839,Arvah B. Hopkins Generating Station,30.4529,-84.4002,0.0784,0.0784,0.4029
 2711,Morehead,NC,oil,16.32,0.0046,EIA plant file,34.7458,-76.8103,43.3279,none within 20 km,,,,,,,
 3286,Hardeeville,SC,oil,16.32,0.0046,EIA plant file,32.2988,-81.0739,13.0787,no name match within 20 km,,,,,,8.2282,
+54339,Smurfit Newsprint,CA,gas_peaker,16.3,0.0046,EIA-860M inventory,34.0589,-117.7817,0.0,no name match within 20 km,,,,,,4.1073,
 54532,Shenango Neville Island Coke Works,PA,gas,16.3,0.0046,EIA-860M inventory,40.505,-80.1092,0.0,name candidate,relation/14433373,Brunot Island Generating Station,40.4639,-80.0439,7.1676,4.3832,0.0
 1819,Coldwater,MI,coal,16.25,0.0046,EIA plant file,41.9322,-84.9954,37.7895,name candidate,way/1155674445,DG AMP Solar Coldwater,41.9341,-84.9972,0.2503,0.2503,37.5465
 2068,Benndale,MS,gas_peaker,16.2,0.0046,EIA plant file,30.8889,-88.8054,42.8964,EIA code,way/1082780715,Benndale Power Plant,30.8892,-88.8062,0.0879,0.0879,42.9102
@@ -1515,6 +1513,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 10416,Pensacola Florida Plant,FL,gas,16.0,0.0045,EIA plant file,30.5958,-87.2525,0.0,EIA code,way/1082780731,Pensacola Florida Plant,30.5981,-87.2489,0.4341,0.4341,0.0
 50151,Union Carbide South Charleston,WV,coal,16.0,0.0045,EIA plant file,38.3688,-81.6786,0.0,no name match within 20 km,,,,,,16.0432,
 2469,Tucumcari,NM,oil,15.95,0.0045,EIA plant file,35.1681,-103.7181,157.483,no name match within 20 km,,,,,,1.9115,
+1826,Grand Haven Diesel Plant,MI,oil,15.93,0.0045,EIA plant file,43.0598,-86.2379,0.0,no name match within 20 km,,,,,,16.6771,
 9038,Cherry Street,MA,oil,15.7,0.0044,EIA plant file,42.3886,-71.56,0.0,EIA code,way/1330504234,Cherry Street,42.3916,-71.555,0.5269,0.5269,0.0
 10789,Sabine River Operations,TX,gas,15.625,0.0044,EIA plant file,30.0552,-93.7579,13.9133,EIA code,way/864868780,Sabine River Works,30.0548,-93.757,0.1023,0.1023,13.9566
 50243,Bucksport Generation LLC,ME,coal,15.625,0.0044,EIA plant file,44.5738,-68.8046,18.2515,EIA code,way/796518994,Bucksport Generation LLC Power Plant,44.5762,-68.8062,0.298,0.298,17.9653
@@ -1610,7 +1609,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2678,Plant No 1 Freeport,NY,oil,13.41,0.0038,EIA plant file,40.6561,-73.5922,0.0,name candidate,way/945591778,Equus Freeport Power Plant,40.6445,-73.5683,2.3926,2.3926,0.0
 2933,Oberlin (OH),OH,gas_peaker,13.41,0.0038,EIA plant file,41.2836,-82.2194,5.9368,EIA code,way/604068059,Oberlin Power Plant,41.284,-82.2193,0.0431,0.0431,5.8971
 1120,Algona,IA,oil,13.4,0.0038,EIA plant file,43.0733,-94.2392,118.5497,no name match within 20 km,,,,,,9.059,
-7678,Celanese,TX,other,13.281,0.0037,EIA plant file,35.4236,-100.8406,78.2249,none within 20 km,,,,,,,
+6599,Celanese,TX,other,13.281,0.0037,county pop-weighted centroid (2020),35.6792,-101.4471,53.2308,no name match within 20 km,,,,,,8.035,
 1291,Iola,KS,gas,13.25,0.0037,EIA plant file,37.9231,-95.4256,102.4352,EIA code,way/628602641,Iola,37.9237,-95.4244,0.1261,0.1261,102.3274
 3708,Ascutney,VT,oil,13.2,0.0037,EIA plant file,43.4011,-72.4203,80.3148,EIA code,way/1270256256,Ascutney Power Plant,43.4013,-72.4201,0.0238,0.0238,80.3078
 3623,Vernon,TX,gas_peaker,13.135,0.0037,EIA-860M inventory,34.1169,-99.3419,72.2279,no name match within 20 km,,,,,,9.2677,
@@ -1622,6 +1621,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 1933,Whitney,MN,other,13.0,0.0037,county pop-weighted centroid (2020),45.5592,-94.355,1.998,no name match within 20 km,,,,,,0.6105,
 2006,North Broadway,MN,coal,13.0,0.0037,county pop-weighted centroid (2020),44.0245,-92.4762,0.0,no name match within 20 km,,,,,,0.6007,
 2089,Clinton,MO,gas,13.0,0.0037,county pop-weighted centroid (2020),38.3943,-93.7377,71.0355,none within 20 km,,,,,,,
+7678,Celanese,TX,other,13.0,0.0037,EIA plant file,35.4236,-100.8406,78.2249,none within 20 km,,,,,,,
 9049,Rangely,CO,gas,13.0,0.0037,county pop-weighted centroid (2020),40.0511,-108.2687,103.1407,no name match within 20 km,,,,,,18.1001,
 6407,Roza,WA,hydro,12.937,0.0036,EIA plant file,46.6184,-120.4778,0.0,EIA code,way/1030534763,Roza Power Plant,46.6184,-120.4778,0.0083,0.0083,0.0
 293,A G Wishon,CA,hydro,12.8,0.0036,EIA plant file,37.151,-119.5047,33.4002,EIA code,way/172681381,A G Wishon Power Station,37.151,-119.5049,0.0162,0.0162,33.3867
@@ -1687,6 +1687,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 835,Post Falls,ID,hydro,11.5,0.0032,EIA plant file,47.7033,-116.9539,0.2337,EIA code,way/276793428,Post Falls Dam Powerhouse,47.7094,-116.9609,0.8549,0.8549,0.3112
 1093,Hawkeye,IA,coal,11.5,0.0032,county pop-weighted centroid (2020),42.6767,-95.1843,94.1559,no name match within 20 km,,,,,,13.3372,
 1166,Mt Pleasant,IA,coal,11.5,0.0032,EIA plant file,40.9718,-91.5512,70.1743,EIA code,way/656181207,Mt Pleasant Power Plant,40.9723,-91.5515,0.0581,0.0581,70.1198
+1738,Port Huron,MI,coal,11.5,0.0032,county pop-weighted centroid (2020),42.9122,-82.5635,3.3665,no name match within 20 km,,,,,,10.4793,
 2519,South Hampton,NY,oil,11.5,0.0032,EIA plant file,40.9,-72.382,0.0,name candidate,way/83252803,East Hampton Diesels & Gas Turbine,40.9617,-72.2102,15.9746,15.9746,4.8217
 3284,Faber Place,SC,gas_peaker,11.5,0.0032,EIA plant file,32.7833,-79.9833,0.0,no name match within 20 km,,,,,,5.2702,
 10628,Erie Mill,PA,other,11.5,0.0032,EIA-860M inventory,42.1461,-80.0442,0.0,none within 20 km,,,,,,,
@@ -1733,7 +1734,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 1194,Vinton,IA,oil,10.285,0.0029,EIA plant file,42.1697,-92.0222,26.8986,EIA code,way/1089778540,Vinton Power Plant,42.1698,-92.0225,0.0261,0.0261,26.9244
 819,Swan Falls,ID,hydro,10.266,0.0029,EIA plant file,43.2435,-116.3791,30.8361,EIA code,node/126161573,Swan Falls,43.244,-116.3784,0.079,0.079,30.7766
 262,Narrows PH,CA,hydro,10.2,0.0029,EIA plant file,39.2364,-121.2717,21.6886,EIA code,way/136058313,Narrows 1 Powerhouse,39.2364,-121.2717,0.0007,0.0007,21.688
-3825,Pinnacles,VA,hydro,10.125,0.0029,EIA plant file,36.6669,-80.4479,41.138,EIA code,way/1228197250,Pinnacles Hydroelectric Plant,36.6669,-80.4479,0.002,0.002,41.138
+3825,Pinnacles,VA,hydro,10.125,0.0028,EIA plant file,36.6669,-80.4479,41.138,EIA code,way/1228197250,Pinnacles Hydroelectric Plant,36.6669,-80.4479,0.002,0.002,41.138
 1162,Maquoketa 1,IA,gas_peaker,10.1,0.0028,EIA plant file,42.0356,-90.665,41.9312,EIA code,way/1212041201,Maquoketa 1 Power Station,42.0387,-90.6627,0.3965,0.3965,42.2494
 2237,Falls City,NE,gas_peaker,10.032,0.0028,EIA plant file,40.055,-95.6083,63.1664,EIA code,way/1085229096,Falls City Power Plant,40.0548,-95.6087,0.0382,0.0382,63.1842
 155,Coolidge Dam,AZ,hydro,10.0,0.0028,county pop-weighted centroid (2020),33.8444,-111.015,61.1317,none within 20 km,,,,,,,
@@ -2066,7 +2067,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 676,C D McIntosh Jr,FL,oil,5.5,0.0015,EIA plant file,28.0801,-81.9229,0.0,EIA code,way/923207657,C.D. McIntosh Jr. Power Plant,28.0821,-81.9256,0.3488,0.331,0.0
 1098,Sac City,IA,oil,5.5,0.0015,county pop-weighted centroid (2020),42.3752,-95.0896,99.4662,name candidate,relation/17387415,"Sac County Wind, LLC",42.3893,-95.1834,7.8601,7.8601,91.6938
 1597,Oak Bluffs Diesel Generating Facility,MA,oil,5.5,0.0015,EIA plant file,41.4258,-70.6083,10.7271,no name match within 20 km,,,,,,0.2785,
-1738,Port Huron,MI,oil,5.5,0.0015,county pop-weighted centroid (2020),42.9122,-82.5635,3.3665,no name match within 20 km,,,,,,10.4793,
 2215,Auburn,NE,gas_peaker,5.5,0.0015,EIA plant file,40.3883,-95.8464,72.7359,EIA code,way/1238984851,Auburn Power Plant,40.3883,-95.8464,0.0039,0.0039,72.7398
 2248,Kimball,NE,gas_peaker,5.5,0.0015,EIA plant file,41.2382,-103.6667,85.9584,name candidate,relation/12226702,Kimball Wind Farm,41.2873,-103.7103,6.564,6.564,83.2257
 2735,Turner Shoals,NC,hydro,5.5,0.0015,EIA plant file,35.3348,-82.1864,13.8258,EIA code,way/1110085091,Turner Shoals Dam Hydro,35.3348,-82.1864,0.0016,0.0016,13.8245
@@ -2189,6 +2189,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 2522,Cadyville,NY,hydro,4.68,0.0013,EIA plant file,44.695,-73.6219,28.5637,EIA code,way/809660103,Cadyville Hydro Power Station,44.6951,-73.6216,0.0317,0.0317,28.5483
 2623,Waterport,NY,hydro,4.65,0.0013,EIA plant file,43.3272,-78.2394,35.1152,EIA code,way/830119033,Waterport Hydro Power Plant,43.3271,-78.2389,0.0428,0.0428,35.0731
 3339,Armour,SD,oil,4.617,0.0013,county pop-weighted centroid (2020),43.1753,-98.5278,140.8905,no name match within 20 km,,,,,,12.4281,
+1837,Lowell,MI,oil,4.6,0.0013,EIA plant file,42.935,-85.3378,9.9665,no name match within 20 km,,,,,,12.1857,
 6618,Highgate Falls,VT,hydro,4.6,0.0013,EIA plant file,44.9336,-73.0511,41.7944,EIA code,way/1089980821,Highgate Falls,44.9336,-73.0509,0.0177,0.0177,41.8014
 2114,Bethany,MO,oil,4.575,0.0013,EIA plant file,40.2619,-94.0403,80.3689,none within 20 km,,,,,,,
 30,Madelia,MN,gas_peaker,4.546,0.0013,EIA plant file,44.0501,-94.4178,30.2155,EIA code,way/324915131,Mandelia Municipal Light & Power,44.05,-94.4178,0.0118,0.0118,30.2164
@@ -2253,7 +2254,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 1976,Grand Marais,MN,oil,4.034,0.0011,EIA plant file,47.7503,-90.3572,157.9868,no name match within 20 km,,,,,,0.132,
 277,San Joaquin 3,CA,hydro,4.0,0.0011,EIA plant file,37.2537,-119.5194,42.6433,EIA code,way/1097774880,San Joaquin 3,37.2539,-119.5193,0.022,0.022,42.6652
 873,Sterling,IL,hydro,4.0,0.0011,county pop-weighted centroid (2020),41.782,-89.8252,43.8487,name candidate,way/1011014422,Upper Sterling Power Plant,41.7872,-89.6775,12.2611,1.5757,55.8432
-985,Decatur,IN,oil,4.0,0.0011,county pop-weighted centroid (2020),40.7495,-84.9343,27.316,none within 20 km,,,,,,,
 1119,Akron,IA,oil,4.0,0.0011,county pop-weighted centroid (2020),42.748,-96.203,23.2552,none within 20 km,,,,,,,
 1203,Winterset,IA,oil,4.0,0.0011,EIA plant file,41.3372,-94.0126,26.7041,EIA code,way/1089778541,Winterset Power Plant,41.337,-94.0128,0.0214,0.0214,26.7255
 1209,Dinsdale,IA,oil,4.0,0.0011,county pop-weighted centroid (2020),42.0624,-92.5441,37.7998,no name match within 20 km,,,,,,7.7016,
@@ -2264,7 +2264,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 1468,Eastport,ME,oil,4.0,0.0011,EIA plant file,44.9136,-67.0033,126.7379,none within 20 km,,,,,,,
 1481,Bar Mills,ME,hydro,4.0,0.0011,EIA plant file,43.6136,-70.5525,9.5993,no name match within 20 km,,,,,,2.4456,
 1489,Farmingdale,ME,oil,4.0,0.0011,county pop-weighted centroid (2020),44.3956,-69.7489,39.5542,no name match within 20 km,,,,,,4.6763,
-1699,Cascade,MI,hydro,4.0,0.0011,county pop-weighted centroid (2020),44.357,-83.5324,79.0648,no name match within 20 km,,,,,,11.3541,
 1712,Loud,MI,hydro,4.0,0.0011,EIA plant file,44.4631,-83.7208,85.749,EIA code,way/320757134,Loud,44.4635,-83.7216,0.0754,0.0754,85.7754
 1770,Dodgeville,MI,oil,4.0,0.0011,county pop-weighted centroid (2020),47.1273,-88.5418,249.3425,none within 20 km,,,,,,,
 1902,Winton,MN,hydro,4.0,0.0011,EIA plant file,47.9344,-91.7639,120.1216,EIA code,way/938601173,Winton,47.9335,-91.7631,0.1199,0.1199,120.0296
@@ -2402,7 +2401,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 50047,International Paper Jay Hydro,ME,hydro,3.125,0.0009,EIA plant file,44.5037,-70.221,39.8053,EIA code,way/1078684636,International Paper Jay Hydro,44.5036,-70.2209,0.0091,0.0091,39.7965
 1324,Sharon Spring,KS,oil,3.117,0.0009,EIA plant file,38.8906,-101.7515,243.6881,none within 20 km,,,,,,,
 1956,Adrian,MN,oil,3.105,0.0009,EIA plant file,43.6371,-95.9328,55.5354,no name match within 20 km,,,,,,12.6304,
-1837,Lowell,MI,gas_peaker,3.1,0.0009,EIA plant file,42.935,-85.3378,9.9665,no name match within 20 km,,,,,,12.1857,
 10476,Whiting Mill,WI,coal,3.1,0.0009,EIA plant file,44.4887,-89.5728,30.8417,name candidate,way/652521061,Whiting Dam and Powerhouse,44.4872,-89.5756,0.2837,0.2837,30.9568
 2253,Lyons,NE,oil,3.085,0.0009,EIA plant file,41.9374,-96.4668,49.3359,none within 20 km,,,,,,,
 1875,Ubly,MI,oil,3.082,0.0009,EIA plant file,43.7217,-82.9388,67.9601,no name match within 20 km,,,,,,0.8768,
@@ -2809,14 +2807,12 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 7148,San Gorgonio 1,CA,hydro,1.5,0.0004,EIA plant file,34.0304,-116.8571,9.6417,name candidate,way/1442921962,San Gorgonio Powerhouse No. 1,34.0303,-116.8573,0.014,0.014,9.6346
 7807,Hamilton Hydro,OH,hydro,1.5,0.0004,EIA plant file,39.4128,-84.5558,0.0808,EIA code,way/1084949690,Hamilton Hydro,39.41,-84.5515,0.4782,0.3197,0.0
 10490,Beaver Falls I,NY,hydro,1.5,0.0004,EIA plant file,43.8836,-75.4281,26.1681,name candidate,way/818215605,Lower Beaver Falls Project,43.8837,-75.4309,0.2265,0.2265,25.9874
-10656,French Paper Hydro,MI,hydro,1.5,0.0004,EIA plant file,41.8203,-86.2592,0.0,no name match within 20 km,,,,,,5.5274,
 50908,Pasco Beverage Co,FL,gas,1.5,0.0004,county pop-weighted centroid (2020),28.2582,-82.5102,0.8526,name candidate,way/1023691638,Pasco County Solid Waste Resource Recovery,28.3698,-82.5602,13.3325,12.9237,0.0
 50911,Bassett Table,VA,other,1.5,0.0004,EIA-860M inventory,36.7592,-79.9933,48.405,no name match within 20 km,,,,,,3.8632,
 52065,Houston Plant,TX,gas,1.5,0.0004,EIA plant file,29.7198,-95.2706,0.0,name candidate,way/1072756155,Houston Chemical Complex Battleground,29.7314,-95.0843,18.0361,3.659,0.0
 54664,Pekin Paperboard,IL,oil,1.5,0.0004,EIA-860M inventory,40.5514,-89.6686,0.0,no name match within 20 km,,,,,,1.3466,
 54976,Morton Salt Grand Saline,TX,gas,1.5,0.0004,EIA-860M inventory,32.5922,-95.6608,32.6131,no name match within 20 km,,,,,,14.0331,
 55684,Flambeau Crowley Rapids Project,WI,hydro,1.5,0.0004,EIA plant file,45.8683,-90.5844,113.6552,EIA code,way/1221597285,Flambeau Crowley Rapids Project,45.8686,-90.5851,0.061,0.061,113.6543
-57950,MSC Croswell,MI,oil,1.5,0.0004,EIA plant file,43.2664,-82.6192,19.3225,no name match within 20 km,,,,,,0.8525,
 58679,Upper Newton Falls,NY,hydro,1.5,0.0004,EIA plant file,44.2144,-74.9914,58.0903,EIA code,way/812602332,Upper Newton Falls,44.2144,-74.9915,0.0106,0.0106,58.0822
 58696,Nooksack Hydro,WA,hydro,1.5,0.0004,EIA plant file,48.9078,-121.8142,41.3289,EIA code,way/182274989,Nooksack Power Plant,48.9078,-121.8143,0.0107,0.0107,41.3221
 10544,Hailesboro 4 Plant,NY,hydro,1.49,0.0004,EIA plant file,44.3117,-75.445,32.3899,no name match within 20 km,,,,,,1.7857,
@@ -2828,7 +2824,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 472,Georgetown Hydro,CO,hydro,1.44,0.0004,EIA plant file,39.6919,-105.6978,38.7848,no name match within 20 km,,,,,,4.188,
 6378,Dwight,MA,hydro,1.44,0.0004,EIA plant file,42.1495,-72.6109,0.0,name candidate,way/212544842,Dwight Project,42.1494,-72.6004,0.8676,0.8676,0.0
 6438,Queens Creek,NC,hydro,1.44,0.0004,EIA plant file,35.2713,-83.676,52.8523,no name match within 20 km,,,,,,0.0121,
-10540,Diamond Island Plant,NY,hydro,1.44,0.0004,EIA plant file,43.9786,-75.8861,0.0,EIA code,way/809333656,Diamond Island Power Station,43.9786,-75.8861,0.0025,0.0025,0.0
+61642,Waterloo Hydroelectric Project,NY,hydro,1.44,0.0004,EIA plant file,42.9019,-76.8623,37.356,EIA code,way/284503054,Waterloo Hydroelectric Project,42.9019,-76.8623,0.0062,0.0062,37.3612
 2724,Idols,NC,hydro,1.41,0.0004,county pop-weighted centroid (2020),36.1046,-80.2585,0.0,no name match within 20 km,,,,,,9.3488,
 54332,East Vealmoor Gas Plant,TX,gas_peaker,1.405,0.0004,county pop-weighted centroid (2020),32.2414,-101.4631,56.7935,no name match within 20 km,,,,,,5.217,
 215,Angels,CA,hydro,1.4,0.0004,EIA plant file,38.0719,-120.5394,48.367,no name match within 20 km,,,,,,11.6548,
@@ -2861,6 +2857,8 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 3724,Salisbury,VT,hydro,1.3,0.0004,EIA plant file,43.8954,-73.1007,52.2417,EIA code,way/843675923,Salisbury Power Plant,43.8952,-73.1009,0.0251,0.0251,52.2579
 3785,Tasley,VA,oil,1.3,0.0004,EIA plant file,37.7061,-75.7031,66.9662,EIA code,way/1089361683,Tasley Power Plant,37.7068,-75.7034,0.0844,0.0844,66.8892
 10539,Theresa Plant,NY,hydro,1.3,0.0004,EIA plant file,44.2174,-75.7952,13.7574,EIA code,way/808997136,Theresa Plant Hydro Power Plant,44.2174,-75.7952,0.0004,0.0004,13.7572
+10656,French Paper Hydro,MI,hydro,1.3,0.0004,EIA plant file,41.8203,-86.2592,0.0,no name match within 20 km,,,,,,5.5274,
+57950,MSC Croswell,MI,coal,1.3,0.0004,EIA plant file,43.2664,-82.6192,19.3225,no name match within 20 km,,,,,,0.8525,
 6359,Felt,ID,hydro,1.3,0.0004,EIA plant file,43.9135,-111.2833,66.1876,name candidate,way/1510196667,Felt,43.9096,-111.2854,0.4631,0.4631,65.7874
 474,Salida,CO,hydro,1.25,0.0004,EIA plant file,38.5342,-106.182,113.2269,EIA code,way/506033319,Salida Power Plant,38.5342,-106.1819,0.0052,0.0052,113.2221
 1756,Saxon Falls,WI,hydro,1.25,0.0004,EIA plant file,46.5392,-90.3742,125.1643,name candidate,way/1476027302,Saxon Falls,46.5368,-90.38,0.5214,0.5214,124.7507
@@ -2872,11 +2870,10 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 4148,Washington Island,WI,oil,1.22,0.0003,EIA plant file,45.3709,-86.9308,113.7568,EIA code,way/210877000,Washington Island Electric Cooperative Powerhouse,45.371,-86.9308,0.0082,0.0082,113.7587
 3821,Snowden,VA,hydro,1.212,0.0003,EIA plant file,37.5736,-79.3715,16.7768,no name match within 20 km,,,,,,0.0027,
 4018,Clam River Dam,WI,hydro,1.2,0.0003,EIA plant file,45.9467,-92.5383,81.9342,EIA code,way/417102198,Clam River 2WP516 Dam,45.9465,-92.5385,0.0242,0.0242,81.9579
+10540,Diamond Island Plant,NY,hydro,1.2,0.0003,EIA plant file,43.9786,-75.8861,0.0,EIA code,way/809333656,Diamond Island Power Station,43.9786,-75.8861,0.0025,0.0025,0.0
 55685,Flambeau Lower Project,WI,hydro,1.2,0.0003,EIA plant file,45.9135,-90.4475,118.5077,EIA code,way/1221619556,Flambeau Lower Project,45.9135,-90.4477,0.0195,0.0195,118.5145
-61642,Waterloo Hydroelectric Project,NY,hydro,1.2,0.0003,EIA plant file,42.9019,-76.8623,37.356,EIA code,way/284503054,Waterloo Hydroelectric Project,42.9019,-76.8623,0.0062,0.0062,37.3612
 363,Santa Ana 3,CA,hydro,1.2,0.0003,EIA plant file,34.1072,-117.0991,2.8451,EIA code,way/440637258,Santa Ana River Powerhouse No. 3,34.1072,-117.099,0.0107,0.0107,2.8546
 1067,Iowa Hydro LLC,IA,hydro,1.2,0.0003,EIA plant file,42.07,-90.6977,40.9793,no name match within 20 km,,,,,,4.5178,
-1090,Emmetsburg,IA,oil,1.2,0.0003,county pop-weighted centroid (2020),43.1011,-94.6885,126.3101,no name match within 20 km,,,,,,13.4671,
 1229,Wakeeney,KS,oil,1.2,0.0003,county pop-weighted centroid (2020),39.0037,-99.8814,239.5896,none within 20 km,,,,,,,
 1760,Constantine,MI,hydro,1.2,0.0003,EIA plant file,41.8436,-85.6694,15.3555,no name match within 20 km,,,,,,16.2828,
 1790,Secord,MI,hydro,1.2,0.0003,county pop-weighted centroid (2020),43.968,-84.4398,21.0528,none within 20 km,,,,,,,
@@ -3052,6 +3049,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 6534,26 Drop,NV,hydro,0.8,0.0002,county pop-weighted centroid (2020),39.4745,-118.7961,74.6275,name candidate,way/1594389587,26 Foot Drop,39.4845,-118.9035,9.287,2.3155,65.4663
 50409,Menominee Mill Marinette,MI,hydro,0.8,0.0002,EIA plant file,45.1069,-87.6378,57.6471,EIA code,way/847290980,Menominee Mill Marinette,45.107,-87.6374,0.0377,0.0377,57.6787
 54992,Fellsway Development LLC,MA,oil,0.8,0.0002,EIA-860M inventory,42.4528,-71.0894,0.0,no name match within 20 km,,,,,,5.2498,
+62051,St Johns Riverside Hospital,NY,oil,0.8,0.0002,EIA plant file,40.9689,-73.8866,0.0,no name match within 20 km,,,,,,11.6076,
 6233,Pattonsburg,MO,oil,0.796,0.0002,county pop-weighted centroid (2020),39.9382,-93.9807,68.0765,none within 20 km,,,,,,,
 8106,Tipton,IA,oil,0.77,0.0002,EIA plant file,41.7717,-91.1321,28.1908,no name match within 20 km,,,,,,12.2678,
 2717,Brevard,NC,hydro,0.75,0.0002,county pop-weighted centroid (2020),35.2101,-82.7431,19.8293,none within 20 km,,,,,,,
@@ -3062,6 +3060,7 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 200,West Memphis,AR,oil,0.7,0.0002,county pop-weighted centroid (2020),35.1767,-90.2135,0.0,name candidate,relation/20080155,West Memphis Solar Station,35.1589,-90.3193,9.8181,9.8181,7.6701
 1542,Lewiston Mun Light,ME,hydro,0.7,0.0002,county pop-weighted centroid (2020),44.1172,-70.2021,0.0,name candidate,way/1162690059,Lewiston Junction Road Solar,44.0505,-70.3069,11.1827,1.918,0.5787
 1839,Frank J Russell,MI,hydro,0.7,0.0002,county pop-weighted centroid (2020),46.4867,-87.4928,205.6235,no name match within 20 km,,,,,,3.1769,
+1857,Brown Bridge,MI,hydro,0.7,0.0002,county pop-weighted centroid (2020),44.7134,-85.613,0.0,no name match within 20 km,,,,,,8.3557,
 2247,Imperial,NE,oil,0.7,0.0002,county pop-weighted centroid (2020),40.502,-101.6256,253.5319,none within 20 km,,,,,,,
 2577,Hogansburg,NY,hydro,0.7,0.0002,county pop-weighted centroid (2020),44.7177,-74.3514,84.1026,no name match within 20 km,,,,,,11.645,
 2814,Park River,ND,oil,0.7,0.0002,county pop-weighted centroid (2020),48.3924,-97.5562,54.2687,no name match within 20 km,,,,,,12.04,
@@ -3071,7 +3070,6 @@ plant_id,plant_name,state,fuel_main,cap_1970_mw,share_1970_pct,coord_source,lat,
 4058,Shawano,WI,hydro,0.7,0.0002,county pop-weighted centroid (2020),44.7869,-88.681,46.8393,none within 20 km,,,,,,,
 4069,Otter Rapids,WI,hydro,0.7,0.0002,county pop-weighted centroid (2020),45.9882,-89.497,109.3181,none within 20 km,,,,,,,
 10519,Milton Hydro,NH,hydro,0.7,0.0002,EIA plant file,43.4031,-70.9865,1.409,no name match within 20 km,,,,,,8.3267,
-62051,St Johns Riverside Hospital,NY,oil,0.7,0.0002,EIA plant file,40.9689,-73.8866,0.0,no name match within 20 km,,,,,,11.6076,
 2525,Deerland,NY,oil,0.688,0.0002,county pop-weighted centroid (2020),43.6127,-74.3855,55.3589,none within 20 km,,,,,,,
 1050,New Albin,IA,oil,0.685,0.0002,county pop-weighted centroid (2020),43.253,-91.4248,55.6511,none within 20 km,,,,,,,
 4113,Elroy,WI,oil,0.655,0.0002,EIA plant file,43.7395,-90.2675,70.3455,name candidate,way/1023168053,Elroy Solar,43.7319,-90.2626,0.9269,0.9269,70.7792

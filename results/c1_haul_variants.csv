@@ -1,181 +1,181 @@
 demand,factors,region,period,km0,km1,change
-industry by employment (main),national factor of the year,ERCOT,1970-1990,67.28694767571656,89.3078892119926,22.02094153627604
-industry by employment (main),national factor of the year,ERCOT,1990-2010,89.3078892119926,75.63126506388046,-13.67662414811214
+industry by employment (main),national factor of the year,ERCOT,1970-1990,67.30243729282758,89.44482036802415,22.142383075196577
+industry by employment (main),national factor of the year,ERCOT,1990-2010,89.44482036802415,75.63126506388046,-13.81355530414369
 industry by employment (main),national factor of the year,ERCOT,2010-2025,75.63126506388046,98.12495876585335,22.493693701972887
-industry by employment (main),national factor of the year,ERCOT,1990-2025,89.3078892119926,98.12495876585335,8.817069553860748
-industry by employment (main),national factor of the year,ERCOT,1970-2025,67.28694767571656,98.12495876585335,30.83801109013679
-industry by employment (main),national factor of the year,Eastern,1970-1990,88.16920255864166,129.6088577797577,41.43965522111604
-industry by employment (main),national factor of the year,Eastern,1990-2010,129.6088577797577,102.35078439195588,-27.258073387801815
-industry by employment (main),national factor of the year,Eastern,2010-2025,102.35078439195588,97.12322610274934,-5.2275582892065415
-industry by employment (main),national factor of the year,Eastern,1990-2025,129.6088577797577,97.12322610274934,-32.48563167700836
-industry by employment (main),national factor of the year,Eastern,1970-2025,88.16920255864166,97.12322610274934,8.954023544107685
-industry by employment (main),national factor of the year,United States,1970-1990,94.53602717047808,138.16439227740204,43.628365106923965
-industry by employment (main),national factor of the year,United States,1990-2010,138.16439227740204,111.29909158340875,-26.86530069399329
-industry by employment (main),national factor of the year,United States,2010-2025,111.29909158340875,102.19663641014778,-9.102455173260978
-industry by employment (main),national factor of the year,United States,1990-2025,138.16439227740204,102.19663641014778,-35.96775586725427
-industry by employment (main),national factor of the year,United States,1970-2025,94.53602717047808,102.19663641014778,7.6606092396696965
-industry by employment (main),national factor of the year,Western,1970-1990,129.4376569190906,191.54244426064133,62.10478734155072
-industry by employment (main),national factor of the year,Western,1990-2010,191.54244426064133,165.73166443553768,-25.81077982510365
+industry by employment (main),national factor of the year,ERCOT,1990-2025,89.44482036802415,98.12495876585335,8.680138397829197
+industry by employment (main),national factor of the year,ERCOT,1970-2025,67.30243729282758,98.12495876585335,30.822521473025773
+industry by employment (main),national factor of the year,Eastern,1970-1990,86.69041591100711,129.30004490487545,42.60962899386834
+industry by employment (main),national factor of the year,Eastern,1990-2010,129.30004490487545,102.35078439195586,-26.949260512919594
+industry by employment (main),national factor of the year,Eastern,2010-2025,102.35078439195586,97.12322610274934,-5.227558289206513
+industry by employment (main),national factor of the year,Eastern,1990-2025,129.30004490487545,97.12322610274934,-32.17681880212611
+industry by employment (main),national factor of the year,Eastern,1970-2025,86.69041591100711,97.12322610274934,10.432810191742234
+industry by employment (main),national factor of the year,United States,1970-1990,93.42067846010674,137.72956396252616,44.308885502419415
+industry by employment (main),national factor of the year,United States,1990-2010,137.72956396252616,111.29909158340874,-26.43047237911742
+industry by employment (main),national factor of the year,United States,2010-2025,111.29909158340874,102.19663641014778,-9.102455173260964
+industry by employment (main),national factor of the year,United States,1990-2025,137.72956396252616,102.19663641014778,-35.53292755237838
+industry by employment (main),national factor of the year,United States,1970-2025,93.42067846010674,102.19663641014778,8.775957950041033
+industry by employment (main),national factor of the year,Western,1970-1990,129.4205234153204,190.38327409190643,60.96275067658604
+industry by employment (main),national factor of the year,Western,1990-2010,190.38327409190643,165.73166443553768,-24.65160965636875
 industry by employment (main),national factor of the year,Western,2010-2025,165.73166443553768,124.54714456308444,-41.18451987245324
-industry by employment (main),national factor of the year,Western,1990-2025,191.54244426064133,124.54714456308444,-66.99529969755689
-industry by employment (main),national factor of the year,Western,1970-2025,129.4376569190906,124.54714456308444,-4.89051235600617
-industry by employment (main),state factors averaged over five years,ERCOT,1970-1990,67.83170717570371,89.26499679363205,21.433289617928338
-industry by employment (main),state factors averaged over five years,ERCOT,1990-2010,89.26499679363205,76.98401194208994,-12.280984851542115
+industry by employment (main),national factor of the year,Western,1990-2025,190.38327409190643,124.54714456308444,-65.83612952882198
+industry by employment (main),national factor of the year,Western,1970-2025,129.4205234153204,124.54714456308444,-4.873378852235945
+industry by employment (main),state factors averaged over five years,ERCOT,1970-1990,67.85889091265142,89.32697636604672,21.468085453395304
+industry by employment (main),state factors averaged over five years,ERCOT,1990-2010,89.32697636604672,76.98401194208994,-12.342964423956786
 industry by employment (main),state factors averaged over five years,ERCOT,2010-2025,76.98401194208994,98.69935262275506,21.715340680665122
-industry by employment (main),state factors averaged over five years,ERCOT,1990-2025,89.26499679363205,98.69935262275506,9.434355829123007
-industry by employment (main),state factors averaged over five years,ERCOT,1970-2025,67.83170717570371,98.69935262275506,30.867645447051345
-industry by employment (main),state factors averaged over five years,Eastern,1970-1990,75.25381832661327,100.32928186251064,25.07546353589737
-industry by employment (main),state factors averaged over five years,Eastern,1990-2010,100.32928186251064,96.5194725434981,-3.809809319012544
-industry by employment (main),state factors averaged over five years,Eastern,2010-2025,96.5194725434981,95.85505113753595,-0.6644214059621447
-industry by employment (main),state factors averaged over five years,Eastern,1990-2025,100.32928186251064,95.85505113753595,-4.474230724974689
-industry by employment (main),state factors averaged over five years,Eastern,1970-2025,75.25381832661327,95.85505113753595,20.60123281092268
-industry by employment (main),state factors averaged over five years,United States,1970-1990,99.21419054214061,123.946318859962,24.73212831782139
-industry by employment (main),state factors averaged over five years,United States,1990-2010,123.946318859962,112.86661910431079,-11.07969975565122
-industry by employment (main),state factors averaged over five years,United States,2010-2025,112.86661910431079,106.97251220025971,-5.894106904051071
-industry by employment (main),state factors averaged over five years,United States,1990-2025,123.946318859962,106.97251220025971,-16.97380665970229
-industry by employment (main),state factors averaged over five years,United States,1970-2025,99.21419054214061,106.97251220025971,7.758321658119101
-industry by employment (main),state factors averaged over five years,Western,1970-1990,206.87450097149355,229.371011569302,22.496510597808452
-industry by employment (main),state factors averaged over five years,Western,1990-2010,229.371011569302,197.85585622436741,-31.515155344934584
+industry by employment (main),state factors averaged over five years,ERCOT,1990-2025,89.32697636604672,98.69935262275506,9.372376256708336
+industry by employment (main),state factors averaged over five years,ERCOT,1970-2025,67.85889091265142,98.69935262275506,30.84046171010364
+industry by employment (main),state factors averaged over five years,Eastern,1970-1990,75.16896714679103,100.4948236573949,25.32585651060387
+industry by employment (main),state factors averaged over five years,Eastern,1990-2010,100.4948236573949,96.51946619599254,-3.9753574614023677
+industry by employment (main),state factors averaged over five years,Eastern,2010-2025,96.51946619599254,95.85505113753595,-0.6644150584565836
+industry by employment (main),state factors averaged over five years,Eastern,1990-2025,100.4948236573949,95.85505113753595,-4.639772519858951
+industry by employment (main),state factors averaged over five years,Eastern,1970-2025,75.16896714679103,95.85505113753595,20.68608399074492
+industry by employment (main),state factors averaged over five years,United States,1970-1990,99.1165960257173,123.92286067130662,24.806264645589323
+industry by employment (main),state factors averaged over five years,United States,1990-2010,123.92286067130662,112.86661444698287,-11.056246224323758
+industry by employment (main),state factors averaged over five years,United States,2010-2025,112.86661444698287,106.97251220025971,-5.8941022467231505
+industry by employment (main),state factors averaged over five years,United States,1990-2025,123.92286067130662,106.97251220025971,-16.950348471046908
+industry by employment (main),state factors averaged over five years,United States,1970-2025,99.1165960257173,106.97251220025971,7.855916174542415
+industry by employment (main),state factors averaged over five years,Western,1970-1990,206.68367266892423,228.58425874817078,21.90058607924655
+industry by employment (main),state factors averaged over five years,Western,1990-2010,228.58425874817078,197.85585622436741,-30.728402523803368
 industry by employment (main),state factors averaged over five years,Western,2010-2025,197.85585622436741,155.52578616606974,-42.33007005829768
-industry by employment (main),state factors averaged over five years,Western,1990-2025,229.371011569302,155.52578616606974,-73.84522540323226
-industry by employment (main),state factors averaged over five years,Western,1970-2025,206.87450097149355,155.52578616606974,-51.34871480542381
-industry by employment (main),state factors of the year (main),ERCOT,1970-1990,68.17241166195464,88.48565275303896,20.313241091084322
-industry by employment (main),state factors of the year (main),ERCOT,1990-2010,88.48565275303896,78.19320034138728,-10.29245241165168
+industry by employment (main),state factors averaged over five years,Western,1990-2025,228.58425874817078,155.52578616606974,-73.05847258210105
+industry by employment (main),state factors averaged over five years,Western,1970-2025,206.68367266892423,155.52578616606974,-51.157886502854495
+industry by employment (main),state factors of the year (main),ERCOT,1970-1990,68.20056885478404,88.53825079691384,20.337681942129805
+industry by employment (main),state factors of the year (main),ERCOT,1990-2010,88.53825079691384,78.19320034138728,-10.345050455526561
 industry by employment (main),state factors of the year (main),ERCOT,2010-2025,78.19320034138728,96.79976831456744,18.606567973180162
-industry by employment (main),state factors of the year (main),ERCOT,1990-2025,88.48565275303896,96.79976831456744,8.314115561528482
-industry by employment (main),state factors of the year (main),ERCOT,1970-2025,68.17241166195464,96.79976831456744,28.627356652612804
-industry by employment (main),state factors of the year (main),Eastern,1970-1990,74.96393071472981,101.94385551486987,26.979924800140054
-industry by employment (main),state factors of the year (main),Eastern,1990-2010,101.94385551486987,92.63881625998087,-9.305039254888996
+industry by employment (main),state factors of the year (main),ERCOT,1990-2025,88.53825079691384,96.79976831456744,8.261517517653601
+industry by employment (main),state factors of the year (main),ERCOT,1970-2025,68.20056885478404,96.79976831456744,28.599199459783406
+industry by employment (main),state factors of the year (main),Eastern,1970-1990,74.89863266896398,102.15150273628676,27.252870067322775
+industry by employment (main),state factors of the year (main),Eastern,1990-2010,102.15150273628676,92.63881625998087,-9.512686476305888
 industry by employment (main),state factors of the year (main),Eastern,2010-2025,92.63881625998087,95.29442489655747,2.655608636576602
-industry by employment (main),state factors of the year (main),Eastern,1990-2025,101.94385551486987,95.29442489655747,-6.649430618312394
-industry by employment (main),state factors of the year (main),Eastern,1970-2025,74.96393071472981,95.29442489655747,20.33049418182766
-industry by employment (main),state factors of the year (main),United States,1970-1990,97.48449443068786,124.56029995165022,27.075805520962362
-industry by employment (main),state factors of the year (main),United States,1990-2010,124.56029995165022,109.95467229032168,-14.60562766132854
+industry by employment (main),state factors of the year (main),Eastern,1990-2025,102.15150273628676,95.29442489655747,-6.8570778397292855
+industry by employment (main),state factors of the year (main),Eastern,1970-2025,74.89863266896398,95.29442489655747,20.39579222759349
+industry by employment (main),state factors of the year (main),United States,1970-1990,97.39031442171486,124.4875252998099,27.09721087809504
+industry by employment (main),state factors of the year (main),United States,1990-2010,124.4875252998099,109.95467229032168,-14.532853009488221
 industry by employment (main),state factors of the year (main),United States,2010-2025,109.95467229032168,106.04958035245112,-3.9050919378705657
-industry by employment (main),state factors of the year (main),United States,1990-2025,124.56029995165022,106.04958035245112,-18.510719599199106
-industry by employment (main),state factors of the year (main),United States,1970-2025,97.48449443068786,106.04958035245112,8.565085921763256
-industry by employment (main),state factors of the year (main),Western,1970-1990,198.6139269755161,226.71631623286729,28.102389257351177
-industry by employment (main),state factors of the year (main),Western,1990-2010,226.71631623286729,196.89661803748479,-29.8196981953825
+industry by employment (main),state factors of the year (main),United States,1990-2025,124.4875252998099,106.04958035245112,-18.437944947358787
+industry by employment (main),state factors of the year (main),United States,1970-2025,97.39031442171486,106.04958035245112,8.659265930736254
+industry by employment (main),state factors of the year (main),Western,1970-1990,198.36184577213882,225.51161353128515,27.14976775914633
+industry by employment (main),state factors of the year (main),Western,1990-2010,225.51161353128515,196.89661803748479,-28.614995493800365
 industry by employment (main),state factors of the year (main),Western,2010-2025,196.89661803748479,153.83418448102117,-43.06243355646362
-industry by employment (main),state factors of the year (main),Western,1990-2025,226.71631623286729,153.83418448102117,-72.88213175184612
-industry by employment (main),state factors of the year (main),Western,1970-2025,198.6139269755161,153.83418448102117,-44.77974249449494
-industry by population,national factor of the year,ERCOT,1970-1990,68.54739005479311,87.71866306967259,19.171273014879475
-industry by population,national factor of the year,ERCOT,1990-2010,87.71866306967259,80.67868806554553,-7.039975004127058
+industry by employment (main),state factors of the year (main),Western,1990-2025,225.51161353128515,153.83418448102117,-71.67742905026398
+industry by employment (main),state factors of the year (main),Western,1970-2025,198.36184577213882,153.83418448102117,-44.52766129111765
+industry by population,national factor of the year,ERCOT,1970-1990,68.57042006395031,87.83101624118744,19.260596177237133
+industry by population,national factor of the year,ERCOT,1990-2010,87.83101624118744,80.67868806554553,-7.152328175641912
 industry by population,national factor of the year,ERCOT,2010-2025,80.67868806554553,103.96274701087656,23.284058945331026
-industry by population,national factor of the year,ERCOT,1990-2025,87.71866306967259,103.96274701087656,16.244083941203968
-industry by population,national factor of the year,ERCOT,1970-2025,68.54739005479311,103.96274701087656,35.41535695608344
-industry by population,national factor of the year,Eastern,1970-1990,86.58968697950121,129.3600187909718,42.770331811470584
-industry by population,national factor of the year,Eastern,1990-2010,129.3600187909718,104.58735564804772,-24.772663142924074
-industry by population,national factor of the year,Eastern,2010-2025,104.58735564804772,101.60095852828466,-2.9863971197630548
-industry by population,national factor of the year,Eastern,1990-2025,129.3600187909718,101.60095852828466,-27.75906026268713
-industry by population,national factor of the year,Eastern,1970-2025,86.58968697950121,101.60095852828466,15.011271548783455
-industry by population,national factor of the year,United States,1970-1990,92.39446588976826,137.40881052544856,45.0143446356803
-industry by population,national factor of the year,United States,1990-2010,137.40881052544856,113.39556127444246,-24.0132492510061
-industry by population,national factor of the year,United States,2010-2025,113.39556127444246,105.8937232507931,-7.501838023649356
-industry by population,national factor of the year,United States,1990-2025,137.40881052544856,105.8937232507931,-31.515087274655457
-industry by population,national factor of the year,United States,1970-2025,92.39446588976826,105.8937232507931,13.499257361024846
-industry by population,national factor of the year,Western,1970-1990,123.8128281688739,189.10216076805006,65.28933259917615
-industry by population,national factor of the year,Western,1990-2010,189.10216076805006,165.56271081856207,-23.539449949487988
+industry by population,national factor of the year,ERCOT,1990-2025,87.83101624118744,103.96274701087656,16.131730769689113
+industry by population,national factor of the year,ERCOT,1970-2025,68.57042006395031,103.96274701087656,35.39232694692625
+industry by population,national factor of the year,Eastern,1970-1990,85.11492084799853,129.04455029801923,43.9296294500207
+industry by population,national factor of the year,Eastern,1990-2010,129.04455029801923,104.58735564804782,-24.457194649971413
+industry by population,national factor of the year,Eastern,2010-2025,104.58735564804782,101.60095852828466,-2.9863971197631543
+industry by population,national factor of the year,Eastern,1990-2025,129.04455029801923,101.60095852828466,-27.443591769734567
+industry by population,national factor of the year,Eastern,1970-2025,85.11492084799853,101.60095852828466,16.48603768028613
+industry by population,national factor of the year,United States,1970-1990,91.27813435057078,136.95710091675286,45.67896656618208
+industry by population,national factor of the year,United States,1990-2010,136.95710091675286,113.39556127444253,-23.561539642310336
+industry by population,national factor of the year,United States,2010-2025,113.39556127444253,105.8937232507931,-7.501838023649427
+industry by population,national factor of the year,United States,1990-2025,136.95710091675286,105.8937232507931,-31.063377665959763
+industry by population,national factor of the year,United States,1970-2025,91.27813435057078,105.8937232507931,14.61558890022232
+industry by population,national factor of the year,Western,1970-1990,123.77433450575481,187.89109760607553,64.11676310032072
+industry by population,national factor of the year,Western,1990-2010,187.89109760607553,165.56271081856207,-22.328386787513466
 industry by population,national factor of the year,Western,2010-2025,165.56271081856207,123.62925431103804,-41.93345650752403
-industry by population,national factor of the year,Western,1990-2025,189.10216076805006,123.62925431103804,-65.47290645701202
-industry by population,national factor of the year,Western,1970-2025,123.8128281688739,123.62925431103804,-0.18357385783586722
-industry by population,state factors averaged over five years,ERCOT,1970-1990,68.88101888592824,89.39680534088069,20.515786454952448
-industry by population,state factors averaged over five years,ERCOT,1990-2010,89.39680534088069,81.96616146265492,-7.430643878225766
+industry by population,national factor of the year,Western,1990-2025,187.89109760607553,123.62925431103804,-64.2618432950375
+industry by population,national factor of the year,Western,1970-2025,123.77433450575481,123.62925431103804,-0.14508019471676903
+industry by population,state factors averaged over five years,ERCOT,1970-1990,68.91390350205525,89.41760293134003,20.50369942928478
+industry by population,state factors averaged over five years,ERCOT,1990-2010,89.41760293134003,81.96616146265492,-7.451441468685104
 industry by population,state factors averaged over five years,ERCOT,2010-2025,81.96616146265492,104.46323900789544,22.497077545240515
-industry by population,state factors averaged over five years,ERCOT,1990-2025,89.39680534088069,104.46323900789544,15.06643366701475
-industry by population,state factors averaged over five years,ERCOT,1970-2025,68.88101888592824,104.46323900789544,35.5822201219672
-industry by population,state factors averaged over five years,Eastern,1970-1990,74.06641457680824,99.85563298176439,25.789218404956145
-industry by population,state factors averaged over five years,Eastern,1990-2010,99.85563298176439,98.75290395022891,-1.1027290315354747
-industry by population,state factors averaged over five years,Eastern,2010-2025,98.75290395022891,100.70466094842892,1.9517569982000111
-industry by population,state factors averaged over five years,Eastern,1990-2025,99.85563298176439,100.70466094842892,0.8490279666645364
-industry by population,state factors averaged over five years,Eastern,1970-2025,74.06641457680824,100.70466094842892,26.63824637162068
-industry by population,state factors averaged over five years,United States,1970-1990,97.41189012246573,123.1073656918446,25.69547556937887
-industry by population,state factors averaged over five years,United States,1990-2010,123.1073656918446,115.05037420494558,-8.056991486899022
-industry by population,state factors averaged over five years,United States,2010-2025,115.05037420494558,111.07886426363255,-3.9715099413130304
-industry by population,state factors averaged over five years,United States,1990-2025,123.1073656918446,111.07886426363255,-12.028501428212053
-industry by population,state factors averaged over five years,United States,1970-2025,97.41189012246573,111.07886426363255,13.666974141166818
-industry by population,state factors averaged over five years,Western,1970-1990,201.52803136709824,226.58808333303915,25.060051965940914
-industry by population,state factors averaged over five years,Western,1990-2010,226.58808333303915,198.05278723158204,-28.535296101457106
+industry by population,state factors averaged over five years,ERCOT,1990-2025,89.41760293134003,104.46323900789544,15.045636076555411
+industry by population,state factors averaged over five years,ERCOT,1970-2025,68.91390350205525,104.46323900789544,35.54933550584019
+industry by population,state factors averaged over five years,Eastern,1970-1990,73.9812157369383,100.01075008806524,26.02953435112694
+industry by population,state factors averaged over five years,Eastern,1990-2010,100.01075008806524,98.75289740029353,-1.2578526877717024
+industry by population,state factors averaged over five years,Eastern,2010-2025,98.75289740029353,100.70466094842892,1.9517635481353892
+industry by population,state factors averaged over five years,Eastern,1990-2025,100.01075008806524,100.70466094842892,0.6939108603636868
+industry by population,state factors averaged over five years,Eastern,1970-2025,73.9812157369383,100.70466094842892,26.723445211490628
+industry by population,state factors averaged over five years,United States,1970-1990,97.30449982226617,123.0725531621589,25.76805333989273
+industry by population,state factors averaged over five years,United States,1990-2010,123.0725531621589,115.0503694052156,-8.022183756943292
+industry by population,state factors averaged over five years,United States,2010-2025,115.0503694052156,111.07886426363255,-3.9715051415830516
+industry by population,state factors averaged over five years,United States,1990-2025,123.0725531621589,111.07886426363255,-11.993688898526344
+industry by population,state factors averaged over five years,United States,1970-2025,97.30449982226617,111.07886426363255,13.774364441366387
+industry by population,state factors averaged over five years,Western,1970-1990,201.2843189458435,225.79973767955758,24.515418733714085
+industry by population,state factors averaged over five years,Western,1990-2010,225.79973767955758,198.05278723158204,-27.746950447975536
 industry by population,state factors averaged over five years,Western,2010-2025,198.05278723158204,155.20520237321603,-42.84758485836602
-industry by population,state factors averaged over five years,Western,1990-2025,226.58808333303915,155.20520237321603,-71.38288095982313
-industry by population,state factors averaged over five years,Western,1970-2025,201.52803136709824,155.20520237321603,-46.32282899388221
-industry by population,state factors of the year (main),ERCOT,1970-1990,69.14402038082952,88.61825486129955,19.47423448047003
-industry by population,state factors of the year (main),ERCOT,1990-2010,88.61825486129955,83.37791986395493,-5.240334997344618
+industry by population,state factors averaged over five years,Western,1990-2025,225.79973767955758,155.20520237321603,-70.59453530634156
+industry by population,state factors averaged over five years,Western,1970-2025,201.2843189458435,155.20520237321603,-46.07911657262747
+industry by population,state factors of the year (main),ERCOT,1970-1990,69.17727073844625,88.62913035807993,19.45185961963368
+industry by population,state factors of the year (main),ERCOT,1990-2010,88.62913035807993,83.37791986395493,-5.251210494125004
 industry by population,state factors of the year (main),ERCOT,2010-2025,83.37791986395493,102.62711281701026,19.249192953055328
-industry by population,state factors of the year (main),ERCOT,1990-2025,88.61825486129955,102.62711281701026,14.00885795571071
-industry by population,state factors of the year (main),ERCOT,1970-2025,69.14402038082952,102.62711281701026,33.48309243618074
-industry by population,state factors of the year (main),Eastern,1970-1990,73.51257897761455,101.5628108112755,28.050231833660945
-industry by population,state factors of the year (main),Eastern,1990-2010,101.5628108112755,94.76285904429155,-6.799951766983952
+industry by population,state factors of the year (main),ERCOT,1990-2025,88.62913035807993,102.62711281701026,13.997982458930323
+industry by population,state factors of the year (main),ERCOT,1970-2025,69.17727073844625,102.62711281701026,33.449842078564004
+industry by population,state factors of the year (main),Eastern,1970-1990,73.4510648657477,101.75319825625047,28.302133390502775
+industry by population,state factors of the year (main),Eastern,1990-2010,101.75319825625047,94.76285904429155,-6.990339211958926
 industry by population,state factors of the year (main),Eastern,2010-2025,94.76285904429155,100.12429804108162,5.361438996790071
-industry by population,state factors of the year (main),Eastern,1990-2025,101.5628108112755,100.12429804108162,-1.4385127701938814
-industry by population,state factors of the year (main),Eastern,1970-2025,73.51257897761455,100.12429804108162,26.611719063467064
-industry by population,state factors of the year (main),United States,1970-1990,95.47354892393108,123.9089894664118,28.43544054248072
-industry by population,state factors of the year (main),United States,1990-2010,123.9089894664118,112.06412719638901,-11.844862270022787
+industry by population,state factors of the year (main),Eastern,1990-2025,101.75319825625047,100.12429804108162,-1.628900215168855
+industry by population,state factors of the year (main),Eastern,1970-2025,73.4510648657477,100.12429804108162,26.67323317533392
+industry by population,state factors of the year (main),United States,1970-1990,95.38107172810467,123.82251229341745,28.441440565312774
+industry by population,state factors of the year (main),United States,1990-2010,123.82251229341745,112.06412719638901,-11.758385097028437
 industry by population,state factors of the year (main),United States,2010-2025,112.06412719638901,110.10230318325613,-1.9618240131328832
-industry by population,state factors of the year (main),United States,1990-2025,123.9089894664118,110.10230318325613,-13.80668628315567
-industry by population,state factors of the year (main),United States,1970-2025,95.47354892393108,110.10230318325613,14.62875425932505
-industry by population,state factors of the year (main),Western,1970-1990,193.24694550300316,224.56734478869728,31.320399285694123
-industry by population,state factors of the year (main),Western,1990-2010,224.56734478869728,197.00901101505312,-27.558333773644165
+industry by population,state factors of the year (main),United States,1990-2025,123.82251229341745,110.10230318325613,-13.72020911016132
+industry by population,state factors of the year (main),United States,1970-2025,95.38107172810467,110.10230318325613,14.721231455151454
+industry by population,state factors of the year (main),Western,1970-1990,192.98736732719226,223.3756257824009,30.388258455208643
+industry by population,state factors of the year (main),Western,1990-2010,223.3756257824009,197.00901101505312,-26.366614767347784
 industry by population,state factors of the year (main),Western,2010-2025,197.00901101505312,153.26549700572974,-43.74351400932338
-industry by population,state factors of the year (main),Western,1990-2025,224.56734478869728,153.26549700572974,-71.30184778296754
-industry by population,state factors of the year (main),Western,1970-2025,193.24694550300316,153.26549700572974,-39.98144849727342
-without industry,national factor of the year,ERCOT,1970-1990,68.63959480684329,87.7446498468072,19.105055039963915
-without industry,national factor of the year,ERCOT,1990-2010,87.7446498468072,80.67325788832929,-7.071391958477918
+industry by population,state factors of the year (main),Western,1990-2025,223.3756257824009,153.26549700572974,-70.11012877667116
+industry by population,state factors of the year (main),Western,1970-2025,192.98736732719226,153.26549700572974,-39.72187032146252
+without industry,national factor of the year,ERCOT,1970-1990,68.66256981519516,87.85781454658121,19.195244731386055
+without industry,national factor of the year,ERCOT,1990-2010,87.85781454658121,80.67325788832929,-7.184556658251921
 without industry,national factor of the year,ERCOT,2010-2025,80.67325788832929,103.95275625358944,23.279498365260153
-without industry,national factor of the year,ERCOT,1990-2025,87.7446498468072,103.95275625358944,16.208106406782235
-without industry,national factor of the year,ERCOT,1970-2025,68.63959480684329,103.95275625358944,35.31316144674615
-without industry,national factor of the year,Eastern,1970-1990,100.75331913058096,166.19664449837546,65.4433253677945
-without industry,national factor of the year,Eastern,1990-2010,166.19664449837546,147.7353188941865,-18.46132560418897
-without industry,national factor of the year,Eastern,2010-2025,147.7353188941865,153.13555442367854,5.4002355294920505
-without industry,national factor of the year,Eastern,1990-2025,166.19664449837546,153.13555442367854,-13.06109007469692
-without industry,national factor of the year,Eastern,1970-2025,100.75331913058096,153.13555442367854,52.38223529309758
-without industry,national factor of the year,United States,1970-1990,112.10184864504733,172.18305763980825,60.08120899476093
-without industry,national factor of the year,United States,1990-2010,172.18305763980825,150.42967245277663,-21.753385187031625
-without industry,national factor of the year,United States,2010-2025,150.42967245277663,145.91219850677473,-4.5174739460019
-without industry,national factor of the year,United States,1990-2025,172.18305763980825,145.91219850677473,-26.270859133033525
-without industry,national factor of the year,United States,1970-2025,112.10184864504733,145.91219850677473,33.8103498617274
-without industry,national factor of the year,Western,1970-1990,171.42162571017224,228.3483175119116,56.926691801739366
-without industry,national factor of the year,Western,1990-2010,228.3483175119116,194.54818919934664,-33.800128312564965
+without industry,national factor of the year,ERCOT,1990-2025,87.85781454658121,103.95275625358944,16.094941707008232
+without industry,national factor of the year,ERCOT,1970-2025,68.66256981519516,103.95275625358944,35.29018643839429
+without industry,national factor of the year,Eastern,1970-1990,99.3180802262618,165.68375540745717,66.36567518119537
+without industry,national factor of the year,Eastern,1990-2010,165.68375540745717,147.7353188941866,-17.948436513270565
+without industry,national factor of the year,Eastern,2010-2025,147.7353188941866,153.13555442367854,5.400235529491937
+without industry,national factor of the year,Eastern,1990-2025,165.68375540745717,153.13555442367854,-12.548200983778628
+without industry,national factor of the year,Eastern,1970-2025,99.3180802262618,153.13555442367854,53.81747419741674
+without industry,national factor of the year,United States,1970-1990,111.08902842351453,171.63114311403527,60.542114690520734
+without industry,national factor of the year,United States,1990-2010,171.63114311403527,150.4296724527767,-21.201470661258554
+without industry,national factor of the year,United States,2010-2025,150.4296724527767,145.91219850677473,-4.517473946001985
+without industry,national factor of the year,United States,1990-2025,171.63114311403527,145.91219850677473,-25.71894460726054
+without industry,national factor of the year,United States,1970-2025,111.08902842351453,145.91219850677473,34.823170083260194
+without industry,national factor of the year,Western,1970-1990,171.7664286844399,227.38416040614598,55.61773172170609
+without industry,national factor of the year,Western,1990-2010,227.38416040614598,194.54818919934664,-32.83597120679934
 without industry,national factor of the year,Western,2010-2025,194.54818919934664,142.0087369385844,-52.53945226076223
-without industry,national factor of the year,Western,1990-2025,228.3483175119116,142.0087369385844,-86.3395805733272
-without industry,national factor of the year,Western,1970-2025,171.42162571017224,142.0087369385844,-29.41288877158783
-without industry,state factors averaged over five years,ERCOT,1970-1990,68.97373483395167,89.41278400930004,20.439049175348373
-without industry,state factors averaged over five years,ERCOT,1990-2010,89.41278400930004,81.95973952604139,-7.453044483258651
+without industry,national factor of the year,Western,1990-2025,227.38416040614598,142.0087369385844,-85.37542346756157
+without industry,national factor of the year,Western,1970-2025,171.7664286844399,142.0087369385844,-29.75769174585548
+without industry,state factors averaged over five years,ERCOT,1970-1990,69.00668185628044,89.43358344925994,20.426901592979505
+without industry,state factors averaged over five years,ERCOT,1990-2010,89.43358344925994,81.95973952604139,-7.473843923218553
 without industry,state factors averaged over five years,ERCOT,2010-2025,81.95973952604139,104.45389511563388,22.494155589592495
-without industry,state factors averaged over five years,ERCOT,1990-2025,89.41278400930004,104.45389511563388,15.041111106333844
-without industry,state factors averaged over five years,ERCOT,1970-2025,68.97373483395167,104.45389511563388,35.48016028168222
-without industry,state factors averaged over five years,Eastern,1970-1990,93.45467107872662,134.7374792773564,41.282808198629795
-without industry,state factors averaged over five years,Eastern,1990-2010,134.7374792773564,138.90739898952611,4.169919712169701
-without industry,state factors averaged over five years,Eastern,2010-2025,138.90739898952611,154.01323213674067,15.105833147214554
-without industry,state factors averaged over five years,Eastern,1990-2025,134.7374792773564,154.01323213674067,19.275752859384255
-without industry,state factors averaged over five years,Eastern,1970-2025,93.45467107872662,154.01323213674067,60.55856105801405
-without industry,state factors averaged over five years,United States,1970-1990,123.3978485415167,155.714395581453,32.31654703993631
-without industry,state factors averaged over five years,United States,1990-2010,155.714395581453,150.50454469772592,-5.209850883727086
-without industry,state factors averaged over five years,United States,2010-2025,150.50454469772592,153.56695125245332,3.062406554727403
-without industry,state factors averaged over five years,United States,1990-2025,155.714395581453,153.56695125245332,-2.1474443289996827
-without industry,state factors averaged over five years,United States,1970-2025,123.3978485415167,153.56695125245332,30.169102710936627
-without industry,state factors averaged over five years,Western,1970-1990,260.6045279048172,260.1882338817378,-0.4162940230793879
-without industry,state factors averaged over five years,Western,1990-2010,260.1882338817378,230.23255608387834,-29.955677797859465
+without industry,state factors averaged over five years,ERCOT,1990-2025,89.43358344925994,104.45389511563388,15.020311666373942
+without industry,state factors averaged over five years,ERCOT,1970-2025,69.00668185628044,104.45389511563388,35.44721325935345
+without industry,state factors averaged over five years,Eastern,1970-1990,93.31363834144892,134.791934015079,41.47829567363007
+without industry,state factors averaged over five years,Eastern,1990-2010,134.791934015079,138.90739097302816,4.1154569579491636
+without industry,state factors averaged over five years,Eastern,2010-2025,138.90739097302816,154.01323213674067,15.105841163712512
+without industry,state factors averaged over five years,Eastern,1990-2025,134.791934015079,154.01323213674067,19.221298121661675
+without industry,state factors averaged over five years,Eastern,1970-2025,93.31363834144892,154.01323213674067,60.69959379529175
+without industry,state factors averaged over five years,United States,1970-1990,123.24688160285663,155.59879800504487,32.35191640218824
+without industry,state factors averaged over five years,United States,1990-2010,155.59879800504487,150.50453881627084,-5.094259188774032
+without industry,state factors averaged over five years,United States,2010-2025,150.50453881627084,153.56695125245332,3.062412436182484
+without industry,state factors averaged over five years,United States,1990-2025,155.59879800504487,153.56695125245332,-2.031846752591548
+without industry,state factors averaged over five years,United States,1970-2025,123.24688160285663,153.56695125245332,30.32006964959669
+without industry,state factors averaged over five years,Western,1970-1990,260.3548870510336,259.38701771380374,-0.9678693372298426
+without industry,state factors averaged over five years,Western,1990-2010,259.38701771380374,230.23255608387834,-29.154461629925407
 without industry,state factors averaged over five years,Western,2010-2025,230.23255608387834,178.99140473486756,-51.24115134901078
-without industry,state factors averaged over five years,Western,1990-2025,260.1882338817378,178.99140473486756,-81.19682914687024
-without industry,state factors averaged over five years,Western,1970-2025,260.6045279048172,178.99140473486756,-81.61312316994963
-without industry,state factors of the year (main),ERCOT,1970-1990,69.23594900571103,88.63440255040852,19.39845354469749
-without industry,state factors of the year (main),ERCOT,1990-2010,88.63440255040852,83.37097505472111,-5.263427495687409
+without industry,state factors averaged over five years,Western,1990-2025,259.38701771380374,178.99140473486756,-80.39561297893619
+without industry,state factors averaged over five years,Western,1970-2025,260.3548870510336,178.99140473486756,-81.36348231616603
+without industry,state factors of the year (main),ERCOT,1970-1990,69.26920187271325,88.6453045500225,19.376102677309248
+without industry,state factors of the year (main),ERCOT,1990-2010,88.6453045500225,83.37097505472111,-5.274329495301387
 without industry,state factors of the year (main),ERCOT,2010-2025,83.37097505472111,102.61792168143292,19.246946626711804
-without industry,state factors of the year (main),ERCOT,1990-2025,88.63440255040852,102.61792168143292,13.983519131024394
-without industry,state factors of the year (main),ERCOT,1970-2025,69.23594900571103,102.61792168143292,33.38197267572188
-without industry,state factors of the year (main),Eastern,1970-1990,91.46938473156726,136.10885925115528,44.63947451958802
-without industry,state factors of the year (main),Eastern,1990-2010,136.10885925115528,134.58432377848112,-1.5245354726741596
+without industry,state factors of the year (main),ERCOT,1990-2025,88.6453045500225,102.61792168143292,13.972617131410416
+without industry,state factors of the year (main),ERCOT,1970-2025,69.26920187271325,102.61792168143292,33.348719808719665
+without industry,state factors of the year (main),Eastern,1970-1990,91.3378415968617,136.18223284265326,44.84439124579157
+without industry,state factors of the year (main),Eastern,1990-2010,136.18223284265326,134.58432377848112,-1.5979090641721427
 without industry,state factors of the year (main),Eastern,2010-2025,134.58432377848112,154.25440304362695,19.67007926514583
-without industry,state factors of the year (main),Eastern,1990-2025,136.10885925115528,154.25440304362695,18.14554379247167
-without industry,state factors of the year (main),Eastern,1970-2025,91.46938473156726,154.25440304362695,62.78501831205969
-without industry,state factors of the year (main),United States,1970-1990,120.4592300040417,157.13530924515084,36.676079241109136
-without industry,state factors of the year (main),United States,1990-2010,157.13530924515084,147.18465655963325,-9.950652685517582
+without industry,state factors of the year (main),Eastern,1990-2025,136.18223284265326,154.25440304362695,18.072170200973687
+without industry,state factors of the year (main),Eastern,1970-2025,91.3378415968617,154.25440304362695,62.91656144676526
+without industry,state factors of the year (main),United States,1970-1990,120.30819692262368,156.9822172005491,36.67402027792541
+without industry,state factors of the year (main),United States,1990-2010,156.9822172005491,147.18465655963325,-9.797560640915833
 without industry,state factors of the year (main),United States,2010-2025,147.18465655963325,153.18553847950128,6.000881919868021
-without industry,state factors of the year (main),United States,1990-2025,157.13530924515084,153.18553847950128,-3.9497707656495606
-without industry,state factors of the year (main),United States,1970-2025,120.4592300040417,153.18553847950128,32.726308475459575
-without industry,state factors of the year (main),Western,1970-1990,252.82703739586117,262.6774150939678,9.850377698106627
-without industry,state factors of the year (main),Western,1990-2010,262.6774150939678,228.74062291816196,-33.936792175805834
+without industry,state factors of the year (main),United States,1990-2025,156.9822172005491,153.18553847950128,-3.7966787210478117
+without industry,state factors of the year (main),United States,1970-2025,120.30819692262368,153.18553847950128,32.877341556877596
+without industry,state factors of the year (main),Western,1970-1990,252.53899061007394,261.61835592423523,9.079365314161294
+without industry,state factors of the year (main),Western,1990-2010,261.61835592423523,228.74062291816196,-32.87773300607327
 without industry,state factors of the year (main),Western,2010-2025,228.74062291816196,177.08080178221002,-51.659821135951944
-without industry,state factors of the year (main),Western,1990-2025,262.6774150939678,177.08080178221002,-85.59661331175778
-without industry,state factors of the year (main),Western,1970-2025,252.82703739586117,177.08080178221002,-75.74623561365115
+without industry,state factors of the year (main),Western,1990-2025,261.61835592423523,177.08080178221002,-84.53755414202521
+without industry,state factors of the year (main),Western,1970-2025,252.53899061007394,177.08080178221002,-75.45818882786392

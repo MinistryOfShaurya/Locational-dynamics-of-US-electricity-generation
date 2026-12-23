@@ -50,7 +50,8 @@ for y in YEARS:
     s = operating(gd, y); bf = s[s.backfilled]
     if not len(bf): continue
     d = np.average(s.d_ua_km, weights=s.cap_mw); dbf = np.average(bf.d_ua_km, weights=bf.cap_mw)
-    sh = float(c.loc[c.year == min(y, 2024), 'shortfall'].iloc[0]) * s[s.fuel.isin(FOS)].cap_mw.sum() / s.cap_mw.sum()  # missing fossil capacity as share of the whole fleet
+    sf = float(c.loc[c.year == min(y, 2024), 'shortfall'].iloc[0])   # share of full coverage that is missing, sf / (1 - sf) of what is there
+    sh = sf / (1 - sf) * s[s.fuel.isin(FOS)].cap_mw.sum() / s.cap_mw.sum()  # missing fossil capacity as share of the whole fleet
     c.loc[c.year == y, ['distance_km', 'distance_backfilled_units_km', 'distance_if_missing_like_backfilled_km']] = [d, dbf, (d + sh * dbf) / (1 + sh)]
 c.to_csv(os.path.join(OUT, 'validation_coverage_like_for_like.csv'), index=False)
 print(f'benchmark ratio: utilities 1988 = {b_util:.3f}; all sectors 1989-2024 = {post.min():.3f} to {post.max():.3f}')

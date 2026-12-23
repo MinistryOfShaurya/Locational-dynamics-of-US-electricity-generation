@@ -104,6 +104,13 @@ for lab, rep, est in [('total, industry by jobs (main)', 'total_rep', 'total_job
     shr = v[rep] / v.groupby('year')[rep].transform('sum'); she = v[est] / v.groupby('year')[est].transform('sum')
     rows.append(dict(estimate=lab, zones=v.sheet.nunique(), zone_years=len(v), log_corr=np.corrcoef(np.log(v[rep]), np.log(v[est]))[0, 1],
                      median_abs_error_pct=100 * (v[est] / v[rep] - 1).abs().median(), share_corr=np.corrcoef(shr, she)[0, 1]))
+# the county-to-zone table splits a county by area, and the part outside the listed zones goes to no zone -> total with whole counties
+w = D[D.year.between(2019, 2023)].merge(mp[['fips', 'sheet', 'iso', 'frac']], on='fips').sort_values('frac', ascending=False, kind='stable').drop_duplicates(['fips', 'year'])
+w = Z[Z.year.between(2019, 2023) & (Z.total > 1000)].merge(w.groupby(['iso', 'sheet', 'year']).total_jobs.sum().reset_index(), on=['iso', 'sheet', 'year'])
+sh = lambda c: w[c] / w.groupby('year')[c].transform('sum')
+rows.append(dict(estimate='total, industry by jobs, whole counties', zones=w.sheet.nunique(), zone_years=len(w), log_corr=np.corrcoef(np.log(w.total), np.log(w.total_jobs))[0, 1],
+                 median_abs_error_pct=100 * (w.total_jobs / w.total - 1).abs().median(), share_corr=np.corrcoef(sh('total'), sh('total_jobs'))[0, 1]))
+print('estimate over reported load, all zones:', round(V.total_jobs.sum() / V.total_rep.sum(), 3), 'with area shares,', round(w.total_jobs.sum() / w.total.sum(), 3), 'with whole counties')
 R = pd.DataFrame(rows); R.to_csv(os.path.join(OUT, 'validation_demand_zone_loads.csv'), index=False)
 print(R.round(3).to_string(index=False), '\n')
 
@@ -120,7 +127,8 @@ for iso, y0 in [('CAISO', 2000), ('PJM', 2019)]:
         rows.append(dict(iso=iso, years=f'{y0}-2023', cls=cls, zones=len(ch_r),
                          change_corr=np.corrcoef(ch_r, ch_e)[0, 1] if len(ch_r) > 3 else np.nan,
                          change_rank_corr=ch_r.rank().corr(ch_e.rank()) if len(ch_r) > 3 else np.nan,
-                         change_rep_median_pct=ch_r.median(), change_est_median_pct=ch_e.median()))
+                         change_rep_median_pct=ch_r.median(), change_est_median_pct=ch_e.median(),
+                         change_rep_all_zones_pct=100 * (f1[rep].sum() / f0[rep].sum() - 1), change_est_all_zones_pct=100 * (f1[est].sum() / f0[est].sum() - 1)))
         if cls == 'total':
             detail.append(pd.DataFrame({'iso': iso, 'zone': ch_r.index, 'reported_change_pct': ch_r.values, 'estimated_change_pct': ch_e.values}))
 pd.DataFrame(rows).to_csv(os.path.join(OUT, 'validation_demand_zone_trends.csv'), index=False)

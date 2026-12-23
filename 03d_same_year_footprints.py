@@ -118,6 +118,25 @@ pl['d_ua1m_km'] = pts.distance(u20[u20.pop2020 >= 1e6].geometry.buffer(0).union_
 print('2020 urban areas of at least 1 million:', int((u20.pop2020 >= 1e6).sum()))
 pl.to_parquet(os.path.join(PROC, 'plant_footprint_distances.parquet'), index=False)
 
+# ============ other built-up rules: share and patch size varied together, and the urban land of 1970 held fixed ============
+Gq = g.merge(pl[['plant_id']].assign(k=np.arange(len(pl))), on='plant_id'); OPS = {y: operating(Gq, y) for y in (1970, 1990, 2010, 2025)}
+SH = {y: (f10 if y == 2010 else built_share(y)[0]) for y in (1970, 1990, 2010, 2015)}
+DENS = {y: ndimage.uniform_filter(f, size=5, mode='constant') for y, f in SH.items()}; rows = []
+def plant_km(keep):
+    r, c = np.nonzero(keep); x, yy = rasterio.transform.xy(tr1, r, c, offset='center')
+    return np.maximum(cKDTree(np.c_[x, yy]).query(np.c_[px, py_])[0] - 500.0, 0) / 1000.0
+for T_ in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7):
+    LAB = {y: ndimage.label(DENS[y] >= T_, structure=np.ones((3, 3)))[0] for y in DENS}
+    for A_ in (5, 10, 25, 50, 100, 200):
+        km = {}
+        for y, lab in LAB.items():
+            keep = np.bincount(lab.ravel()) >= A_; keep[0] = False; km[y] = keep[lab]
+        fp = km[2010]; f1 = 2 * (fp & ua10_r).sum() / (fp.sum() + ua10_r.sum()); km = {y: plant_km(k) for y, k in km.items()}
+        m = lambda fleet, land: float(np.average(km[land][OPS[fleet].k], weights=OPS[fleet].cap_mw))
+        rows.append(dict(T=T_, patch_km2=A_, f1_2010=f1, km_1970=m(1970, 1970), km_1990=m(1990, 1990), km_2010=m(2010, 2010), km_2025=m(2025, 2015), change_1970_2025=m(2025, 2015) - m(1970, 1970),
+                         change_1990_2010=m(2010, 2010) - m(1990, 1990), km_2025_land_of_1970=m(2025, 1970), change_1970_2025_land_of_1970=m(2025, 1970) - m(1970, 1970)))
+PR = pd.DataFrame(rows); PR.to_csv(os.path.join(OUT, 'c1_footprint_patch_size.csv'), index=False); print(PR.round(3).to_string(index=False))
+
 # ============ series ============
 G = g.merge(pl.drop(columns=['lat', 'lon']), on='plant_id')
 FU = ['coal', 'gas', 'gas_peaker', 'oil', 'nuclear', 'hydro', 'wind', 'solar', 'storage', 'other']

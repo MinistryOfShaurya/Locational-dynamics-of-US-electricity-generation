@@ -84,9 +84,10 @@ for y, (f, c) in files.items():
     if c['es'] not in d: c['es'] = 'ENERGYSCE1'
     d = d[num(d[c['plant']]).notna()]
     st = pd.Series(code(d[c['status']]), index=d.index); pst = pd.Series(code(d[c['pstatus']]), index=d.index)
-    live = st.isin(LIVE); ret = ~live & (pst == 'RE')
+    live = st.isin(LIVE); ret = ~live & ((pst == 'RE') | (st == 'RE'))   # RE is in the second status column to 1994, in the first from 1995
+    if not ret.any(): raise SystemExit(f'{f}: no retirement record read, check the status columns')
     add(y, f'EIA-860A {y}', 'live', d[live], c['plant'], c['gen'], c['pm'], c['es'], c['cap'], c['status'], c['inyr'], cap_div=1000.0)
-    r = d[ret].copy(); r[c['ret']] = num(r[c['ret']]).where(lambda s: s > 1800)
+    r = d[ret].copy(); r[c['pstatus']] = 'RE'; r[c['ret']] = num(r[c['ret']]).where(lambda s: s > 1800)
     add(y, f'EIA-860A {y}', 'ret', r, c['plant'], c['gen'], c['pm'], c['es'], c['cap'], c['pstatus'], c['inyr'], ry=c['ret'], cap_div=1000.0)
     print('read', y, int(live.sum()), 'existing,', int(ret.sum()), 'retired')
 
@@ -166,6 +167,13 @@ print('read EIA-860M retired inventory', len(OBS[-1]))
 O = pd.concat(OBS, ignore_index=True)
 O['open_year'] = O.open_year.where((O.open_year > 1800) & (O.open_year <= O.year.clip(upper=2025)))
 O['cap_mw'] = O.cap_mw.where(O.cap_mw > 0)
+# the 2001 file codes the steam part of many gas plants as a waste-heat steam turbine (WH, ST) -> energy source and prime mover
+# of the next file that lists the same generator
+wh = O.index[(O.year == 2001) & (O.kind == 'live') & (O.es == 'WH') & (O.pm == 'ST')]
+nxt = O[(O.kind == 'live') & (O.year > 2001)].sort_values('year', kind='stable').drop_duplicates(['plant_id', 'gen_id']).set_index(['plant_id', 'gen_id'])[['es', 'pm']]
+nxt = nxt.reindex(pd.MultiIndex.from_frame(O.loc[wh, ['plant_id', 'gen_id']])); ok = nxt.es.notna().values
+O.loc[wh[ok], ['es', 'pm']] = nxt[ok].values
+print(f'waste-heat steam units of the 2001 file: {len(wh)}, {O.loc[wh].cap_mw.sum() / 1000:.1f} GW, {ok.sum()} of them read with the codes of their next listing')
 O['fuel'] = [fuel_class(e, p, t) for e, p, t in zip(O.es, O.pm, O.tech.fillna(''))]
 O['fam'] = O.fuel.map(FAMILY).fillna(O.fuel)
 # a generator ID that comes back with another fuel family and an opening year after its earlier listings -> another unit
@@ -192,10 +200,13 @@ for c in ['cap', 'oy', 'fam', 'state', 'county', 'name']: K[c] = K[c].where(K[c]
 K = K.reset_index()
 # state and county of a plant, from any record of it
 pst = O.dropna(subset=['state']).sort_values('year', kind='stable').groupby('plant_id').state.last()
-for f, pc, sc in [('a1990/PLANTY90.xls', 'Plant Code', 'Plant State'), ('a1997/PLANTY97.xls', 'PLNTCODE', 'PLANTSTATE')]:
+pco = pd.Series(dtype=object)   # county of each plant in the 1997 and 1990 plant files (the generator files before 2001 have none)
+for f, pc, sc, kc in [('a1990/PLANTY90.xls', 'Plant Code', 'Plant State', 'County Name'), ('a1997/PLANTY97.xls', 'PLNTCODE', 'PLANTSTATE', 'COUNTYNAME')]:
     d = pd.read_excel(os.path.join(RAW, 'eia860a', f)); d = d[num(d[pc]).notna()]
     s = pd.Series(d[sc].values, index=d[pc].astype(int)); pst = pst.combine_first(s[~s.index.duplicated()])
-K['state'] = K.state.where(K.state.notna(), K.plant_id.map(pst))
+    s = pd.Series(d[kc].values, index=d[pc].astype(int)).dropna(); s = s[~s.astype(str).str.upper().str.contains('NOT IN FILE')]
+    pco = s[~s.index.duplicated()].combine_first(pco)   # the later file first
+K['state'] = K.state.where(K.state.notna(), K.plant_id.map(pst)); K['county'] = K.county.where(K.county.notna(), K.plant_id.map(pco))
 def ckey(s): return re.sub(r'[^A-Z]', '', str(s).upper().replace('SAINT', 'ST').replace('COUNTY', '').replace('PARISH', '').replace('CITY', ''))
 K['ck'] = K.county.map(lambda s: ckey(s) if pd.notna(s) else '')
 K['digits'] = K.gen_id.map(lambda s: re.sub(r'\D', '', s).lstrip('0'))
@@ -241,7 +252,7 @@ for r in P.itertuples():
     branch1.append(branch)
 print(f'(1) same plant, another generator ID: {len(links1)} joins, {sum(l[3] for l in links1) / 1000:.1f} GW')
 
-# (2) new plant code: plants are paired within a state (and county if known) when at least half of the departing
+# (2) new plant code: plants are paired within a state (and county, where a file gives it for both) when at least half of the departing
 # capacity of the old code and half the capacity of the new code match unit by unit, one to one
 K['root'] = [find(k) for k in zip(K.plant_id, K.gen_id)]
 ch = K.groupby('root').agg(c_last=('last_live', 'max'), c_first=('first_live', 'min'), c_ret=('has_ret', 'any'))
@@ -298,14 +309,16 @@ queue = pd.DataFrame([queue_row(1, a, b_, v, c, br, True) for (a, b_, v, c), br 
                      [queue_row(rule, a, b_, v, c, br, False) for rule, a, b_, v, c, br in not_made])
 queue = review_records.attach(queue, 'generator_link_review', 'link_id').sort_values(['capacity_mw', 'link_id'], ascending=[False, True], kind='stable')
 queue.insert(0, 'rank', range(1, len(queue) + 1))
-# joins to check first: the 100 largest + up to 15 of each rule part drawn from the rest, larger joins more likely
+# joins to check first: the 100 largest + up to 15 of each rule part drawn from the rest, larger joins more likely.
+# Once a full list has been reviewed the reviewed joins stay the list, so a changed build does not swap them for unchecked ones
 rng, pick = np.random.default_rng(1), []
 for _, d in queue[queue['rank'] > 100].groupby('rule_part', sort=True):
     w = d.capacity_mw.fillna(0).to_numpy(); k = min(15, int((w > 0).sum()))
     if k: pick += list(rng.choice(d.link_id.to_numpy(), size=k, replace=False, p=w / w.sum()))
-queue['check_first'] = (queue['rank'] <= 100) | queue.link_id.isin(pick)
+reviewed = queue.review_status == 'reviewed'
+queue['check_first'] = reviewed if reviewed.sum() >= 100 else (queue['rank'] <= 100) | queue.link_id.isin(pick)
 queue.to_csv(os.path.join(RES, 'validation_link_review_queue.csv'), index=False)
-rev = queue.review_status == 'reviewed'
+rev = reviewed
 lsum = queue.assign(mw_reviewed=queue.capacity_mw.where(rev, 0), reviewed=rev, accepted=rev & (queue.decision == 'accepted'),
                     rejected=rev & (queue.decision == 'rejected'), unresolved=rev & (queue.decision == 'unresolved')).groupby(['rule', 'rule_part'], sort=True).agg(
     joins=('link_id', 'size'), capacity_gw=('capacity_mw', 'sum'), joins_reviewed=('reviewed', 'sum'), capacity_reviewed_gw=('mw_reviewed', 'sum'),
@@ -354,7 +367,7 @@ U = allrec.groupby('unit_id').agg(plant_id=('plant_id', 'last'), gen_id=('gen_id
                                   open_year=('open_year', last), open_year_min=('open_year', 'min'), status=('status', 'last'),
                                   planned_retire_year=('planned_ret', 'last'), n_ids=('gen_id', 'nunique'), n_plant_codes=('plant_id', 'nunique'))
 Ul = L.groupby('unit_id').agg(first_obs=('year', 'min'), last_obs=('year', 'max'), n_files=('year', 'nunique'), fuel_first=('fuel', 'first'), last_src=('src', 'last'))
-Ur = Rr.groupby('unit_id').agg(ret_rep=('ret_year', last), ret_src=('src', 'last'), ret_rank=('rank', 'max'), ret_file=('year', 'max'))
+Ur = Rr.groupby('unit_id').agg(ret_rep=('ret_year', last), ret_src=('src', 'last'), ret_rank=('rank', 'max'), ret_file=('year', 'min'))
 U = U.join(Ul).join(Ur).reset_index()
 # unit already operating when first listed -> cannot have opened after that file
 late = U.first_obs.notna() & (U.open_year > U.first_obs)
@@ -371,7 +384,7 @@ clash = rep & U.last_obs.notna() & (U.retire_year <= U.last_obs)
 U.loc[clash, 'retire_year'] = U.loc[clash, 'last_obs'] + 1; U.loc[clash, 'retire_basis'] = 'last listed + 1 (reported year earlier than last listing)'
 inf = ret & U.ret_src.isna()
 U.loc[inf, 'retire_year'] = U.loc[inf, 'last_obs'] + 1
-# retirement record with no year -> retired by the report year at the latest
+# retirement record with no year -> retired by the year of the first file with the record
 noyr = ret & U.ret_src.notna() & U.ret_rep.isna()
 U.loc[noyr, 'retire_year'] = np.where(U.loc[noyr, 'last_obs'].notna(), U.loc[noyr, 'last_obs'] + 1, U.loc[noyr, 'ret_file'].clip(upper=2025))
 U['retire_year_imputed'] = ret & (U.retire_basis != 'reported')

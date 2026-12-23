@@ -42,7 +42,7 @@ pl['grav_tract_2020'] = gravity(tt, P, pl.lat.values, pl.lon.values, 50) / P.sum
 G = G.merge(pl[['plant_id', 'pop50_tract_2020', 'grav_tract_2020']], on='plant_id')
 for y in (2020, 2025):
     st = operating(G, y)
-    for fu in ['all', 'coal', 'gas', 'nuclear', 'wind', 'solar']:
+    for fu in ['all'] + FUELS:
         s = st if fu == 'all' else st[st.fuel == fu]
         w = s.cap_mw
         out.append(dict(check='a1 tract vs county centroids', year=y, fuel=fu,
@@ -220,7 +220,7 @@ print(S.pivot(index='year', columns='variant', values='d_ua').round(1).to_string
 print(S.pivot(index='year', columns='variant', values='pop50').round(4).to_string())
 
 # (g) Cirillo et al. (1977): capacity-weighted percentiles of distance (miles) to the nearest urban area for units
-#     online in 1975-1984 (Table S8). Cirillo's values are planned additions and 1970 urbanized areas.
+#     online in 1975-1984 (Table S7). Cirillo's values are planned additions and 1970 urbanized areas.
 def wpct(x, w, q):
     """Weighted percentile: the first value at which the cumulative share of weight reaches q."""
     order = np.argsort(x)

@@ -12,12 +12,15 @@ Further checks on the main results
 (8)  Population moved within its county with the built-up land of each year
 (9)  Residents near capacity, from 2020 census tracts
 (10) Plants of 50 MW or more by main fuel
-(11) The queue against recent additions, both measured from county population centres
+(11) The queue against recent additions, both measured from county population centres, completed requests by the year they came online
 (12) Unit relabels the joining rules may have missed
 (13) One range for the change in distance from five sources of uncertainty together
 (14) Capacity whose imputed retirement year could move if the EIA-860 files not read were added
 (15) The main result without the joined units and without the plants whose coordinates are flagged
 (16) The queue: active requests counted step by step, split by component and without hybrids, and on a site basis
+(17) Counts behind the text: units without a location, distance from residents with fewer plants or another plant size, and terms of
+     the fuel mix measured from the mean of the fleet
+(18) The fleet of 2000 taken directly from the two generator files of that year that the build does not read
 
 Run one part with its number as an argument, e.g. `python 16_further_checks.py 7` (default: all, in order;
 part 13 reads the coordinate-error draws of part 7).
@@ -107,8 +110,19 @@ if run(3):
     q['mw'] = q[['mw_1', 'mw_2', 'mw_3']].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
     tmap = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'offshore wind', 'Battery': 'storage', 'Solar+Battery': 'solar+storage',
             'Gas': 'gas', 'Gas+Oil': 'gas', 'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro', 'Wind+Battery': 'wind', 'Other Storage': 'storage'}
+    # capacity of the requests whose county is missing: it has no distance and is left out of the bands
+    q['placed'] = q.fips.isin(set(cen.fips)); NC = []
+    for lab, c in [('all years', q), ('entered 2000-2019', q[q.q_year.between(2000, 2019)])]:
+        for st in ['active', 'operational', 'withdrawn', 'suspended', 'all']:
+            s = c[c.q_status.isin(['active', 'operational', 'withdrawn', 'suspended']) if st == 'all' else c.q_status == st]
+            NC.append(dict(requests_of=lab, region='all', status=st, gw=s.mw.sum() / 1e3, gw_without_county=s.mw[~s.placed].sum() / 1e3))
+        for rg, s in c[c.q_status.isin(['active', 'operational', 'withdrawn', 'suspended'])].groupby('region'):
+            NC.append(dict(requests_of=lab, region=rg, status='all', gw=s.mw.sum() / 1e3, gw_without_county=s.mw[~s.placed].sum() / 1e3))
+    NC = pd.DataFrame(NC); NC['share_without_county_pct'] = 100 * NC.gw_without_county / NC.gw
+    NC.to_csv(os.path.join(OUT, 'c1_queue_without_county.csv'), index=False); print(NC.round(1).to_string(index=False))
     q['qfuel'] = queue_class(q.type_clean, tmap); q = q.merge(cen[['fips', 'd_ua']], on='fips', how='inner')
-    BANDS = [('inside an urban area', -1, 0), ('up to 25 km', 0, 25), ('25 to 50 km', 25, 50), ('more than 50 km', 50, 1e9), ('all', -1, 1e9)]
+    BANDS = [('inside an urban area', -1, 0), ('up to 25 km', 0, 25), ('25 to 50 km', 25, 50), ('more than 50 km', 50, 1e9),
+             ('50 to 75 km', 50, 75), ('75 to 100 km', 75, 100), ('100 to 150 km', 100, 150), ('more than 150 km', 150, 1e9), ('all', -1, 1e9)]
     rows = []
     for lab, y0, y1 in [('2000-2019', 2000, 2019), ('2000-2009', 2000, 2009), ('2010-2019', 2010, 2019)]:
         c = q[q.q_year.between(y0, y1) & q.q_status.isin(['active', 'operational', 'withdrawn', 'suspended'])]
@@ -335,11 +349,29 @@ if run(11):
     for lab, lo, hi in [('opened 2011-2020', 2011, 2020), ('opened 2021-2025', 2021, 2025), ('opened 2011-2025', 2011, 2025)]:
         s = j[j.open_year.between(lo, hi)]
         rows.append(dict(group=lab, gw=s.cap_mw.sum() / 1e3, d_ua_county_centre=wavg(s.d_ua_c, s.cap_mw), d_ua_plant=wavg(s.d_ua_km, s.cap_mw)))
-    for st in ['active', 'operational']:
-        s = q[q.q_status == st]
-        rows.append(dict(group=f'queue, {st}', gw=s.mw.sum() / 1e3, d_ua_county_centre=wavg(s.d_ua_c, s.mw),
+    # completed requests came online over several decades -> those of the same years as the additions, with the rest listed apart
+    on = pd.to_numeric(q.on_date, errors='coerce'); on = pd.to_datetime(on, unit='D', origin='1899-12-30', errors='coerce').dt.year if on.notna().any() else pd.to_datetime(q.on_date, errors='coerce').dt.year
+    done = q.q_status == 'operational'
+    for lab, s in [('queue, active', q[q.q_status == 'active']), ('queue, operational 2011-2025', q[done & on.between(2011, 2025)]), ('queue, operational before 2011', q[done & (on < 2011)]),
+                   ('queue, operational, no online date', q[done & on.isna()]), ('queue, operational, all', q[done]),
+                   ('queue, operational 2011-2025, proposed year where no online date', q[done & on.fillna(pd.to_numeric(q.prop_year, errors='coerce')).between(2011, 2025)])]:
+        rows.append(dict(group=lab, gw=s.mw.sum() / 1e3, d_ua_county_centre=wavg(s.d_ua_c, s.mw),
                          hybrid_share_of_capacity=float(s.loc[s.type_clean.astype(str).str.contains(r'\+'), 'mw'].sum() / s.mw.sum())))
     T11 = pd.DataFrame(rows); T11.to_csv(os.path.join(OUT, 'c1_queue_vs_recent_additions.csv'), index=False); print(T11.round(2).to_string())
+    # active queue minus additions of 2011-2025: split by resource, and range when whole states are resampled
+    TM = {'Solar': 'solar', 'Wind': 'wind', 'Offshore Wind': 'wind', 'Battery': 'storage', 'Solar+Battery': 'solar', 'Gas': 'gas', 'Gas+Oil': 'gas',
+          'Nuclear': 'nuclear', 'Coal': 'coal', 'Hydro': 'hydro', 'Wind+Battery': 'wind', 'Other Storage': 'storage'}
+    a = q[(q.q_status == 'active') & (q.mw > 0)].copy(); a['res'] = queue_class(a.type_clean, TM); s = j[j.open_year.between(2011, 2025)].copy()
+    s = s.merge(at_year(G[G.unit_id.isin(s.unit_id)], 2025)[['unit_id', 'fuel']].rename(columns={'fuel': 'f25'}), on='unit_id'); s['res'] = s.f25.replace({'gas_peaker': 'gas', 'oil': 'other'}); s['mw'] = s.cap_mw
+    tb = lambda d: pd.DataFrame({'s': d.groupby('res').mw.sum() / d.mw.sum(), 'd': d.groupby('res').apply(lambda x: wavg(x.d_ua_c, x.mw), include_groups=False)})
+    A0, B0 = tb(s), tb(a); r = sorted(set(A0.index) | set(B0.index)); s0, s1 = A0.s.reindex(r).fillna(0), B0.s.reindex(r).fillna(0)
+    d0, d1 = A0.d.reindex(r), B0.d.reindex(r); d0, d1 = d0.fillna(d1), d1.fillna(d0)
+    fst = lambda d: d.fips.str[:2]; st = sorted(set(fst(a)) | set(fst(s))); rng = np.random.default_rng(1)
+    SA, SQ = [d.assign(st=fst(d), wd=d.mw * d.d_ua_c).groupby('st')[['wd', 'mw']].sum().reindex(st).fillna(0).values for d in (s, a)]
+    dr = rng.integers(0, len(st), (2000, len(st))); gap = SQ[dr, 0].sum(1) / SQ[dr, 1].sum(1) - SA[dr, 0].sum(1) / SA[dr, 1].sum(1)
+    T11b = pd.DataFrame([dict(additions_km=(s0 * d0).sum(), queue_km=(s1 * d1).sum(), gap_km=(s1 * d1).sum() - (s0 * d0).sum(), mix_km=((s1 - s0) * (d0 + d1) / 2).sum(),
+                              within_resource_km=((d1 - d0) * (s0 + s1) / 2).sum(), gap_lo_km=np.percentile(gap, 2.5), gap_hi_km=np.percentile(gap, 97.5), states=len(st), draws=len(gap))])
+    T11b.to_csv(os.path.join(OUT, 'c1_queue_gap_split.csv'), index=False); print(T11b.round(2).T.to_string())
 
 # ---- 12. unit relabels the joining rules may have missed ----
 # a unit that first appears after another unit of the same plant and fuel left the files, but reports an opening year
@@ -355,6 +387,15 @@ if run(12):
     T12 = pd.DataFrame([dict(candidate_pairs=len(close.drop_duplicates('unit_id_n')), retired_units=close.unit_id_x.nunique(), gw_new_side=close.drop_duplicates('unit_id_n').cap_mw_n.sum() / 1e3,
                              any_capacity_pairs=len(m.drop_duplicates('unit_id_n')), gw_any=m.drop_duplicates('unit_id_n').cap_mw_n.sum() / 1e3,
                              fleet_2025_gw=op25 / 1e3)])
+    # the same at another plant code: other code in the state within 10 km, fuel, capacity within 20% and opening year within 1 alike
+    n2 = u[['plant_id', 'unit_id', 'state', 'fuel', 'cap_mw', 'open_year', 'first_obs', 'lat', 'lon']]; o2 = u[u.retire_year.notna()][['plant_id', 'unit_id', 'state', 'fuel', 'cap_mw', 'open_year', 'last_obs', 'lat', 'lon']]
+    n2 = n2[(n2.open_year < n2.first_obs) & (n2.cap_mw >= 1)]; m2 = o2.merge(n2, on=['state', 'fuel'], suffixes=('_x', '_n'))
+    m2 = m2[(m2.plant_id_x != m2.plant_id_n) & (m2.first_obs > m2.last_obs) & (m2.open_year_n <= m2.last_obs) & (m2.cap_mw_n / m2.cap_mw_x).between(0.8, 1.25) & (m2.open_year_n - m2.open_year_x).abs().le(1)]
+    p1, p2 = np.radians(m2[['lat_x', 'lon_x']].values), np.radians(m2[['lat_n', 'lon_n']].values)
+    h = np.sin((p2[:, 0] - p1[:, 0]) / 2) ** 2 + np.cos(p1[:, 0]) * np.cos(p2[:, 0]) * np.sin((p2[:, 1] - p1[:, 1]) / 2) ** 2; m2['km'] = 2 * R_EARTH * np.arcsin(np.sqrt(h))
+    m2 = m2[m2.km <= 10].sort_values(['km', 'unit_id_x', 'unit_id_n'], kind='stable').drop_duplicates('unit_id_n').drop_duplicates('unit_id_x')
+    T12['other_plant_code_pairs'] = len(m2); T12['gw_other_plant_code'] = m2.cap_mw_n.sum() / 1e3
+    f25 = operating(G, 2025); T12['km_2025_without_these_units'] = avg(f25[~f25.unit_id.isin(m2.unit_id_n)])
     T12.to_csv(os.path.join(OUT, 'c1_missed_relabels.csv'), index=False); print(T12.round(2).T.to_string())
 
 # ---- 13. one range for the change in distance from five sources of uncertainty together ----
@@ -371,7 +412,8 @@ if run(13):
     def coverage_offsets(col, y):
         """Change in the mean of year y if the missing fossil capacity lay with the backfilled units, or the missing hydro with hydro."""
         s = operating(GF, y); W = s.cap_mw.sum(); d = np.average(s[col], weights=s.cap_mw); out = {'files as they are (main)': 0.0}
-        bf = s[s.backfilled]; sh = float(cov.loc[y, 'shortfall']) * s[s.fuel.isin(['coal', 'gas', 'gas_peaker', 'oil'])].cap_mw.sum() / W if y in cov.index else 0.0
+        bf = s[s.backfilled]; sf = float(cov.loc[y, 'shortfall']) if y in cov.index else 0.0
+        sh = sf / (1 - sf) * s[s.fuel.isin(['coal', 'gas', 'gas_peaker', 'oil'])].cap_mw.sum() / W
         out['missing fossil units placed like the backfilled units'] = (d + sh * np.average(bf[col], weights=bf.cap_mw)) / (1 + sh) - d if len(bf) and sh > 0 else 0.0
         h = s[s.fuel == 'hydro']; gap = max(0.0, float(hyd.loc[y, 'eia_summer_mw'] - hyd.loc[y, 'recon_mw'])) if y in hyd.index else 0.0
         out['missing hydro placed at the mean of hydro'] = (d * W + gap * np.average(h[col], weights=h.cap_mw)) / (W + gap) - d
@@ -448,7 +490,7 @@ if run(15):
     flag = G.plant_id.isin(A[A.check.isin(['coordinate_drift', 'state_mismatch', 'outside_any_state'])].plant_id)
     rows = []
     for name, out in [('all units', joined & False), ('without joined units', joined), ('without the units of the joins to check first', top),
-                      ('without plants with a flagged coordinate', flag)]:
+                      ('without plants with a flagged coordinate', flag), ('without units known only from a retirement record with opening year 1900', (G.open_year == 1900) & G.first_obs.isna())]:
         r = dict(fleet=name, units_left_out=int(out.sum()), plants_left_out=int(G[out].plant_id.nunique()), gw_left_out=G[out].cap_mw.sum() / 1e3)
         for y in (1970, 1990, 2010, 2025):
             st = operating(G, y); o = st.unit_id.isin(G[out].unit_id)
@@ -517,3 +559,56 @@ if run(16):
                          queue_km_site_estimate=wavg(QC.d_ua_c, QC.cmw) + est))
     T16b = pd.DataFrame(rows); T16b['gap_site_basis'] = T16b.queue_km_site_estimate - T16b.additions_km_site
     T16b.to_csv(os.path.join(OUT, 'c1_queue_site_reweighted.csv'), index=False); print(T16b.round(2).T.to_string())
+
+# ---- 17. counts behind the text ----
+if run(17):
+    # units of the contiguous states with neither coordinates nor a county: in no distance
+    gall = pd.read_parquet(os.path.join(PROC, 'generators.parquet')); gall = gall[(gall.unit_id >= 0) & gall.cap_mw.gt(0) & ~gall.state.isin(['AK', 'HI'])]
+    N = gall[gall.lat.isna()]; rows = [dict(year='all', units=len(N), gw=N.cap_mw.sum() / 1e3)]
+    for y in YEARS:
+        s = operating(N, y); rows.append(dict(year=y, units=len(s), gw=s.cap_mw.sum() / 1e3, share_of_operating_capacity_pct=100 * s.cap_mw.sum() / operating(gall, y).cap_mw.sum()))
+    T17 = pd.DataFrame(rows); T17.to_csv(os.path.join(OUT, 'c1_units_without_location.csv'), index=False); print(T17.round(2).to_string(index=False))
+    # residents: distance to the nearest plant with as many plants in 2025 as in 1970, and with other minimum sizes
+    cp = pd.read_csv(os.path.join(PROC, 'county_pop_1950_2020.csv'), dtype={'fips': str}).merge(cen[['fips', 'LATITUDE', 'LONGITUDE']], on='fips')
+    def plants(y, size): 
+        s = operating(G, y).groupby('plant_id').agg(cap=('cap_mw', 'sum'), lat=('lat', 'first'), lon=('lon', 'first')); return s[s.cap >= size]
+    def dres(p, y): return wavg(nearest_km(tree(p.lat.values, p.lon.values), cp.LATITUDE.values, cp.LONGITUDE.values)[0][:, 0], cp[f'pop{min(y, 2020)}'].fillna(0).values)
+    rows = [dict(size_mw=m, plants_1970=len(plants(1970, m)), plants_2025=len(plants(2025, m)), km_1970=dres(plants(1970, m), 1970), km_2025=dres(plants(2025, m), 2025)) for m in (20, 50, 100, 200)]
+    p70, p25 = plants(1970, 50), plants(2025, 50); rng = np.random.default_rng(1)
+    d = np.array([dres(p25.iloc[rng.choice(len(p25), len(p70), replace=False)], 2025) for _ in range(200)])
+    R17 = pd.DataFrame(rows); R17['change_km'] = R17.km_2025 - R17.km_1970
+    k = R17.size_mw == 50; R17.loc[k, 'km_2025_with_1970_count'] = d.mean(); R17.loc[k, 'lo_km'] = np.percentile(d, 2.5); R17.loc[k, 'hi_km'] = np.percentile(d, 97.5)
+    R17.to_csv(os.path.join(OUT, 'c1_resident_distance_checks.csv'), index=False); print(R17.round(2).to_string(index=False))
+    # terms of the fuel mix measured from the mean of the fleet (average of the two years), by capacity and by output
+    O_ = pd.read_parquet(os.path.join(PROC, 'unit_output_estimates.parquet')).merge(pl, on='plant_id'); O_ = O_[O_.unit_id.isin(G.unit_id)]
+    rows = []
+    for y0, y1 in PERIODS:
+        for lab, col in [('capacity', 'cap_mw'), ('output', 'gen_state')]:
+            t = {}
+            for y in (y0, y1):
+                s = O_[(O_.year == y) & (O_[col] > 0)]; t[y] = (s.groupby('fuel')[col].sum() / s[col].sum(), s.groupby('fuel').apply(lambda x: wavg(x.d_ua_km, x[col]), include_groups=False), wavg(s.d_ua_km, s[col]))
+            mb = (t[y0][2] + t[y1][2]) / 2
+            for f in FU:
+                s0, s1 = t[y0][0].get(f, 0.0), t[y1][0].get(f, 0.0); d0, d1 = t[y0][1].get(f, np.nan), t[y1][1].get(f, np.nan)
+                if s0 < 0.001 or s1 < 0.001: mix = (s1 * (d1 if s1 else 0) - s0 * (d0 if s0 else 0)) - (s1 - s0) * mb; wi = 0.0
+                else: mix = (s1 - s0) * ((d0 + d1) / 2 - mb); wi = (d1 - d0) * (s0 + s1) / 2
+                rows.append(dict(y0=y0, y1=y1, weight=lab, fuel=f, share0=s0, share1=s1, km0=d0, km1=d1, fuel_mix_km=mix, within_km=wi))
+    M17 = pd.DataFrame(rows); M17.to_csv(os.path.join(OUT, 'c1_mix_terms_from_mean.csv'), index=False)
+    print(M17.pivot_table(index=['weight', 'y0', 'y1'], columns='fuel', values='fuel_mix_km').round(2).to_string()); print(M17.groupby(['weight', 'y0', 'y1'])[['fuel_mix_km', 'within_km']].sum().round(2).to_string())
+
+if run(18):
+    # fleet of 2000 taken directly from the two generator files of that year that the build does not read
+    A = pd.read_excel(os.path.join(RAW, 'eia860a', 'a2000', 'ExistingGenerators2000.xls'), sheet_name='Existing Generators')
+    A = A[~A.EXISTING_STATUS.isin(['RE', 'SD'])]     # retired, or sold to a non-utility (then listed in the other file)
+    A = pd.DataFrame({'plant_id': A.PLANT_CODE, 'gen_id': A.GENERATOR_ID, 'mw': pd.to_numeric(A.EXISTING_NAMEPLATE, errors='coerce') / 1e3, 'file': 'EIA-860A 2000'})
+    B = pd.read_excel(os.path.join(RAW, 'eia860b', 'b2000', 'generator.xls'), sheet_name='Existing Generators')
+    B = B[~B.GENSTATUS.isin(['RE', 'CN'])]
+    B = pd.DataFrame({'plant_id': B.FACLCD, 'gen_id': B.GENCD, 'mw': pd.to_numeric(B.NMPLATERTG, errors='coerce') / 1e3, 'file': 'EIA-860B 2000'})
+    D = pd.concat([A, B]).dropna(subset=['plant_id', 'mw']); D['plant_id'] = D.plant_id.astype(int); D['gen_id'] = D.gen_id.astype(str).str.strip().str.upper()
+    D = D[D.mw > 0].drop_duplicates(['plant_id', 'gen_id'], keep='last')
+    st = pd.read_parquet(os.path.join(PROC, 'generators.parquet')).drop_duplicates('plant_id').set_index('plant_id').state
+    D = D[~D.plant_id.map(st).isin(['AK', 'HI'])].merge(pl, on='plant_id', how='left')
+    fl = operating(G, 2000); L = D[D.d_ua_km.notna()]
+    T18 = pd.DataFrame([dict(fleet=k, units=len(s), gw=s.mw.sum() / 1e3, gw_with_distance=s.mw[s.d_ua_km.notna()].sum() / 1e3, km=wavg(s.d_ua_km[s.d_ua_km.notna()], s.mw[s.d_ua_km.notna()]))
+                        for k, s in [('EIA-860A 2000', D[D.file == 'EIA-860A 2000']), ('EIA-860B 2000', D[D.file == 'EIA-860B 2000']), ('both files of 2000', D), ('fleet of this study in 2000', fl.assign(mw=fl.cap_mw))]])
+    T18.to_csv(os.path.join(OUT, 'c1_fleet_2000_direct_check.csv'), index=False); print(T18.round(2).to_string(index=False))

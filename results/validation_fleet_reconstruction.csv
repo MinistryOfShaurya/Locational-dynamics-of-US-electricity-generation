@@ -1,16 +1,16 @@
 item,units,capacity_gw
-Units in the fleet table,41021,1759.7
+Units in the fleet table,41058,1760.4
   operating at the end of 2025,27918,1376.7
-  retired,13103,383.0
-    retirement year: last listed + 1,2317,36.2
-    retirement year: last listed + 1 (reported year earlier than last listing),980,13.6
-    retirement year: reported,9512,329.9
-    retirement year: retirement record without a year,294,3.3
-Records joined across a change of generator ID (same plant),937,64.5
-    of which: same opening year (within 1) and capacity (within 15%),865,61.1
-"    of which: same unit number, nameplates within 2%, any opening year",26,0.8
-"    of which: same unit number, opening years within 3 or one missing, capacity within 25%",46,2.5
-Units joined across a change of plant code,275,9.7
-Units whose fuel class changed between files,4749,149.9
-Units recovered from files before 2013 only (backfilled),5385,78.5
+  retired,13140,383.7
+    retirement year: last listed + 1,2134,32.3
+    retirement year: last listed + 1 (reported year earlier than last listing),1030,14.4
+    retirement year: reported,9703,334.4
+    retirement year: retirement record without a year,273,2.6
+Records joined across a change of generator ID (same plant),932,64.1
+    of which: same opening year (within 1) and capacity (within 15%),862,60.8
+"    of which: same unit number, nameplates within 2%, any opening year",25,0.8
+"    of which: same unit number, opening years within 3 or one missing, capacity within 25%",45,2.5
+Units joined across a change of plant code,246,9.4
+Units whose fuel class changed between files,4745,149.5
+Units recovered from files before 2013 only (backfilled),5422,79.2
 Units with no opening year in any file,5,0.2

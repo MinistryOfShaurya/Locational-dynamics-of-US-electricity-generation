@@ -9,8 +9,8 @@ plant_id,plant_name,state,county,fuel,cap_mw,open_year,retire_year,lat,lon,coord
 58257,Upper Pacolet Hydro,SC,Spartanburg,hydro,1.1,2013.0,,34.921389,-81.745556,EIA plant file,EIA-860 2025
 56981,Pyron Wind Farm LLC Hybrid,TX,Fisher,wind,249.0,2009.0,,32.5886,-100.6728,EIA plant file,EIA-860 2025
 56489,Elkins Generating Center,AR,Washington,gas_peaker,22.0,2010.0,,35.9714,-94.0014,EIA plant file,EIA-860 2025
-1560,Westport,MD,Baltimore City,oil,25.0,1940.0,1984.0,39.26604,-76.629537,EIA plant file,EIA-860A 1994
-2844,Poston,OH,Athens,coal,44.0,1949.0,1987.0,39.342729,-82.09958,county pop-weighted centroid (2020),EIA-860A 1994
+1560,Westport,MD,Baltimore City,oil,25.0,1940.0,1984.0,39.26604,-76.629537,EIA plant file,EIA-860A 1996
+2844,Poston,OH,Athens,coal,44.0,1949.0,1987.0,39.342729,-82.09958,county pop-weighted centroid (2020),EIA-860A 1996
 61600,Old Bridge Solar Farm,NJ,Monmouth,solar,8.8,2018.0,,40.444372,-74.243376,EIA plant file,EIA-860 2025
 67498,McFarland C,AZ,Yuma,storage,185.0,2025.0,,32.946009,-113.491553,EIA plant file,EIA-860 2025
 65495,"Ball Hill Wind Energy, LLC",NY,Chautauqua,wind,107.5,2023.0,,42.265261,-79.072522,EIA plant file,EIA-860 2025

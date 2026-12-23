@@ -270,6 +270,13 @@ if not PARTS or '5' in PARTS:
     tab = factor_table(2025, False); d24 = demand(2025); base = fleet(2025)
     U1 = g.drop_duplicates('unit_id').set_index('unit_id'); keep = base[~U1.planned_retire_year.reindex(base.unit_id).between(2026, 2030).values]
     pm = gpd.read_file(os.path.join(PROC, 'eia860m_planned.gpkg')); pm = pm[~pm.plant_state.isin(['AK', 'HI', 'PR']) & pm.lat.notna() & pm.planned_operation_year.le(2030)]
+    # the EIA-860M workbook is of October 2026: units that opened in January-October 2026 are on its Operating sheet and no longer among the planned units
+    f860m = sorted(glob.glob(os.path.join(RAW, 'eia860m', '*generator*.xlsx')))[-1]; op = pd.read_excel(f860m, sheet_name='Operating', skiprows=2)
+    op = op[pd.to_numeric(op['Plant ID'], errors='coerce').notna() & (pd.to_numeric(op['Operating Year'], errors='coerce') == 2026) & ~op['Plant State'].isin(['AK', 'HI', 'PR']) & op.Latitude.notna()]
+    op = pd.DataFrame({'plant_state': op['Plant State'], 'energy_source_code': op['Energy Source Code'], 'prime_mover_code': op['Prime Mover Code'],
+                       'nameplate_capacity_mw': pd.to_numeric(op['Nameplate Capacity (MW)'], errors='coerce'), 'lat': pd.to_numeric(op.Latitude), 'lon': pd.to_numeric(op.Longitude)})
+    print(f'units opened in 2026: {len(op)}, {op.nameplate_capacity_mw.sum() / 1e3:.1f} GW; planned to 2030: {len(pm)}, {pm.nameplate_capacity_mw.sum() / 1e3:.1f} GW')
+    pm = pd.concat([pm[op.columns], op], ignore_index=True)
     def fuel860(es, pmc):
         if es == 'NG': return 'gas_peaker' if pmc in ('GT', 'IC') else 'gas'
         return {'SUN': 'solar', 'WND': 'wind', 'MWH': 'storage', 'NUC': 'nuclear', 'WAT': 'hydro', 'BIT': 'coal', 'SUB': 'coal', 'DFO': 'oil'}.get(es, 'other')
@@ -309,7 +316,7 @@ if not PARTS or '5' in PARTS:
         e = e.assign(ic=vote(e.lat.values, e.lon.values)); return pd.concat([s1, e[['plant_id', 'w', 'lat', 'lon', 'ic']]], ignore_index=True)
     SC = {'2025 fleet': (plant_supply(base, tab), base.cap_mw.sum()),
           '2025 fleet less retirements scheduled to 2030': (supply_with(None), keep.cap_mw.sum()),
-          'plus all EIA-860M planned units to 2030': (supply_with(new), keep.cap_mw.sum() + new.cap_mw.sum()),
+          'plus units opened in 2026 and all EIA-860M planned units to 2030': (supply_with(new), keep.cap_mw.sum() + new.cap_mw.sum()),
           'plus active requests x 13.3% completion': (supply_with(extra_points(Qp, 'rate_uniform')), keep.cap_mw.sum() + (Qp.cap_mw * Qp.rate_uniform).sum()),
           'plus active requests x completion by resource and distance': (supply_with(extra_points(Qp, 'rate_by_resource_and_distance')), keep.cap_mw.sum() + (Qp.cap_mw * Qp.rate_by_resource_and_distance).sum())}
     capd = lambda df: float(np.average(dua(df.lat, df.lon), weights=df.cap_mw))
@@ -319,7 +326,7 @@ if not PARTS or '5' in PARTS:
         h = haul(s, d24); rows += [dict(scenario=lab, gw=gw / 1e3, region=r, least_distance_km=h[r]) for r in REG]
     S6 = pd.DataFrame(rows)
     dist = {'2025 fleet': capd(base.assign(lat=U1.lat.reindex(base.unit_id).values, lon=U1.lon.reindex(base.unit_id).values)), '2025 fleet less retirements scheduled to 2030': capd(kd),
-            'plus all EIA-860M planned units to 2030': capd(pd.concat([kd, new])),
+            'plus units opened in 2026 and all EIA-860M planned units to 2030': capd(pd.concat([kd, new])),
             'plus active requests x 13.3% completion': capd(pd.concat([kd, extra_points(Qp, 'rate_uniform')])),
             'plus active requests x completion by resource and distance': capd(pd.concat([kd, extra_points(Qp, 'rate_by_resource_and_distance')]))}
     S6['d_ua_capacity_km'] = S6.scenario.map(dist); S6.to_csv(os.path.join(OUT, 'c1_haul_2030.csv'), index=False)

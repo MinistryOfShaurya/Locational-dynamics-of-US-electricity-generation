@@ -1,2 +1,2 @@
-candidate_pairs,retired_units,gw_new_side,any_capacity_pairs,gw_any,fleet_2025_gw
-13,14,0.9512,235,7.531800000000001,1369.9325
+candidate_pairs,retired_units,gw_new_side,any_capacity_pairs,gw_any,fleet_2025_gw,other_plant_code_pairs,gw_other_plant_code,km_2025_without_these_units
+14,15,1.2763999999999998,237,7.872,1369.9325,29,1.1690999999999996,32.16661558392815
