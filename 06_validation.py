@@ -107,7 +107,13 @@ ab = a.merge(b, on='Plant Code', suffixes=('_25', '_13'))
 dd = geod.inv(ab.Longitude_25.values, ab.Latitude_25.values, ab.Longitude_13.values, ab.Latitude_13.values)[2] / 1000
 cvals.update(coord_drift_pairs=len(ab), coord_drift_median_km=float(np.median(dd)), coord_drift_gt5km=int((dd > 5).sum()), coord_drift_gt50km=int((dd > 50).sum()))
 # candidates for source review
-spot = g[g.status_class.isin(['operable', 'retired'])].drop_duplicates('plant_id').sample(30, random_state=11)[['plant_id', 'plant_name', 'state', 'county', 'fuel', 'cap_mw', 'open_year', 'retire_year', 'lat', 'lon', 'coord_source', 'source']]
+# the 30 plants were drawn at random once (seed 11) and are kept: a new draw would change with every unit added to the fleet
+pool = g[g.status_class.isin(['operable', 'retired'])].drop_duplicates('plant_id')
+kept = review_records.load('spotcheck_review', 'plant_id').plant_id.astype(int).tolist()
+gone = sorted(set(kept) - set(pool.plant_id))
+if gone: raise SystemExit(f'spot check: plants of the sample are no longer in the fleet table: {gone}')
+spot = pool.set_index('plant_id', drop=False).loc[kept] if len(kept) == 30 else pool.sample(30, random_state=11)
+spot = spot[['plant_id', 'plant_name', 'state', 'county', 'fuel', 'cap_mw', 'open_year', 'retire_year', 'lat', 'lon', 'coord_source', 'source']]
 spot.to_csv(os.path.join(OUT, 'validation_spotcheck_sample.csv'), index=False)
 pd.Series(cvals).to_csv(os.path.join(OUT, 'validation_spotchecks.csv'))
 

@@ -27,16 +27,16 @@ year,factors,region,mean_km
 1990,factors of the benchmark year,Eastern,101.94385551486987
 1990,factors of the benchmark year,Western,226.71631623286729
 1990,factors of the benchmark year,ERCOT,88.48565275303896
-1990,factors averaged over five years,United States,123.93598552739599
-1990,factors averaged over five years,Eastern,100.31514087144626
+1990,factors averaged over five years,United States,123.946318859962
+1990,factors averaged over five years,Eastern,100.32928186251064
 1990,factors averaged over five years,Western,229.371011569302
 1990,factors averaged over five years,ERCOT,89.26499679363205
 2000,factors of the benchmark year,United States,111.06834729478648
 2000,factors of the benchmark year,Eastern,95.71480143749373
 2000,factors of the benchmark year,Western,185.4888222710114
 2000,factors of the benchmark year,ERCOT,83.02499894054189
-2000,factors averaged over five years,United States,113.1681109155838
-2000,factors averaged over five years,Eastern,95.05830799477538
+2000,factors averaged over five years,United States,113.16811091558378
+2000,factors averaged over five years,Eastern,95.05830799477535
 2000,factors averaged over five years,Western,199.392774699037
 2000,factors averaged over five years,ERCOT,83.4382004078553
 2005,factors of the benchmark year,United States,111.0832854614181
