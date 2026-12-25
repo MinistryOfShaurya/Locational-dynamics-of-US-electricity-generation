@@ -361,6 +361,7 @@ uid = dict(zip(zip(K.plant_id, K.gen_id), K.unit_id))
 O['unit_id'] = [uid[k] for k in zip(O.plant_id, O.gen_id)]
 L = O[O.kind == 'live'].sort_values('year', kind='stable'); Rr = O[O.kind == 'ret'].sort_values(['rank', 'year'], kind='stable')
 allrec = pd.concat([Rr.assign(o=0), L.assign(o=1)]).sort_values(['unit_id', 'o', 'year'], kind='stable')  # latest operating record last, retirement records first
+allrec['planned_ret'] = allrec.planned_ret.where(allrec.year == 2025)   # planned retirements: the dates in the 2025 file only (a date in an older file that the 2025 file leaves blank no longer counts)
 U = allrec.groupby('unit_id').agg(plant_id=('plant_id', 'last'), gen_id=('gen_id', 'last'), gen_id_raw=('gen_id_raw', 'last'), plant_name=('name', last),
                                   state=('state', last), county=('county', last), technology=('tech', last), prime_mover=('pm', 'last'),
                                   energy_source=('es', 'last'), cap_mw=('cap_mw', last), summer_mw=('summer_mw', last), fuel=('fuel', 'last'),

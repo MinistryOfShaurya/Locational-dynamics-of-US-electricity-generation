@@ -14,8 +14,9 @@ Checks on the least distance of 05e
 (4) other demand surfaces (industry by population, no industrial demand) and other capacity factors
     (averaged over five years, national factor of the year); the change since 1990 under each, split between
     the fleet and demand
-(5) a fleet for 2030: the 2025 fleet less scheduled retirements, plus EIA-860M planned units or active requests
-    multiplied by the share of requests that reached operation (16, part 3)
+(5) a fleet for 2030: the 2025 fleet less the retirements that the 2025 EIA-860 file dates to 2026-2030, plus EIA-860M
+    planned units or active requests multiplied by the share of requests that reached operation (16, part 3), with and
+    without the requests that propose a year after 2030 or none
 
 Run one part with its number as an argument, e.g. `python 05i_haul_checks.py 3` (default: all).
 """
@@ -278,6 +279,7 @@ if not PARTS or '5' in PARTS:
     print(f'units opened in 2026: {len(op)}, {op.nameplate_capacity_mw.sum() / 1e3:.1f} GW; planned to 2030: {len(pm)}, {pm.nameplate_capacity_mw.sum() / 1e3:.1f} GW')
     pm = pd.concat([pm[op.columns], op], ignore_index=True)
     def fuel860(es, pmc):
+        if pmc == 'PS': return 'storage'   # pumped storage, as in the fleet
         if es == 'NG': return 'gas_peaker' if pmc in ('GT', 'IC') else 'gas'
         return {'SUN': 'solar', 'WND': 'wind', 'MWH': 'storage', 'NUC': 'nuclear', 'WAT': 'hydro', 'BIT': 'coal', 'SUB': 'coal', 'DFO': 'oil'}.get(es, 'other')
     new = pd.DataFrame({'unit_id': [f'p{i}' for i in range(len(pm))], 'plant_id': 90_000_000 + np.arange(len(pm)), 'state': pm.plant_state.values,
@@ -292,7 +294,7 @@ if not PARTS or '5' in PARTS:
     parts_ = []
     for k in (1, 2, 3):
         t = q[f'type_{k}'].astype('string').str.strip(); mw = pd.to_numeric(q[f'mw_{k}'], errors='coerce').fillna(0)
-        parts_.append(pd.DataFrame({'qi': np.arange(len(q)), 'fuel': t.map(QF).fillna('other').values, 'cap_mw': mw.values, 'state': q.state.values,
+        parts_.append(pd.DataFrame({'qi': np.arange(len(q)), 'fuel': t.map(QF).fillna('other').values, 'cap_mw': mw.values, 'state': q.state.values, 'prop_year': pd.to_numeric(q.prop_year, errors='coerce').values,
                                     'lat': q.LATITUDE.values, 'lon': q.LONGITUDE.values}))
     Qp = pd.concat(parts_); Qp = Qp[Qp.cap_mw > 0].reset_index(drop=True)
     # completion: share of capacity entering in 2000-2019 that reached operation, by resource and distance band (16), else 13.3%
@@ -319,6 +321,11 @@ if not PARTS or '5' in PARTS:
           'plus units opened in 2026 and all EIA-860M planned units to 2030': (supply_with(new), keep.cap_mw.sum() + new.cap_mw.sum()),
           'plus active requests x 13.3% completion': (supply_with(extra_points(Qp, 'rate_uniform')), keep.cap_mw.sum() + (Qp.cap_mw * Qp.rate_uniform).sum()),
           'plus active requests x completion by resource and distance': (supply_with(extra_points(Qp, 'rate_by_resource_and_distance')), keep.cap_mw.sum() + (Qp.cap_mw * Qp.rate_by_resource_and_distance).sum())}
+    # the completion rates count capacity built in any year: the same two scenarios without the requests that propose a year after 2030 or give none
+    late, none = Qp.prop_year > 2030, Qp.prop_year.isna(); Q30 = Qp[~late & ~none]
+    print(f'active requests: {Qp.cap_mw.sum() / 1e3:.1f} GW, {Qp.cap_mw[late].sum() / 1e3:.1f} GW ({Qp.qi[late].nunique()} requests) propose a year after 2030, {Qp.cap_mw[none].sum() / 1e3:.1f} GW ({Qp.qi[none].nunique()}) give no year')
+    N30 = {'plus active requests proposed to 2030 x 13.3% completion': 'rate_uniform', 'plus active requests proposed to 2030 x completion by resource and distance': 'rate_by_resource_and_distance'}
+    SC.update({k: (supply_with(extra_points(Q30, r_)), keep.cap_mw.sum() + (Q30.cap_mw * Q30[r_]).sum()) for k, r_ in N30.items()})
     capd = lambda df: float(np.average(dua(df.lat, df.lon), weights=df.cap_mw))
     kd = keep.assign(lat=U1.lat.reindex(keep.unit_id).values, lon=U1.lon.reindex(keep.unit_id).values)
     rows = []
@@ -329,5 +336,6 @@ if not PARTS or '5' in PARTS:
             'plus units opened in 2026 and all EIA-860M planned units to 2030': capd(pd.concat([kd, new])),
             'plus active requests x 13.3% completion': capd(pd.concat([kd, extra_points(Qp, 'rate_uniform')])),
             'plus active requests x completion by resource and distance': capd(pd.concat([kd, extra_points(Qp, 'rate_by_resource_and_distance')]))}
+    dist.update({k: capd(pd.concat([kd, extra_points(Q30, r_)])) for k, r_ in N30.items()})
     S6['d_ua_capacity_km'] = S6.scenario.map(dist); S6.to_csv(os.path.join(OUT, 'c1_haul_2030.csv'), index=False)
     print(S6.pivot(index='scenario', columns='region', values='least_distance_km').round(1).to_string()); print(pd.Series(dist).round(1))

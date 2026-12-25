@@ -83,7 +83,8 @@ pd.DataFrame(lc).to_csv(os.path.join(OUT, 'c1_queue_large_counties.csv'), index=
 pm = gpd.read_file(os.path.join(PROC, 'eia860m_planned.gpkg'))
 pm = pm[~pm.plant_state.isin(CONUS_EXCL) & pm.lat.notna()]
 Fp = features(pm.lat.values, pm.lon.values)
-pm['fuel'] = [ {'SUN': 'solar', 'WND': 'wind', 'MWH': 'storage', 'NG': 'gas', 'NUC': 'nuclear', 'WAT': 'hydro'}.get(e, 'other') for e in pm.energy_source_code]
+pm['fuel'] = ['storage' if p == 'PS' else {'SUN': 'solar', 'WND': 'wind', 'MWH': 'storage', 'NG': 'gas', 'NUC': 'nuclear', 'WAT': 'hydro'}.get(e, 'other')
+              for e, p in zip(pm.energy_source_code, pm.prime_mover_code)]   # pumped storage (PS) is storage, as in the fleet
 P2 = []
 for fu, idx in pm.groupby('fuel').groups.items():
     s = Fp.loc[pm.index.get_indexer(idx)]; w = pm.loc[idx, 'nameplate_capacity_mw'].values

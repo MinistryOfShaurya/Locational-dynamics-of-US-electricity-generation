@@ -21,6 +21,8 @@ Further checks on the main results
 (17) Counts behind the text: units without a location, distance from residents with fewer plants or another plant size, and terms of
      the fuel mix measured from the mean of the fleet
 (18) The fleet of 2000 taken directly from the two generator files of that year that the build does not read
+(19) Plants under 1 MW and the main result without them, the entry limit behind the fixed-distance line of Figure 4a, and
+     the coal units opened in 1970-1990 at plant codes that did or did not operate in 1970
 
 Run one part with its number as an argument, e.g. `python 16_further_checks.py 7` (default: all, in order;
 part 13 reads the coordinate-error draws of part 7).
@@ -612,3 +614,30 @@ if run(18):
     T18 = pd.DataFrame([dict(fleet=k, units=len(s), gw=s.mw.sum() / 1e3, gw_with_distance=s.mw[s.d_ua_km.notna()].sum() / 1e3, km=wavg(s.d_ua_km[s.d_ua_km.notna()], s.mw[s.d_ua_km.notna()]))
                         for k, s in [('EIA-860A 2000', D[D.file == 'EIA-860A 2000']), ('EIA-860B 2000', D[D.file == 'EIA-860B 2000']), ('both files of 2000', D), ('fleet of this study in 2000', fl.assign(mw=fl.cap_mw))]])
     T18.to_csv(os.path.join(OUT, 'c1_fleet_2000_direct_check.csv'), index=False); print(T18.round(2).to_string(index=False))
+
+# ---- 19. plants under 1 MW, the entry limit of the fixed-distance series, and coal units at new plant codes ----
+if run(19):
+    # the source files cover plants of 1 MW or more, and nothing in the build removes the few smaller ones
+    rows = []
+    for y in YEARS:
+        s = operating(G, y); p = s.groupby('plant_id').agg(cap=('cap_mw', 'sum'), d=('d_ua_km', 'first')); k = p.cap >= 1; t = s[s.plant_id.map(k)]
+        rows.append(dict(year=y, plants=len(p), plants_under_1mw=int((~k).sum()), gw_under_1mw=p.cap[~k].sum() / 1e3, d_ua_km=avg(s), d_ua_km_from_1mw=avg(t),
+                         plant_mean_km=p.d.mean(), plant_mean_km_from_1mw=p.d[k].mean()))
+    T19 = pd.DataFrame(rows); T19.to_csv(os.path.join(OUT, 'c1_plants_under_1mw.csv'), index=False); print(T19.round(3).to_string(index=False))
+    # distances fixed at 1970 (Figure 4a): a fuel absent in 1970 takes the distance of the first year in which it reaches the limit
+    F19 = pd.read_csv(os.path.join(OUT, 'c1_fuel_shares_and_means.csv')); b70 = F19[F19.year == 1970].set_index('fuel'); rows = []
+    for lim in (0.005, 0.001, 0.01):
+        fi = F19[F19.share >= lim].sort_values('year').groupby('fuel')[['year', 'd_ua']].first()
+        for y in YEARS:
+            a = F19[F19.year == y].set_index('fuel'); d = b70.d_ua.where(b70.share >= 0.001).reindex(a.index).fillna(fi.d_ua.reindex(a.index))
+            rows.append(dict(entry_limit_pct=100 * lim, year=y, distances_fixed_1970=(a.share * d).sum(), **{f'{f}_{k}': fi[c].get(f, np.nan) for f in ('wind', 'solar') for k, c in (('from_year', 'year'), ('km', 'd_ua'))}))
+    L19 = pd.DataFrame(rows); L19.to_csv(os.path.join(OUT, 'c1_fixed_distance_entry_limit.csv'), index=False); print(L19[L19.year == 2025].round(2).to_string(index=False))
+    # coal units of 1990 that opened after 1970, by whether their plant code operated in 1970 (contributions as in part 1)
+    a, b = operating(G, 1970), operating(G, 1990); A, B = a[a.fuel == 'coal'].set_index('unit_id'), b[b.fuel == 'coal'].set_index('unit_id')
+    wbar = (A.cap_mw.sum() / a.cap_mw.sum() + B.cap_mw.sum() / b.cap_mw.sum()) / 2; dC1 = avg(B.loc[A.index.intersection(B.index)])
+    E = B[~B.index.isin(a.unit_id)]; old = E.plant_id.isin(a.plant_id); pa = a.drop_duplicates('plant_id')
+    near = nearest_km(tree(pa.lat.values, pa.lon.values), E.lat.values, E.lon.values)[0][:, 0] <= 5
+    T19c = pd.DataFrame([dict(units_at=k, units=len(s), plants=s.plant_id.nunique(), gw=s.cap_mw.sum() / 1e3, d_ua_km=avg(s), contribution_km=wbar * s.cap_mw.sum() / B.cap_mw.sum() * (avg(s) - dC1))
+                         for k, s in [('all coal units opened in 1970-1990', E), ('plant codes that did not operate in 1970', E[~old]), ('plant codes that operated in 1970', E[old]),
+                                      ('plant codes that did not operate in 1970, within 5 km of a plant of 1970', E[~old & near])]])
+    T19c.to_csv(os.path.join(OUT, 'c1_coal_new_plant_codes.csv'), index=False); print(T19c.round(2).to_string(index=False))
